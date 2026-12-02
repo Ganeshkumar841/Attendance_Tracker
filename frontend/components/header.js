@@ -67,22 +67,6 @@
           ></span>
         </div>
 
-        <!-- Center Google-style Pill Search -->
-        <div class="hidden md:flex flex-1 max-w-xl">
-          <label class="relative flex items-center w-full">
-            <span class="sr-only">Search events, codes, or students</span>
-            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-4 pointer-events-none" aria-hidden="true">search</span>
-            <input
-              type="search"
-              id="global-workspace-search"
-              placeholder="Search events, codes, or students..."
-              oninput="handleGlobalWorkspaceSearchInput(this.value)"
-              onkeydown="if(event.key==='Enter'){ event.preventDefault(); submitGlobalWorkspaceSearch(this.value); }"
-              class="w-full rounded-full bg-light-surface-container border border-transparent pl-11 pr-gutter-lg py-gutter-sm min-h-10 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-outline-variant focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change"
-            >
-          </label>
-        </div>
-
         <!-- Right Utility Actions -->
         <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm shrink-0">
           <button
@@ -287,45 +271,7 @@
     }
   }
 
-  function handleGlobalWorkspaceSearchInput(rawVal) {
-    const activeId = document.querySelector('.screen.active')?.id;
-    if (activeId === 'screen-attendance' && AttendX.Pages?.ViewList?.handleSearchRollInput) {
-      AttendX.Pages.ViewList.handleSearchRollInput(rawVal);
-    }
-  }
 
-  function submitGlobalWorkspaceSearch(rawVal) {
-    const clean = String(rawVal || '').trim().toUpperCase();
-    if (!clean) return;
-    const activeId = document.querySelector('.screen.active')?.id;
-    const { SecurityConfig } = AttendX.Backend;
-
-    if (activeId === 'screen-attendance') {
-      AttendX.Pages.Attendance.switchTab('list');
-      AttendX.Pages.ViewList.handleSearchRollInput(clean);
-      return;
-    }
-
-    const events = AttendX.State.events || [];
-    const matched = events.find(
-      ev =>
-        String(ev.id || '').toUpperCase() === clean ||
-        String(ev.name || '').toUpperCase().includes(clean)
-    );
-    const targetId = matched ? matched.id : clean;
-
-    if (SecurityConfig.isStudent()) {
-      const inp = document.getElementById('student-join-id');
-      if (inp) inp.value = targetId;
-      AttendX.Pages.Events.joinEventAsStudent(targetId);
-    } else {
-      if (!SecurityConfig.isCoordinator() && AttendX.State.user) {
-        SecurityConfig.setSessionRole('coordinator', AttendX.State.user.id);
-      }
-      AttendX.App.showScreen('screen-join');
-      AttendX.Pages.Events.quickJoin(targetId);
-    }
-  }
 
   function updateSidebarActiveState(currentScreen) {
     let activeKey = 'portal';
@@ -460,8 +406,6 @@
   global.toggleWorkspaceSidebar = toggleWorkspaceSidebar;
   global.closeMobileSidebar = closeMobileSidebar;
   global.navigateFromSidebar = navigateFromSidebar;
-  global.handleGlobalWorkspaceSearchInput = handleGlobalWorkspaceSearchInput;
-  global.submitGlobalWorkspaceSearch = submitGlobalWorkspaceSearch;
 
   AttendX.Components.Header = {
     renderHeader,

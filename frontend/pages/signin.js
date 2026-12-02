@@ -11,9 +11,6 @@
         <div class="w-full max-w-[440px] flex flex-col items-center gap-gutter-lg">
           <div class="text-center">
             <h1 class="font-headline text-headline-lg text-light-on-surface text-balance">AttendX</h1>
-            <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs text-pretty">
-              Sign in to manage campus events and live attendance
-            </p>
           </div>
 
           <article class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
@@ -123,7 +120,7 @@
                 type="button"
                 id="auth-submit-btn"
                 onclick="loginEmail()"
-                class="w-full mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none"
+                class="w-full mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary-hover font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none"
               >
                 Sign In
               </button>
@@ -158,7 +155,7 @@
                   type="button"
                   id="btn-verify-otp"
                   onclick="verifyEmailOtp()"
-                  class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none"
+                  class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary-hover font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none"
                 >
                   Verify Code &amp; Continue
                 </button>
@@ -208,7 +205,7 @@
                   type="button"
                   id="btn-update-pwd"
                   onclick="submitNewPassword()"
-                  class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none"
+                  class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary-hover font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none"
                 >
                   Update Password
                 </button>

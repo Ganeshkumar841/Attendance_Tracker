@@ -8,7 +8,7 @@
 
     mount.innerHTML = `
       <footer class="py-gutter-md px-gutter-xl text-center border-t border-light-outline-variant bg-light-surface-container-lowest">
-        <span class="font-body text-body-sm text-light-on-surface-variant">AttendX · Campus Event &amp; Attendance Platform</span>
+        <span class="font-body text-body-sm text-light-on-surface-variant">AttendX</span>
       </footer>
     `;
   }

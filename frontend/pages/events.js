@@ -36,7 +36,7 @@
     const backBtnCls =
       'inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer';
     const primaryBtnCls =
-      'w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none';
+      'w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary-hover font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none';
     const secondaryBtnCls =
       'w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer';
 
@@ -58,9 +58,6 @@
 
           <div>
             <h1 class="font-headline text-headline-lg text-light-on-surface">Create Event</h1>
-            <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">
-              Set up a new session to generate an attendance code and pre-registration sheet.
-            </p>
           </div>
 
           <!-- Event Creation Form Card -->
@@ -252,9 +249,6 @@
               <span class="material-symbols-outlined text-[24px]" aria-hidden="true">check_circle</span>
             </div>
             <h1 class="font-headline text-headline-lg text-light-on-surface">Event Created</h1>
-            <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">
-              Share this Event ID with co-organizers or students to track attendance.
-            </p>
           </div>
 
           <div class="bg-light-secondary-container/35 border border-dashed border-light-primary rounded-xl p-gutter-lg text-center">
@@ -311,9 +305,6 @@
 
           <div>
             <h1 class="font-headline text-headline-lg text-light-on-surface">Join Event</h1>
-            <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">
-              Unlock an existing event session with its Event ID and coordinator password.
-            </p>
           </div>
 
           <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
@@ -390,9 +381,6 @@
 
           <div>
             <h1 class="font-headline text-headline-lg text-light-on-surface">Check Event Attendance</h1>
-            <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">
-              Enter an Event ID or pick a recent campus session to verify your attendance status.
-            </p>
           </div>
 
           <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">

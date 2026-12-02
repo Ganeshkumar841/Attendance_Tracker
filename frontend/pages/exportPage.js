@@ -16,15 +16,12 @@
       <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl flex flex-wrap items-center justify-between gap-gutter-md">
         <div>
           <h2 class="font-headline text-title-lg text-light-on-surface">Export Attendance Sheet</h2>
-          <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">
-            Download branch-wise Excel attendance report(s) for this session.
-          </p>
         </div>
         <button
           type="button"
           id="btn-download-excel"
           onclick="exportExcel()"
-          class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer"
+          class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary-hover font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer"
         >
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
           <span>Download Excel Report(s)</span>

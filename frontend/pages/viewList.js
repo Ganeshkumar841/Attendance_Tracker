@@ -344,7 +344,7 @@
             type="button"
             id="btn-readd-all"
             onclick="reAddAllRemoved()"
-            class="px-gutter-md py-gutter-xs rounded-full font-label text-label-md bg-light-primary-container hover:bg-light-primary text-light-on-primary transition-colors duration-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none"
+            class="px-gutter-md py-gutter-xs rounded-full font-label text-label-md bg-light-primary-container hover:bg-light-primary-hover text-light-on-primary transition-colors duration-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none"
           >
             Re-add All
           </button>
