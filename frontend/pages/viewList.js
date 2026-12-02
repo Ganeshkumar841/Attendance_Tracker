@@ -104,18 +104,19 @@
     if (!mount) return;
 
     mount.innerHTML = `
-      <div class="bg-surface border border-theme rounded-2xl p-4 sm:p-5 mb-5 shadow-card">
-        <label for="att-search-input" class="block text-[0.74rem] font-semibold tracking-[0.05em] uppercase text-muted mb-2.5">
+      <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+        <label for="att-search-input" class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">
           Search Participant by Roll Number
         </label>
         <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
           <input
             type="text"
             id="att-search-input"
             placeholder="Search roll number (e.g. Y25CSE001 or CSE001)..."
             maxlength="20"
             oninput="handleSearchRollInput(this.value)"
-            class="w-full py-2.5 pl-3.5 pr-9 bg-input border border-theme rounded-xl text-main font-mono text-[0.9rem] uppercase focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all"
+            class="w-full rounded-full bg-light-surface-container-lowest border border-light-outline-variant pl-10 pr-10 py-gutter-sm min-h-11 font-mono text-mono-md text-light-on-surface uppercase placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change"
           >
           <button
             type="button"
@@ -123,24 +124,21 @@
             onclick="clearSearchRollInput()"
             title="Clear search"
             aria-label="Clear search"
-            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-muted hover:text-main hover:bg-surface2 cursor-pointer focus:outline-none select-none"
+            class="hidden absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container cursor-pointer"
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
           </button>
         </div>
-        <div id="student-status-banner" class="hidden mt-3 py-2.5 px-3.5 rounded-xl text-[0.82rem] leading-relaxed"></div>
+        <div id="student-status-banner" class="hidden py-gutter-sm px-gutter-md rounded-md font-body text-body-sm"></div>
       </div>
 
-      <div id="filter-bar" class="flex items-center justify-between gap-2 mb-4 flex-wrap">
-        <div class="flex items-center gap-2 flex-wrap">
+      <div id="filter-bar" class="flex items-center justify-between gap-gutter-sm flex-wrap">
+        <div class="flex items-center gap-gutter-sm flex-wrap">
           <button
             type="button"
             data-filter="all"
             onclick="setFilter('all', this)"
-            class="filter-chip py-1.5 px-4 rounded-lg text-[0.78rem] font-semibold cursor-pointer border transition-all bg-primary border-primary text-white shadow-btn-primary focus:outline-none"
+            class="filter-chip px-gutter-md py-gutter-xs min-h-9 rounded-full font-label text-label-md cursor-pointer border transition-colors duration-state-change bg-light-primary-container border-light-primary-container text-light-on-primary"
           >
             All
           </button>
@@ -148,7 +146,7 @@
             type="button"
             data-filter="attended"
             onclick="setFilter('attended', this)"
-            class="filter-chip py-1.5 px-4 rounded-lg text-[0.78rem] font-medium cursor-pointer border transition-all border-theme bg-surface text-secondary hover:text-main hover:border-strong focus:outline-none"
+            class="filter-chip px-gutter-md py-gutter-xs min-h-9 rounded-full font-label text-label-md cursor-pointer border transition-colors duration-state-change border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container"
           >
             Attended
           </button>
@@ -156,40 +154,40 @@
             type="button"
             data-filter="preregistered"
             onclick="setFilter('preregistered', this)"
-            class="filter-chip py-1.5 px-4 rounded-lg text-[0.78rem] font-medium cursor-pointer border transition-all border-theme bg-surface text-secondary hover:text-main hover:border-strong focus:outline-none"
+            class="filter-chip px-gutter-md py-gutter-xs min-h-9 rounded-full font-label text-label-md cursor-pointer border transition-colors duration-state-change border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container"
           >
             Pre-reg
           </button>
         </div>
-        <div id="list-header-actions" class="flex items-center gap-2 flex-wrap"></div>
+        <div id="list-header-actions" class="flex items-center gap-gutter-sm flex-wrap"></div>
       </div>
 
       <div id="att-list-container">
-        <div class="text-center py-12 px-5 text-muted">
-          <p class="text-[0.88rem]">No entries present yet.</p>
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl text-center py-gutter-xl px-gutter-lg text-light-on-surface-variant">
+          <p class="font-body text-body-md">No entries present yet.</p>
         </div>
       </div>
 
-      <div id="recently-removed-container" class="hidden mt-5"></div>
+      <div id="recently-removed-container" class="hidden"></div>
 
-      <div id="student-session-actions" class="hidden mt-6 bg-surface border border-theme rounded-2xl p-5 shadow-card">
-        <div class="text-[0.74rem] font-semibold tracking-[0.05em] uppercase text-muted mb-3">
-          Navigation
-        </div>
-        <div class="flex flex-col sm:flex-row gap-2.5">
+      <div id="student-session-actions" class="hidden bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg flex-col gap-gutter-sm">
+        <div class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Navigation</div>
+        <div class="flex flex-col sm:flex-row gap-gutter-sm">
           <button
             type="button"
             onclick="leaveAttendanceScreen()"
-            class="flex-1 inline-flex items-center justify-center py-2.5 px-4 rounded-xl font-sans text-[0.83rem] font-medium text-secondary hover:text-main bg-surface2 hover:bg-surface-hover border border-theme hover:border-strong transition-all cursor-pointer focus:outline-none"
+            class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change cursor-pointer"
           >
-            ← Check Another Event
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Check Another Event</span>
           </button>
           <button
             type="button"
             onclick="confirmLogout()"
-            class="flex-1 inline-flex items-center justify-center py-2.5 px-4 rounded-xl font-sans text-[0.83rem] font-medium text-secondary hover:text-main bg-surface2 hover:bg-surface-hover border border-theme hover:border-strong transition-all cursor-pointer focus:outline-none"
+            class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change cursor-pointer"
           >
-            Sign Out
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+            <span>Sign Out</span>
           </button>
         </div>
       </div>
@@ -229,9 +227,9 @@
     AttendX.State.currentFilter = filterKey;
 
     const activeChipClass =
-      'filter-chip py-1.5 px-4 rounded-lg text-[0.78rem] font-semibold cursor-pointer border transition-all bg-primary border-primary text-white shadow-btn-primary focus:outline-none';
+      'filter-chip px-gutter-md py-gutter-xs min-h-9 rounded-full font-label text-label-md cursor-pointer border transition-colors duration-state-change bg-light-primary-container border-light-primary-container text-light-on-primary';
     const inactiveChipClass =
-      'filter-chip py-1.5 px-4 rounded-lg text-[0.78rem] font-medium cursor-pointer border transition-all border-theme bg-surface text-secondary hover:text-main hover:border-strong focus:outline-none';
+      'filter-chip px-gutter-md py-gutter-xs min-h-9 rounded-full font-label text-label-md cursor-pointer border transition-colors duration-state-change border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container';
 
     document.querySelectorAll('.filter-chip').forEach(chip => {
       const isMatch = el ? chip === el : chip.getAttribute('data-filter') === filterKey;
@@ -294,12 +292,12 @@
 
       if (exactMatch.status === 'attended') {
         banner.className =
-          'mt-3 py-2.5 px-3.5 rounded-xl text-[0.82rem] leading-relaxed bg-success-bg text-success border border-theme';
-        banner.innerHTML = `<strong>Marked Attended:</strong> <span class="font-mono font-semibold">${safeRoll}</span> (${safeYear} Year · ${safeBranch}) is marked <strong>Present</strong> at ${safeTime}.`;
+          'py-gutter-sm px-gutter-md rounded-md font-body text-body-sm bg-success-container text-on-success-container border border-success/30';
+        banner.innerHTML = `<strong>Marked Attended:</strong> <span class="font-mono font-medium">${safeRoll}</span> (${safeYear} Year · ${safeBranch}) is marked <strong>Present</strong> at ${safeTime}.`;
       } else {
         banner.className =
-          'mt-3 py-2.5 px-3.5 rounded-xl text-[0.82rem] leading-relaxed bg-surface-tint text-accent border border-theme';
-        banner.innerHTML = `<strong>Pre-Registered:</strong> <span class="font-mono font-semibold">${safeRoll}</span> (${safeYear} Year · ${safeBranch}) is pre-registered but <strong>not yet marked attended</strong>.`;
+          'py-gutter-sm px-gutter-md rounded-md font-body text-body-sm bg-light-secondary-container/45 text-light-on-secondary-container border border-light-outline-variant';
+        banner.innerHTML = `<strong>Pre-Registered:</strong> <span class="font-mono font-medium">${safeRoll}</span> (${safeYear} Year · ${safeBranch}) is pre-registered but <strong>not yet marked attended</strong>.`;
       }
       return;
     }
@@ -307,8 +305,8 @@
     if (query.length >= 5) {
       const safeQuery = escapeHtml(query);
       banner.className =
-        'mt-3 py-2.5 px-3.5 rounded-xl text-[0.82rem] leading-relaxed bg-danger-bg text-danger border border-theme';
-      banner.innerHTML = `<strong>Not Marked Yet:</strong> No attendance record found matching <span class="font-mono font-semibold">${safeQuery}</span> in this event.`;
+        'py-gutter-sm px-gutter-md rounded-md font-body text-body-sm bg-light-error-container text-light-on-error-container border border-light-error/30';
+      banner.innerHTML = `<strong>Not Marked Yet:</strong> No attendance record found matching <span class="font-mono font-medium">${safeQuery}</span> in this event.`;
     } else {
       banner.className = 'hidden';
       banner.innerHTML = '';
@@ -325,14 +323,14 @@
     }
 
     if (!canModify || isExpired || !eventId) {
-      container.className = 'hidden mt-5';
+      container.className = 'hidden';
       container.innerHTML = '';
       return;
     }
 
     const removedList = loadRecentlyRemoved(eventId);
     if (removedList.length === 0) {
-      container.className = 'hidden mt-5';
+      container.className = 'hidden';
       container.innerHTML = '';
       return;
     }
@@ -346,7 +344,7 @@
             type="button"
             id="btn-readd-all"
             onclick="reAddAllRemoved()"
-            class="py-1 px-3 rounded-lg text-[0.76rem] font-semibold bg-primary hover:bg-primary-hover text-white shadow-btn-primary transition-all cursor-pointer focus:outline-none disabled:opacity-60 disabled:pointer-events-none"
+            class="px-gutter-md py-gutter-xs rounded-full font-label text-label-md bg-light-primary-container hover:bg-light-primary text-light-on-primary transition-colors duration-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none"
           >
             Re-add All
           </button>
@@ -359,15 +357,15 @@
         const safeBranch = escapeHtml(item.branch || '');
         const safeYear = escapeHtml(item.yearLabel || '1st');
         return `
-          <div class="flex items-center justify-between py-2.5 px-3.5 bg-surface2 border border-theme rounded-xl gap-3">
+          <div class="flex items-center justify-between py-gutter-sm px-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-lg gap-gutter-md">
             <div class="min-w-0 flex-1">
-              <span class="font-mono text-[0.88rem] font-semibold text-main">${safeRoll}</span>
-              <span class="text-[0.74rem] text-muted ml-2">${safeYear} Year · ${safeBranch}</span>
+              <span class="font-mono text-mono-md text-light-on-surface">${safeRoll}</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant ml-gutter-sm">${safeYear} Year · ${safeBranch}</span>
             </div>
             <button
               type="button"
               data-readd-roll="${safeRoll}"
-              class="readd-single-btn py-1 px-3 rounded-lg text-[0.76rem] font-medium bg-surface hover:bg-surface-hover text-accent border border-theme hover:border-strong transition-all cursor-pointer focus:outline-none disabled:opacity-60 disabled:pointer-events-none"
+              class="readd-single-btn px-gutter-md py-gutter-xs rounded-full font-label text-label-md bg-light-surface-container-lowest hover:bg-light-surface-container text-light-primary border border-light-outline-variant transition-colors duration-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none"
             >
               Re-add
             </button>
@@ -376,13 +374,13 @@
       })
       .join('');
 
-    container.className = 'mt-5 bg-surface border border-theme rounded-2xl p-4 sm:p-5 shadow-card';
+    container.className = 'bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-sm';
     container.innerHTML = `
-      <div class="flex items-center justify-between gap-2 mb-3">
-        <div class="text-[0.74rem] font-semibold tracking-[0.05em] uppercase text-muted">Recently Removed</div>
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Recently Removed</div>
         ${reAddAllBtnHtml}
       </div>
-      <div class="flex flex-col gap-2">
+      <div class="flex flex-col gap-gutter-sm">
         ${rowsHtml}
       </div>
     `;
@@ -416,8 +414,10 @@
     if (studentActions) {
       if (canModify) {
         studentActions.classList.add('hidden');
+        studentActions.classList.remove('flex');
       } else {
         studentActions.classList.remove('hidden');
+        studentActions.classList.add('flex');
       }
     }
 
@@ -467,12 +467,12 @@
         let actionsHtml = '';
         if (isSelectMode) {
           actionsHtml += `
-            <label class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-lg text-[0.78rem] font-medium bg-surface border border-theme text-secondary cursor-pointer">
+            <label class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-9 rounded-full font-label text-label-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant cursor-pointer">
               <input
                 type="checkbox"
                 id="att-select-all-checkbox"
                 ${allVisibleSelected ? 'checked' : ''}
-                class="w-3.5 h-3.5 rounded border-theme text-primary focus:ring-primary/20 cursor-pointer accent-blue-600"
+                class="w-3.5 h-3.5 rounded-sm border-light-outline text-light-primary-container focus:ring-light-primary cursor-pointer"
               >
               <span>Select all</span>
             </label>
@@ -483,9 +483,10 @@
                 type="button"
                 id="btn-delete-selected"
                 onclick="requestBulkDelete()"
-                class="inline-flex items-center justify-center py-1.5 px-3 rounded-lg text-[0.78rem] font-semibold bg-danger-bg text-danger hover:opacity-90 border border-theme transition-all cursor-pointer focus:outline-none active:scale-95"
+                class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-9 rounded-full font-label text-label-md bg-light-error-container text-light-on-error-container border border-light-error/30 hover:opacity-90 transition-colors cursor-pointer"
               >
-                Delete Selected (${selectedCount})
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                <span>Delete Selected (${selectedCount})</span>
               </button>
             `;
           }
@@ -495,13 +496,13 @@
             type="button"
             id="btn-toggle-select-mode"
             onclick="toggleSelectMode()"
-            class="py-1.5 px-3.5 rounded-lg text-[0.78rem] font-medium cursor-pointer border transition-all ${
+            class="px-gutter-md py-gutter-xs min-h-9 rounded-full font-label text-label-md cursor-pointer border transition-colors duration-state-change ${
               isSelectMode
-                ? 'bg-surface2 border-strong text-main font-semibold'
-                : 'border-theme bg-surface text-secondary hover:text-main hover:border-strong'
-            } focus:outline-none"
+                ? 'bg-light-secondary-container border-light-primary text-light-on-secondary-container'
+                : 'border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container'
+            }"
           >
-            Select
+            ${isSelectMode ? 'Done' : 'Select'}
           </button>
         `;
         headerActions.innerHTML = actionsHtml;
@@ -527,13 +528,13 @@
       } else if (state.currentFilter !== 'all') {
         subText = 'Try switching to a different status filter.';
       } else if (canModify && !isExpired) {
-        subText = 'Start marking attendance in the Entry tab.';
+        subText = 'Start marking attendance in the Take Attendance tab.';
       }
 
       container.innerHTML = `
-        <div class="bg-surface border border-theme rounded-2xl text-center py-12 px-5 text-muted shadow-card">
-          <p class="text-[0.9rem] font-medium text-secondary mb-1">No entries present</p>
-          <p class="text-[0.78rem] text-muted">${escapeHtml(subText)}</p>
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl text-center py-gutter-xl px-gutter-lg">
+          <p class="font-title text-title-md text-light-on-surface mb-gutter-xs">No entries present</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant">${escapeHtml(subText)}</p>
         </div>
       `;
       renderRecentlyRemovedSection(canModify, isExpired);
@@ -541,7 +542,9 @@
     }
 
     container.innerHTML =
-      '<div class="flex flex-col gap-2.5">' +
+      '<div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-sm">' +
+      '<div class="flex items-center justify-between px-gutter-xs"><h2 class="font-headline text-title-lg text-light-on-surface">Checked-In Students</h2><span class="font-label text-label-md text-light-on-surface-variant tabular-nums">' + items.length + ' shown</span></div>' +
+      '<div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden divide-y divide-light-outline-variant">' +
       items
         .map(a => {
           const rawIdStr = String(a.id ?? a.rollNo);
@@ -552,10 +555,9 @@
           const safeTime = escapeHtml(formatTime(a.timestamp));
           const isAttended = a.status === 'attended';
           const isChecked = selectedEntryIds.has(rawIdStr);
-          const badgeClass = isAttended
-            ? 'bg-success-bg text-success border border-theme'
-            : 'bg-surface-tint text-accent border border-theme';
-          const badgeText = isAttended ? 'Present' : 'Pre-reg';
+          const badgeHtml = isAttended
+            ? '<span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Attended</span>'
+            : '<span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Pre-reg</span>';
 
           const selectCheckboxHtml =
             canModify && isSelectMode
@@ -565,7 +567,7 @@
                   data-select-id="${safeId}"
                   aria-label="Select ${safeRoll}"
                   ${isChecked ? 'checked' : ''}
-                  class="att-row-checkbox w-4 h-4 rounded border-theme text-primary focus:ring-primary/20 cursor-pointer accent-blue-600 shrink-0"
+                  class="att-row-checkbox w-4 h-4 rounded-sm border-light-outline text-light-primary-container focus:ring-light-primary cursor-pointer shrink-0"
                 >
               `
               : '';
@@ -578,12 +580,9 @@
                   data-delete-roll="${safeRoll}"
                   title="Delete Entry"
                   aria-label="Delete ${safeRoll}"
-                  class="delete-participant-btn inline-flex items-center justify-center py-1.5 px-3 rounded-lg text-[0.78rem] font-medium bg-danger-bg text-danger hover:opacity-90 border border-theme transition-all cursor-pointer focus:outline-none active:scale-95"
+                  class="delete-participant-btn inline-flex items-center justify-center w-8 h-8 rounded-full text-light-error hover:bg-light-error-container transition-colors duration-state-change cursor-pointer"
                 >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none select-none">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                  </svg>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
                 </button>
               `
             : '';
@@ -593,26 +592,26 @@
               id="entry-${safeRoll}"
               data-entry-id="${safeId}"
               data-entry-roll="${safeRoll}"
-              class="att-item flex items-center justify-between py-3.5 px-4 bg-surface border ${
-                isChecked ? 'border-strong bg-surface-tint/40' : 'border-theme hover:border-strong'
-              } rounded-xl gap-3 shadow-card transition-colors"
+              class="att-item flex items-center justify-between py-gutter-sm px-gutter-md ${
+                isChecked ? 'bg-light-secondary-container/25' : 'hover:bg-light-surface-container-low/70'
+              } gap-gutter-md transition-colors duration-state-change"
             >
-              <div class="flex items-center gap-3 flex-1 min-w-0">
+              <div class="flex items-center gap-gutter-sm flex-1 min-w-0">
                 ${selectCheckboxHtml}
                 <div class="flex-1 min-w-0">
-                  <div class="font-mono text-[0.92rem] font-semibold text-main truncate">${safeRoll}</div>
-                  <div class="text-[0.76rem] text-muted mt-[3px]">${safeYear} Year · ${safeBranch} · ${safeTime}</div>
+                  <div class="font-mono text-mono-md text-light-on-surface truncate">${safeRoll}</div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant tabular-nums">${safeYear} Year · ${safeBranch} · ${safeTime}</div>
                 </div>
               </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <span class="text-[0.72rem] py-1 px-2.5 rounded-lg font-medium ${badgeClass}">${badgeText}</span>
+              <div class="flex items-center gap-gutter-sm shrink-0">
+                ${badgeHtml}
                 ${deleteActionHtml}
               </div>
             </div>
           `;
         })
         .join('') +
-      '</div>';
+      '</div></div>';
 
     if (canModify) {
       container.querySelectorAll('.att-row-checkbox').forEach(cb => {

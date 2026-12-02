@@ -7,130 +7,167 @@
     if (!mount) return;
 
     mount.innerHTML = `
-      <section id="screen-role" class="screen hidden flex-1 flex-col">
-        <div class="max-w-[760px] mx-auto px-5 w-full pt-12 pb-10 flex-1 flex flex-col justify-center">
-          <div class="mb-8 text-center">
-            <div class="text-[1.85rem] sm:text-[2.15rem] font-semibold tracking-[-0.025em] text-main">
-              Welcome, <span id="role-user-name" class="text-accent">User</span>
+      <section id="screen-role" class="screen hidden flex-1 flex-col gap-gutter-xl">
+        <!-- Welcome Header -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
+          <div>
+            <p class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider mb-gutter-xs">Workspace</p>
+            <h1 class="font-headline text-display-md-mobile sm:text-display-md text-light-on-surface text-balance">
+              Welcome, <span id="role-user-name" class="text-light-primary">User</span>
+            </h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant mt-gutter-xs text-pretty">
+              Choose a portal to manage live events or view your student attendance record.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="quickCreateFromPortal()"
+            class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-10 rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change cursor-pointer"
+          >
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span class="font-label text-label-lg">Create Event</span>
+          </button>
+        </div>
+
+        <!-- Portal Selection Cards -->
+        <div aria-label="Portals" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <button
+            type="button"
+            id="btn-role-coordinator"
+            onclick="selectRole('coordinator')"
+            class="group h-full flex items-center justify-between gap-gutter-lg bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl hover:border-light-primary hover:bg-light-surface-container-lowest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change cursor-pointer text-left w-full"
+          >
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-12 h-12 rounded-lg bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">verified_user</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-title-lg text-light-on-surface">Coordinator / Staff</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Create campus events, manage pre-registrations, and mark live attendance.</p>
+              </div>
             </div>
-          </div>
+            <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant group-hover:text-light-primary shrink-0 transition-transform duration-state-change group-hover:translate-x-0.5" aria-hidden="true">chevron_right</span>
+          </button>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <button
-              type="button"
-              id="btn-role-coordinator"
-              onclick="selectRole('coordinator')"
-              class="group bg-surface border border-theme hover:border-strong hover:bg-surface2 rounded-2xl p-6 cursor-pointer transition-all duration-150 flex items-center justify-between gap-4 text-left w-full shadow-card focus:outline-none active:scale-[0.99]"
-            >
-              <div class="flex items-center gap-4">
-                <div class="w-11 h-11 rounded-xl flex items-center justify-center text-accent shrink-0 bg-surface-tint border border-theme select-none">
-                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                    <polyline points="9 12 11 14 15 10"></polyline>
-                  </svg>
-                </div>
-                <div>
-                  <h3 class="text-[1.02rem] font-semibold text-main">Coordinator / Staff</h3>
-                </div>
+          <button
+            type="button"
+            id="btn-role-student"
+            onclick="selectRole('student')"
+            class="group h-full flex items-center justify-between gap-gutter-lg bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl hover:border-light-primary hover:bg-light-surface-container-lowest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change cursor-pointer text-left w-full"
+          >
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-12 h-12 rounded-lg bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">school</span>
               </div>
-              <span class="text-muted text-[1.25rem] transition-all duration-150 group-hover:translate-x-[3px] group-hover:text-accent select-none">›</span>
-            </button>
-
-            <button
-              type="button"
-              id="btn-role-student"
-              onclick="selectRole('student')"
-              class="group bg-surface border border-theme hover:border-strong hover:bg-surface2 rounded-2xl p-6 cursor-pointer transition-all duration-150 flex items-center justify-between gap-4 text-left w-full shadow-card focus:outline-none active:scale-[0.99]"
-            >
-              <div class="flex items-center gap-4">
-                <div class="w-11 h-11 rounded-xl flex items-center justify-center text-accent shrink-0 bg-surface-tint border border-theme select-none">
-                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                    <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-                  </svg>
-                </div>
-                <div>
-                  <h3 class="text-[1.02rem] font-semibold text-main">Student Portal</h3>
-                </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-title-lg text-light-on-surface">Student Portal</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Check upcoming campus sessions, verify attendance status, and view records.</p>
               </div>
-              <span class="text-muted text-[1.25rem] transition-all duration-150 group-hover:translate-x-[3px] group-hover:text-accent select-none">›</span>
-            </button>
-          </div>
+            </div>
+            <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant group-hover:text-light-primary shrink-0 transition-transform duration-state-change group-hover:translate-x-0.5" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
 
-          <div class="mt-10 text-center">
-            <button
-              type="button"
-              onclick="logout()"
-              class="inline-flex items-center justify-center py-2.5 px-5 rounded-xl font-sans text-[0.82rem] font-medium text-secondary hover:text-main bg-surface2 hover:bg-surface-hover border border-theme hover:border-strong transition-all cursor-pointer focus:outline-none"
-            >
-              Sign Out
-            </button>
+        <!-- Active & Upcoming Events -->
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-light-on-surface">Active &amp; Upcoming Events</h2>
+            <span id="portal-events-count" class="font-label text-label-md text-light-on-surface-variant tabular-nums">0 sessions</span>
+          </div>
+          <div id="portal-recent-events-list" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+            <div class="col-span-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg text-center font-body text-body-md text-light-on-surface-variant">
+              Loading recent campus sessions...
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="screen-menu" class="screen hidden flex-1 flex-col">
-        <div class="max-w-[760px] mx-auto px-5 w-full pt-12 pb-10 flex-1 flex flex-col justify-center">
-          <div class="mb-8 text-center">
-            <div class="text-[1.85rem] sm:text-[2.15rem] font-semibold tracking-[-0.025em] text-main">
-              Welcome back, <span id="user-name" class="text-accent">Coordinator</span>
+      <section id="screen-menu" class="screen hidden flex-1 flex-col gap-gutter-xl">
+        <!-- Coordinator Header -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
+          <div>
+            <p class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider mb-gutter-xs">Coordinator Workspace</p>
+            <h1 class="font-headline text-display-md-mobile sm:text-display-md text-light-on-surface text-balance">
+              Welcome back, <span id="user-name" class="text-light-primary">Coordinator</span>
+            </h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant mt-gutter-xs text-pretty">
+              Start a new campus event session or join an existing one to record attendance.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="showScreen('screen-create')"
+            class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-10 rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change cursor-pointer"
+          >
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span class="font-label text-label-lg">Create Event</span>
+          </button>
+        </div>
+
+        <!-- Coordinator Action Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <button
+            type="button"
+            onclick="showScreen('screen-create')"
+            class="group h-full flex items-center justify-between gap-gutter-lg bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl hover:border-light-primary hover:bg-light-surface-container-lowest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change cursor-pointer text-left w-full"
+          >
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-12 h-12 rounded-lg bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">event_available</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-title-lg text-light-on-surface">Create New Event</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Configure schedule, venue, and password to generate a unique session code.</p>
+              </div>
             </div>
-          </div>
+            <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant group-hover:text-light-primary shrink-0 transition-transform duration-state-change group-hover:translate-x-0.5" aria-hidden="true">chevron_right</span>
+          </button>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <button
-              type="button"
-              onclick="showScreen('screen-create')"
-              class="group bg-surface border border-theme hover:border-strong hover:bg-surface2 rounded-2xl p-6 cursor-pointer transition-all duration-150 flex items-center justify-between gap-4 text-left w-full shadow-card focus:outline-none active:scale-[0.99]"
-            >
-              <div class="flex items-center gap-4">
-                <div class="w-11 h-11 rounded-xl flex items-center justify-center text-accent shrink-0 bg-surface-tint border border-theme select-none">
-                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                    <line x1="16" y1="2" x2="16" y2="6"></line>
-                    <line x1="8" y1="2" x2="8" y2="6"></line>
-                    <line x1="3" y1="10" x2="21" y2="10"></line>
-                  </svg>
-                </div>
-                <div>
-                  <h3 class="text-[1.02rem] font-semibold text-main">Create New Event</h3>
-                </div>
+          <button
+            type="button"
+            onclick="showScreen('screen-join')"
+            class="group h-full flex items-center justify-between gap-gutter-lg bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl hover:border-light-primary hover:bg-light-surface-container-lowest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change cursor-pointer text-left w-full"
+          >
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-12 h-12 rounded-lg bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">fact_check</span>
               </div>
-              <span class="text-muted text-[1.25rem] transition-all duration-150 group-hover:translate-x-[3px] group-hover:text-accent select-none">›</span>
-            </button>
-
-            <button
-              type="button"
-              onclick="showScreen('screen-join')"
-              class="group bg-surface border border-theme hover:border-strong hover:bg-surface2 rounded-2xl p-6 cursor-pointer transition-all duration-150 flex items-center justify-between gap-4 text-left w-full shadow-card focus:outline-none active:scale-[0.99]"
-            >
-              <div class="flex items-center gap-4">
-                <div class="w-11 h-11 rounded-xl flex items-center justify-center text-accent shrink-0 bg-surface-tint border border-theme select-none">
-                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-                  </svg>
-                </div>
-                <div>
-                  <h3 class="text-[1.02rem] font-semibold text-main">Join Existing Event</h3>
-                </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-title-lg text-light-on-surface">Join Existing Event</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Enter an Event ID and coordinator password to resume marking attendance.</p>
               </div>
-              <span class="text-muted text-[1.25rem] transition-all duration-150 group-hover:translate-x-[3px] group-hover:text-accent select-none">›</span>
-            </button>
-          </div>
+            </div>
+            <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant group-hover:text-light-primary shrink-0 transition-transform duration-state-change group-hover:translate-x-0.5" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
 
-          <div class="mt-10 flex items-center justify-center">
-            <button
-              type="button"
-              onclick="logout()"
-              class="inline-flex items-center justify-center py-2.5 px-5 rounded-xl font-sans text-[0.82rem] font-medium text-secondary hover:text-main bg-surface2 hover:bg-surface-hover border border-theme hover:border-strong transition-all cursor-pointer focus:outline-none"
-            >
-              Sign Out
-            </button>
+        <!-- Active & Upcoming Events -->
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-light-on-surface">Active &amp; Upcoming Events</h2>
+            <span id="coordinator-events-count" class="font-label text-label-md text-light-on-surface-variant tabular-nums">0 sessions</span>
+          </div>
+          <div id="coordinator-recent-events-list" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+            <div class="col-span-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg text-center font-body text-body-md text-light-on-surface-variant">
+              Loading recent campus sessions...
+            </div>
           </div>
         </div>
       </section>
     `;
+  }
+
+  function quickCreateFromPortal() {
+    const state = AttendX.State;
+    const { SecurityConfig } = AttendX.Backend;
+    if (!state.user) {
+      AttendX.App.showScreen('screen-login');
+      return;
+    }
+    if (!SecurityConfig.isCoordinator()) {
+      SecurityConfig.setSessionRole('coordinator', state.user.id);
+    }
+    AttendX.App.showScreen('screen-create');
   }
 
   function selectRole(role) {
@@ -207,10 +244,12 @@
 
   global.selectRole = selectRole;
   global.switchRoleScreen = switchRoleScreen;
+  global.quickCreateFromPortal = quickCreateFromPortal;
 
   AttendX.Pages.Menu = {
     renderMenuPage,
     selectRole,
-    switchRoleScreen
+    switchRoleScreen,
+    quickCreateFromPortal
   };
 })(window);

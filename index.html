@@ -6,6 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
+  <meta name="description" content="AttendX — Campus event and live attendance management platform.">
   <title>AttendX</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
@@ -24,54 +25,63 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="frontend/styles/tailwind.config.js?v=2.8"></script>
-  <link rel="stylesheet" href="frontend/styles/theme.css?v=2.8">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="frontend/styles/tailwind.config.js?v=3.0"></script>
+  <link rel="stylesheet" href="frontend/styles/theme.css?v=3.0">
 </head>
-<body class="font-sans bg-app text-main min-h-screen overflow-x-hidden flex flex-col">
-  <div id="app-header-mount"></div>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased min-h-screen overflow-x-hidden flex flex-col">
+  <div id="app-header-mount" class="shrink-0"></div>
 
-  <main id="app" class="relative z-[1] flex-1 flex flex-col">
-    <div id="page-signin-mount" class="flex-1 flex flex-col"></div>
-    <div id="page-menu-mount" class="flex-1 flex flex-col"></div>
-    <div id="page-events-mount" class="flex-1 flex flex-col"></div>
-    <div id="page-attendance-mount" class="flex-1 flex flex-col"></div>
-  </main>
+  <div id="app-workspace-shell" class="relative z-[1] flex-1 flex min-h-0">
+    <div id="app-sidebar-mount" class="hidden shrink-0"></div>
 
-  <div id="app-footer-mount"></div>
+    <main id="app" class="flex-1 flex flex-col min-w-0">
+      <div id="app-canvas-wrap" class="flex-1 flex flex-col min-h-full">
+        <div id="page-signin-mount" class="flex-1 flex flex-col"></div>
+        <div id="page-menu-mount" class="flex-1 flex flex-col"></div>
+        <div id="page-events-mount" class="flex-1 flex flex-col"></div>
+        <div id="page-attendance-mount" class="flex-1 flex flex-col"></div>
+      </div>
+    </main>
+  </div>
+
+  <div id="app-footer-mount" class="shrink-0"></div>
   <div id="app-modals-mount"></div>
 
   <div
     id="toast"
-    class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-[95px] bg-surface border border-strong text-main py-2.5 px-5 rounded-xl text-[0.85rem] font-medium shadow-toast transition-transform duration-300 z-[1000] whitespace-nowrap pointer-events-none"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-[95px] bg-light-inverse-surface text-light-inverse-on-surface border border-light-outline-variant/20 py-2.5 px-5 rounded-full text-body-md font-medium shadow-toast transition-transform duration-surface-enter ease-surface-enter z-[1000] whitespace-nowrap pointer-events-none"
   ></div>
 
-  <script src="config.js?v=2.8"></script>
+  <script src="config.js?v=3.0"></script>
 
-  <script src="backend/config/securityConfig.js?v=2.8"></script>
-  <script src="backend/config/supabaseClient.js?v=2.8"></script>
-  <script src="backend/middleware/rateLimiter.js?v=2.8"></script>
-  <script src="backend/middleware/sessionManager.js?v=2.8"></script>
-  <script src="backend/services/auditService.js?v=2.8"></script>
-  <script src="backend/services/authService.js?v=2.8"></script>
-  <script src="backend/services/eventService.js?v=2.8"></script>
-  <script src="backend/services/attendanceService.js?v=2.8"></script>
+  <script src="backend/config/securityConfig.js?v=3.0"></script>
+  <script src="backend/config/supabaseClient.js?v=3.0"></script>
+  <script src="backend/middleware/rateLimiter.js?v=3.0"></script>
+  <script src="backend/middleware/sessionManager.js?v=3.0"></script>
+  <script src="backend/services/auditService.js?v=3.0"></script>
+  <script src="backend/services/authService.js?v=3.0"></script>
+  <script src="backend/services/eventService.js?v=3.0"></script>
+  <script src="backend/services/attendanceService.js?v=3.0"></script>
 
-  <script src="frontend/utils/sanitizer.js?v=2.8"></script>
-  <script src="frontend/utils/theme.js?v=2.8"></script>
-  <script src="frontend/utils/exporter.js?v=2.8"></script>
-  <script src="frontend/components/header.js?v=2.8"></script>
-  <script src="frontend/components/footer.js?v=2.8"></script>
-  <script src="frontend/components/modals.js?v=2.8"></script>
-  <script src="frontend/components/toast.js?v=2.8"></script>
-  <script src="frontend/pages/signin.js?v=2.8"></script>
-  <script src="frontend/pages/menu.js?v=2.8"></script>
-  <script src="frontend/pages/events.js?v=2.8"></script>
-  <script src="frontend/pages/viewList.js?v=2.8"></script>
-  <script src="frontend/pages/exportPage.js?v=2.8"></script>
-  <script src="frontend/pages/attendance.js?v=2.8"></script>
-  <script src="frontend/app.js?v=2.8"></script>
+  <script src="frontend/utils/sanitizer.js?v=3.0"></script>
+  <script src="frontend/utils/theme.js?v=3.0"></script>
+  <script src="frontend/utils/exporter.js?v=3.0"></script>
+  <script src="frontend/components/header.js?v=3.0"></script>
+  <script src="frontend/components/footer.js?v=3.0"></script>
+  <script src="frontend/components/modals.js?v=3.0"></script>
+  <script src="frontend/components/toast.js?v=3.0"></script>
+  <script src="frontend/pages/signin.js?v=3.0"></script>
+  <script src="frontend/pages/menu.js?v=3.0"></script>
+  <script src="frontend/pages/events.js?v=3.0"></script>
+  <script src="frontend/pages/viewList.js?v=3.0"></script>
+  <script src="frontend/pages/exportPage.js?v=3.0"></script>
+  <script src="frontend/pages/attendance.js?v=3.0"></script>
+  <script src="frontend/app.js?v=3.0"></script>
 </body>
 </html>

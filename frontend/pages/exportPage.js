@@ -9,63 +9,63 @@
     const mount = document.getElementById('panel-export');
     if (!mount) return;
 
+    const secondaryBtnCls =
+      'w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer';
+
     mount.innerHTML = `
-      <div class="bg-surface border border-theme rounded-2xl p-6 mb-4 shadow-card">
-        <div class="text-[1.02rem] font-semibold mb-4 text-main">Export Attendance Data</div>
+      <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <h2 class="font-headline text-title-lg text-light-on-surface">Export Attendance Sheet</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">
+            Download branch-wise Excel attendance report(s) for this session.
+          </p>
+        </div>
         <button
           type="button"
           id="btn-download-excel"
           onclick="exportExcel()"
-          class="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-sans text-[0.9rem] font-semibold bg-primary hover:bg-primary-hover text-white shadow-btn-primary transition-all cursor-pointer focus:outline-none"
+          class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer"
         >
-          Download Excel Report(s)
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+          <span>Download Excel Report(s)</span>
         </button>
       </div>
 
-      <div class="bg-surface border border-theme rounded-2xl p-6 mb-4 shadow-card">
-        <div class="text-[0.74rem] font-semibold tracking-[0.05em] uppercase text-muted mb-3">Branch Summary (Attended)</div>
-        <div id="branch-summary"></div>
+      <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-sm">
+        <div class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Branch Summary (Attended)</div>
+        <div id="branch-summary" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden"></div>
       </div>
 
-      <div class="bg-surface border border-theme rounded-2xl p-6 shadow-card">
-        <div class="text-[0.74rem] font-semibold tracking-[0.05em] uppercase text-muted mb-3">Event &amp; Session Management</div>
-        <div class="flex flex-col gap-2.5">
+      <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Event &amp; Session Management</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
           <button
             type="button"
             id="btn-open-change-ev-pwd"
             onclick="openModal('modal-change-event-password')"
-            class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-sans text-[0.84rem] font-medium text-secondary hover:text-main bg-surface2 hover:bg-surface-hover border border-theme hover:border-strong transition-all cursor-pointer focus:outline-none"
+            class="${secondaryBtnCls}"
           >
-            Change Password
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">key</span>
+            <span>Change Password</span>
           </button>
-          <button
-            type="button"
-            onclick="leaveAttendanceScreen()"
-            class="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-xl font-sans text-[0.84rem] font-medium text-secondary hover:text-main bg-surface2 hover:bg-surface-hover border border-theme hover:border-strong transition-all cursor-pointer focus:outline-none"
-          >
-            Back to Menu
+          <button type="button" onclick="leaveAttendanceScreen()" class="${secondaryBtnCls}">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Back to Menu</span>
           </button>
-          <button
-            type="button"
-            onclick="confirmLogout()"
-            class="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-xl font-sans text-[0.84rem] font-medium text-secondary hover:text-main bg-surface2 hover:bg-surface-hover border border-theme hover:border-strong transition-all cursor-pointer focus:outline-none"
-          >
-            Sign Out
+          <button type="button" onclick="confirmLogout()" class="${secondaryBtnCls}">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+            <span>Sign Out</span>
           </button>
-          <div class="h-px bg-theme my-1.5"></div>
+        </div>
+
+        <div class="pt-gutter-md border-t border-light-outline-variant">
           <button
             type="button"
             onclick="openModal('modal-delete-event')"
-            class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-sans text-[0.84rem] font-medium bg-danger-bg text-danger border border-theme hover:border-danger/40 transition-all cursor-pointer focus:outline-none"
+            class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-10 rounded-full bg-light-error-container text-light-on-error-container border border-light-error/30 hover:opacity-90 font-label text-label-lg transition-colors duration-state-change cursor-pointer"
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 select-none">
-              <polyline points="3 6 5 6 21 6"></polyline>
-              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
-              <path d="M10 11v6"></path>
-              <path d="M14 11v6"></path>
-              <path d="M9 6V4h6v2"></path>
-            </svg>
-            Discard Event &amp; All Data
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_forever</span>
+            <span>Discard Event &amp; All Data</span>
           </button>
         </div>
       </div>
@@ -84,7 +84,8 @@
     const entries = Object.entries(branches);
 
     if (entries.length === 0) {
-      container.innerHTML = '<p class="text-muted text-[0.83rem]">No attendance data recorded yet.</p>';
+      container.innerHTML =
+        '<p class="p-gutter-md font-body text-body-md text-light-on-surface-variant">No attendance data recorded yet.</p>';
       return;
     }
 
@@ -93,19 +94,19 @@
         const safeBranch = escapeHtml(branch);
         const yearsStr = escapeHtml(Object.keys(groupByYear(students)).join(', '));
         return `
-          <div class="flex justify-between items-center py-2.5 border-b border-theme last:border-b-0">
+          <div class="flex justify-between items-center py-gutter-sm px-gutter-md border-b border-light-outline-variant last:border-b-0">
             <div>
-              <div class="font-semibold text-main">${safeBranch}</div>
-              <div class="text-[0.72rem] text-muted">${yearsStr}</div>
+              <div class="font-title text-title-md text-light-on-surface">${safeBranch}</div>
+              <div class="font-body text-body-sm text-light-on-surface-variant">${yearsStr}</div>
             </div>
-            <div class="font-mono text-[1.1rem] text-accent font-semibold">${students.length}</div>
+            <div class="font-mono text-title-lg text-light-primary font-semibold tabular-nums">${students.length}</div>
           </div>
         `;
       })
       .join('');
   }
 
-  function exportExcel() {
+    function exportExcel() {
     const { SecurityConfig, AuditService } = AttendX.Backend;
     const { toast } = AttendX.Components.Toast;
     const state = AttendX.State;

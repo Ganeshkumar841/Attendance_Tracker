@@ -21,265 +21,228 @@
     const mount = document.getElementById('app-modals-mount');
     if (!mount) return;
 
+    const inputCls =
+      'w-full rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm min-h-11 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change';
+    const pwdInputCls =
+      'w-full rounded-md bg-light-surface-container-low border border-light-outline-variant pl-gutter-md pr-11 py-gutter-sm min-h-11 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change';
+    const eyeBtnCls =
+      'absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer';
+    const secondaryBtnCls =
+      'flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer';
+    const primaryBtnCls =
+      'flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-10 rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none';
+    const dangerBtnCls =
+      'flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-10 rounded-full bg-light-error text-light-on-error hover:opacity-90 font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none';
+
     mount.innerHTML = `
       <div
         id="modal-edit-auth"
-        class="modal-overlay hidden fixed inset-0 bg-black/60 backdrop-blur-[4px] z-[500] items-center justify-center p-5"
+        class="modal-overlay hidden fixed inset-0 bg-light-scrim/40 backdrop-blur-[2px] z-[500] items-center justify-center p-gutter-md"
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-edit-auth-title"
       >
-        <div class="bg-surface border border-theme rounded-2xl p-6 sm:p-7 w-full max-w-[390px] shadow-card animate-modal-in">
-          <h3 id="modal-edit-auth-title" class="text-[1.12rem] font-semibold text-main mb-4">Authorization Required</h3>
-          <div class="mb-4">
-            <div class="flex items-center justify-between mb-1.5">
-              <label for="edit-auth-pass" class="text-[0.8rem] font-medium text-secondary">Event Password</label>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl w-full max-w-[420px] shadow-card animate-modal-in flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">lock</span>
+            <h3 id="modal-edit-auth-title" class="font-headline text-headline-md text-light-on-surface">Authorization Required</h3>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <label for="edit-auth-pass" class="font-label text-label-md text-light-on-surface">Event Password</label>
               <button
                 type="button"
                 onclick="openForgotEventPasswordModal(AttendX.State?.currentEvent?.id)"
-                class="bg-transparent border-none text-accent text-[0.76rem] font-medium cursor-pointer p-0 font-sans hover:underline focus:outline-none"
+                class="bg-transparent border-0 text-light-primary font-label text-label-md cursor-pointer p-0 hover:underline"
               >
                 Forgot password?
               </button>
             </div>
-            <div class="relative w-full">
+            <div class="relative flex items-center w-full">
               <input
                 type="password"
                 id="edit-auth-pass"
-                placeholder="••••••••"
+                placeholder="Enter event password"
                 onkeydown="if(event.key==='Enter') confirmEditAuth()"
-                class="w-full py-2.5 pl-3.5 pr-11 bg-input border border-theme rounded-xl text-main font-sans text-[0.92rem] focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all"
+                class="${pwdInputCls}"
               >
               <button
                 type="button"
                 onclick="togglePwd('edit-auth-pass', this)"
                 aria-label="Toggle password visibility"
-                class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-muted hover:text-main hover:bg-surface2 transition-colors cursor-pointer focus:outline-none select-none"
+                class="${eyeBtnCls}"
               >
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
               </button>
             </div>
           </div>
-          <div class="flex gap-2.5 mt-5">
-            <button
-              type="button"
-              onclick="closeModal('modal-edit-auth')"
-              class="flex-1 inline-flex items-center justify-center py-2.5 px-5 rounded-xl font-sans text-[0.86rem] font-medium text-secondary hover:text-main bg-surface2 hover:bg-surface-hover border border-theme hover:border-strong transition-all cursor-pointer focus:outline-none"
-            >
-              Cancel
-            </button>
-            <button
-              type="button"
-              id="btn-confirm-edit-auth"
-              onclick="confirmEditAuth()"
-              class="flex-1 inline-flex items-center justify-center py-2.5 px-5 rounded-xl font-sans text-[0.86rem] font-semibold bg-primary hover:bg-primary-hover text-white shadow-btn-primary transition-all cursor-pointer focus:outline-none"
-            >
-              Verify
-            </button>
+          <div class="flex gap-gutter-sm pt-gutter-xs">
+            <button type="button" onclick="closeModal('modal-edit-auth')" class="${secondaryBtnCls}">Cancel</button>
+            <button type="button" id="btn-confirm-edit-auth" onclick="confirmEditAuth()" class="${primaryBtnCls}">Verify</button>
           </div>
         </div>
       </div>
 
       <div
         id="modal-delete-confirm"
-        class="modal-overlay hidden fixed inset-0 bg-black/60 backdrop-blur-[4px] z-[500] items-center justify-center p-5"
+        class="modal-overlay hidden fixed inset-0 bg-light-scrim/40 backdrop-blur-[2px] z-[500] items-center justify-center p-gutter-md"
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-delete-confirm-title"
       >
-        <div class="bg-surface border border-theme rounded-2xl p-6 sm:p-7 w-full max-w-[390px] shadow-card animate-modal-in">
-          <h3 id="modal-delete-confirm-title" class="text-[1.12rem] font-semibold text-danger mb-2">Delete Entry?</h3>
-          <p id="delete-target-roll-wrap" class="text-[0.85rem] text-secondary mb-5">
-            <strong id="delete-target-roll" class="text-main font-mono font-semibold"></strong>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl w-full max-w-[420px] shadow-card animate-modal-in flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[22px] text-light-error" aria-hidden="true">delete</span>
+            <h3 id="modal-delete-confirm-title" class="font-headline text-headline-md text-light-error">Delete Entry?</h3>
+          </div>
+          <p id="delete-target-roll-wrap" class="font-body text-body-md text-light-on-surface-variant">
+            <strong id="delete-target-roll" class="text-light-on-surface font-mono font-medium"></strong>
           </p>
-          <div class="flex gap-2.5 mt-5">
-            <button
-              type="button"
-              onclick="closeModal('modal-delete-confirm')"
-              class="flex-1 inline-flex items-center justify-center py-2.5 px-5 rounded-xl font-sans text-[0.86rem] font-medium text-secondary hover:text-main bg-surface2 hover:bg-surface-hover border border-theme hover:border-strong transition-all cursor-pointer focus:outline-none"
-            >
-              Cancel
-            </button>
-            <button
-              type="button"
-              id="btn-execute-delete"
-              onclick="executeDelete()"
-              class="flex-1 inline-flex items-center justify-center py-2.5 px-5 rounded-xl font-sans text-[0.86rem] font-semibold bg-danger-bg text-danger border border-theme hover:border-danger/40 transition-all cursor-pointer focus:outline-none disabled:opacity-60 disabled:pointer-events-none"
-            >
-              Delete
-            </button>
+          <div class="flex gap-gutter-sm pt-gutter-xs">
+            <button type="button" onclick="closeModal('modal-delete-confirm')" class="${secondaryBtnCls}">Cancel</button>
+            <button type="button" id="btn-execute-delete" onclick="executeDelete()" class="${dangerBtnCls}">Delete</button>
           </div>
         </div>
       </div>
 
       <div
         id="modal-delete-event"
-        class="modal-overlay hidden fixed inset-0 bg-black/60 backdrop-blur-[4px] z-[500] items-center justify-center p-5"
+        class="modal-overlay hidden fixed inset-0 bg-light-scrim/40 backdrop-blur-[2px] z-[500] items-center justify-center p-gutter-md"
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-delete-event-title"
       >
-        <div class="bg-surface border border-theme rounded-2xl p-6 sm:p-7 w-full max-w-[390px] shadow-card animate-modal-in">
-          <h3 id="modal-delete-event-title" class="text-[1.12rem] font-semibold text-danger mb-4">Discard Event?</h3>
-          <div class="mb-4">
-            <label for="delete-event-pass" class="block text-[0.8rem] font-medium text-secondary mb-1.5">Event Password</label>
-            <div class="relative w-full">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl w-full max-w-[420px] shadow-card animate-modal-in flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[22px] text-light-error" aria-hidden="true">warning</span>
+            <h3 id="modal-delete-event-title" class="font-headline text-headline-md text-light-error">Discard Event?</h3>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="delete-event-pass" class="font-label text-label-md text-light-on-surface">Event Password</label>
+            <div class="relative flex items-center w-full">
               <input
                 type="password"
                 id="delete-event-pass"
-                placeholder="••••••••"
+                placeholder="Enter event password to confirm"
                 onkeydown="if(event.key==='Enter') executeDeleteEvent()"
-                class="w-full py-2.5 pl-3.5 pr-11 bg-input border border-theme rounded-xl text-main font-sans text-[0.92rem] focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all"
+                class="${pwdInputCls}"
               >
               <button
                 type="button"
                 onclick="togglePwd('delete-event-pass', this)"
                 aria-label="Toggle password visibility"
-                class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-muted hover:text-main hover:bg-surface2 transition-colors cursor-pointer focus:outline-none select-none"
+                class="${eyeBtnCls}"
               >
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
               </button>
             </div>
           </div>
-          <div class="flex gap-2.5 mt-5">
-            <button
-              type="button"
-              onclick="closeModal('modal-delete-event')"
-              class="flex-1 inline-flex items-center justify-center py-2.5 px-5 rounded-xl font-sans text-[0.86rem] font-medium text-secondary hover:text-main bg-surface2 hover:bg-surface-hover border border-theme hover:border-strong transition-all cursor-pointer focus:outline-none"
-            >
-              Cancel
-            </button>
-            <button
-              type="button"
-              id="btn-execute-delete-event"
-              onclick="executeDeleteEvent()"
-              class="flex-1 inline-flex items-center justify-center py-2.5 px-5 rounded-xl font-sans text-[0.86rem] font-semibold bg-danger-bg text-danger border border-theme hover:border-danger/40 transition-all cursor-pointer focus:outline-none disabled:opacity-60 disabled:pointer-events-none"
-            >
-              Delete Everything
-            </button>
+          <div class="flex gap-gutter-sm pt-gutter-xs">
+            <button type="button" onclick="closeModal('modal-delete-event')" class="${secondaryBtnCls}">Cancel</button>
+            <button type="button" id="btn-execute-delete-event" onclick="executeDeleteEvent()" class="${dangerBtnCls}">Delete Everything</button>
           </div>
         </div>
       </div>
 
       <div
         id="modal-change-event-password"
-        class="modal-overlay hidden fixed inset-0 bg-black/60 backdrop-blur-[4px] z-[500] items-center justify-center p-5"
+        class="modal-overlay hidden fixed inset-0 bg-light-scrim/40 backdrop-blur-[2px] z-[500] items-center justify-center p-gutter-md"
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-change-event-pwd-title"
       >
-        <div class="bg-surface border border-theme rounded-2xl p-6 sm:p-7 w-full max-w-[400px] shadow-card animate-modal-in">
-          <h3 id="modal-change-event-pwd-title" class="text-[1.12rem] font-semibold text-main mb-4">Change Password</h3>
-          <div class="flex flex-col gap-3.5">
-            <div>
-              <label for="change-ev-current-pass" class="block text-[0.8rem] font-medium text-secondary mb-1.5">Current Password</label>
-              <div class="relative w-full">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl w-full max-w-[420px] shadow-card animate-modal-in flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">key</span>
+            <h3 id="modal-change-event-pwd-title" class="font-headline text-headline-md text-light-on-surface">Change Password</h3>
+          </div>
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="change-ev-current-pass" class="font-label text-label-md text-light-on-surface">Current Password</label>
+              <div class="relative flex items-center w-full">
                 <input
                   type="password"
                   id="change-ev-current-pass"
                   placeholder="Current password"
-                  class="w-full py-2.5 pl-3.5 pr-11 bg-input border border-theme rounded-xl text-main font-sans text-[0.9rem] focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all"
+                  class="${pwdInputCls}"
                 >
                 <button
                   type="button"
                   onclick="togglePwd('change-ev-current-pass', this)"
                   aria-label="Toggle password visibility"
-                  class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-muted hover:text-main hover:bg-surface2 transition-colors cursor-pointer focus:outline-none select-none"
+                  class="${eyeBtnCls}"
                 >
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
                 </button>
               </div>
             </div>
-            <div>
-              <label for="change-ev-new-pass" class="block text-[0.8rem] font-medium text-secondary mb-1.5">New Password</label>
-              <div class="relative w-full">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="change-ev-new-pass" class="font-label text-label-md text-light-on-surface">New Password</label>
+              <div class="relative flex items-center w-full">
                 <input
                   type="password"
                   id="change-ev-new-pass"
                   placeholder="Min. 4 characters"
                   onkeydown="if(event.key==='Enter') executeChangeEventPassword()"
-                  class="w-full py-2.5 pl-3.5 pr-11 bg-input border border-theme rounded-xl text-main font-sans text-[0.9rem] focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all"
+                  class="${pwdInputCls}"
                 >
                 <button
                   type="button"
                   onclick="togglePwd('change-ev-new-pass', this)"
                   aria-label="Toggle password visibility"
-                  class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-muted hover:text-main hover:bg-surface2 transition-colors cursor-pointer focus:outline-none select-none"
+                  class="${eyeBtnCls}"
                 >
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
                 </button>
               </div>
             </div>
           </div>
-          <div class="flex gap-2.5 mt-5">
-            <button
-              type="button"
-              onclick="closeModal('modal-change-event-password')"
-              class="flex-1 inline-flex items-center justify-center py-2.5 px-5 rounded-xl font-sans text-[0.86rem] font-medium text-secondary hover:text-main bg-surface2 hover:bg-surface-hover border border-theme hover:border-strong transition-all cursor-pointer focus:outline-none"
-            >
-              Cancel
-            </button>
-            <button
-              type="button"
-              id="btn-submit-change-ev-pwd"
-              onclick="executeChangeEventPassword()"
-              class="flex-1 inline-flex items-center justify-center py-2.5 px-5 rounded-xl font-sans text-[0.86rem] font-semibold bg-primary hover:bg-primary-hover text-white shadow-btn-primary transition-all cursor-pointer focus:outline-none disabled:opacity-60 disabled:pointer-events-none"
-            >
-              Update Password
-            </button>
+          <div class="flex gap-gutter-sm pt-gutter-xs">
+            <button type="button" onclick="closeModal('modal-change-event-password')" class="${secondaryBtnCls}">Cancel</button>
+            <button type="button" id="btn-submit-change-ev-pwd" onclick="executeChangeEventPassword()" class="${primaryBtnCls}">Update Password</button>
           </div>
         </div>
       </div>
 
       <div
         id="modal-forgot-event-password"
-        class="modal-overlay hidden fixed inset-0 bg-black/60 backdrop-blur-[4px] z-[500] items-center justify-center p-5"
+        class="modal-overlay hidden fixed inset-0 bg-light-scrim/40 backdrop-blur-[2px] z-[500] items-center justify-center p-gutter-md"
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-forgot-ev-pwd-title"
       >
-        <div class="bg-surface border border-theme rounded-2xl p-6 sm:p-7 w-full max-w-[420px] shadow-card animate-modal-in">
-          <h3 id="modal-forgot-ev-pwd-title" class="text-[1.12rem] font-semibold text-main mb-4">Forgot Event Password</h3>
-          <div class="flex flex-col gap-3.5 mb-4">
-            <div>
-              <label for="forgot-ev-id-input" class="block text-[0.8rem] font-medium text-secondary mb-1.5">Event ID</label>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl w-full max-w-[440px] shadow-card animate-modal-in flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">mail</span>
+            <h3 id="modal-forgot-ev-pwd-title" class="font-headline text-headline-md text-light-on-surface">Forgot Event Password</h3>
+          </div>
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="forgot-ev-id-input" class="font-label text-label-md text-light-on-surface">Event ID</label>
               <input
                 type="text"
                 id="forgot-ev-id-input"
                 placeholder="e.g. EV2405"
                 maxlength="20"
                 oninput="this.value=this.value.toUpperCase()"
-                class="w-full py-2.5 px-3.5 bg-input border border-theme rounded-xl text-main font-mono text-[0.92rem] tracking-[0.08em] uppercase focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all"
+                class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm min-h-11 font-mono text-mono-md text-light-on-surface uppercase tracking-wider placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change"
               >
             </div>
-            <div>
-              <label for="forgot-ev-email-input" class="block text-[0.8rem] font-medium text-secondary mb-1.5">Creator Email</label>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="forgot-ev-email-input" class="font-label text-label-md text-light-on-surface">Creator Email</label>
               <input
                 type="email"
                 id="forgot-ev-email-input"
-                placeholder="Email"
+                placeholder="creator@attendx.edu"
                 onkeydown="if(event.key==='Enter') submitForgotEventPassword()"
-                class="w-full py-2.5 px-3.5 bg-input border border-theme rounded-xl text-main font-sans text-[0.92rem] focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all"
+                class="${inputCls}"
               >
             </div>
           </div>
-          <div id="forgot-ev-status-box" class="hidden mb-4 py-3 px-3.5 rounded-xl text-[0.8rem] leading-relaxed border border-theme bg-surface2 text-main"></div>
-          <div class="flex gap-2.5 mt-4">
-            <button
-              type="button"
-              onclick="closeModal('modal-forgot-event-password')"
-              class="flex-1 inline-flex items-center justify-center py-2.5 px-5 rounded-xl font-sans text-[0.86rem] font-medium text-secondary hover:text-main bg-surface2 hover:bg-surface-hover border border-theme hover:border-strong transition-all cursor-pointer focus:outline-none"
-            >
-              Close
-            </button>
-            <button
-              type="button"
-              id="btn-submit-forgot-ev-pwd"
-              onclick="submitForgotEventPassword()"
-              class="flex-1 inline-flex items-center justify-center py-2.5 px-5 rounded-xl font-sans text-[0.86rem] font-semibold bg-primary hover:bg-primary-hover text-white shadow-btn-primary transition-all cursor-pointer focus:outline-none disabled:opacity-60 disabled:pointer-events-none"
-            >
-              Send Password
-            </button>
+          <div id="forgot-ev-status-box" class="hidden py-gutter-sm px-gutter-md rounded-md font-body text-body-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface"></div>
+          <div class="flex gap-gutter-sm pt-gutter-xs">
+            <button type="button" onclick="closeModal('modal-forgot-event-password')" class="${secondaryBtnCls}">Close</button>
+            <button type="button" id="btn-submit-forgot-ev-pwd" onclick="submitForgotEventPassword()" class="${primaryBtnCls}">Send Password</button>
           </div>
         </div>
       </div>

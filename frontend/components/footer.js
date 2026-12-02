@@ -7,10 +7,8 @@
     if (!mount) return;
 
     mount.innerHTML = `
-      <footer class="w-full py-3.5 px-5 border-t border-theme bg-surface/60 text-center text-[0.76rem] text-muted">
-        <div class="max-w-[760px] mx-auto flex items-center justify-center text-center">
-          <strong class="font-medium text-secondary">AttendX</strong>
-        </div>
+      <footer class="py-gutter-md px-gutter-xl text-center border-t border-light-outline-variant bg-light-surface-container-lowest">
+        <span class="font-body text-body-sm text-light-on-surface-variant">AttendX · Campus Event &amp; Attendance Platform</span>
       </footer>
     `;
   }

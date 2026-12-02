@@ -208,7 +208,7 @@
     if (id === 'screen-attendance') {
       AttendX.Pages.Attendance.updateAttendanceUI();
     }
-    if (id === 'screen-join' || id === 'screen-student-events') {
+    if (id === 'screen-join' || id === 'screen-student-events' || id === 'screen-role' || id === 'screen-menu') {
       AttendX.Pages.Events.fetchRecentEvents();
     }
 

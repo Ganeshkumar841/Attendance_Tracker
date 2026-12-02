@@ -31,216 +31,212 @@
     const mount = document.getElementById('page-events-mount');
     if (!mount) return;
 
-    mount.innerHTML = `
-      <section id="screen-create" class="screen hidden flex-1 flex-col">
-        <div class="flex-1 flex flex-col justify-center py-8 px-4 sm:px-5">
-          <div class="max-w-[490px] mx-auto w-full">
-            <button
-              type="button"
-              onclick="showScreen('screen-menu')"
-              class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-surface2 hover:bg-surface-hover border border-theme hover:border-strong text-secondary hover:text-main cursor-pointer text-[0.8rem] font-medium font-sans mb-4 transition-all focus:outline-none"
-            >
-              ← Back to Menu
-            </button>
-            <div class="text-[1.6rem] font-semibold mb-5 tracking-[-0.025em] text-main">Create Event</div>
+    const fieldCls =
+      'w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm min-h-11 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change';
+    const backBtnCls =
+      'inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer';
+    const primaryBtnCls =
+      'w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none';
+    const secondaryBtnCls =
+      'w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer';
 
-            <div class="bg-surface border border-theme rounded-2xl p-5 sm:p-7 shadow-card flex flex-col gap-4">
-              <div>
-                <label for="ev-name" class="block text-[0.8rem] font-medium text-secondary mb-1.5">
-                  Event Name <span class="text-danger">*</span>
+    mount.innerHTML = `
+      <!-- Create Event Screen -->
+      <section id="screen-create" class="screen hidden flex-1 flex-col">
+        <div class="max-w-2xl mx-auto w-full flex flex-col gap-gutter-lg py-gutter-xs">
+          <!-- Contextual Top Bar -->
+          <div class="flex items-center justify-between gap-gutter-md">
+            <button type="button" onclick="showScreen('screen-menu')" class="${backBtnCls}">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+              <span class="font-label text-label-md">Back to Menu</span>
+            </button>
+
+            <span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container">
+              <span class="font-label text-label-md">Coordinator / Staff</span>
+            </span>
+          </div>
+
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface">Create Event</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">
+              Set up a new session to generate an attendance code and pre-registration sheet.
+            </p>
+          </div>
+
+          <!-- Event Creation Form Card -->
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+            <label class="flex flex-col gap-gutter-xs w-full">
+              <span class="font-label text-label-md text-light-on-surface">Event Name <span class="text-light-error">*</span></span>
+              <input type="text" id="ev-name" maxlength="120" placeholder="Tech Symposium 2026" class="${fieldCls}">
+            </label>
+
+            <label class="inline-flex items-center gap-gutter-sm cursor-pointer select-none w-fit">
+              <input
+                type="checkbox"
+                id="ev-single-day"
+                checked
+                onchange="toggleSingleDayEvent(this.checked)"
+                class="w-4 h-4 rounded-sm border-light-outline text-light-primary-container focus:ring-light-primary cursor-pointer"
+              >
+              <span class="font-label text-label-lg text-light-on-surface">Single-day event</span>
+            </label>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div id="ev-start-date-wrap" class="md:col-span-2 flex flex-col gap-gutter-xs">
+                <label for="ev-date" id="ev-date-label" class="font-label text-label-md text-light-on-surface">
+                  Start Date <span class="text-light-error">*</span>
                 </label>
                 <input
-                  type="text"
-                  id="ev-name"
-                  maxlength="120"
-                  placeholder="Tech Symposium 2026"
-                  class="w-full py-2.5 px-3.5 bg-input border border-theme rounded-xl text-main font-sans text-[0.92rem] focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all"
+                  type="date"
+                  id="ev-date"
+                  onchange="handleStartDateChange(this.value)"
+                  class="${fieldCls} tabular-nums"
                 >
               </div>
 
-              <label class="inline-flex items-center gap-2.5 text-[0.84rem] font-medium text-secondary cursor-pointer">
+              <div id="ev-end-date-wrap" class="hidden flex-col gap-gutter-xs">
+                <label for="ev-end-date" class="font-label text-label-md text-light-on-surface">
+                  End Date <span class="text-light-error">*</span>
+                </label>
                 <input
-                  type="checkbox"
-                  id="ev-single-day"
-                  checked
-                  onchange="toggleSingleDayEvent(this.checked)"
-                  class="w-4 h-4 rounded border-theme text-primary focus:ring-primary/20 cursor-pointer accent-blue-600"
+                  type="date"
+                  id="ev-end-date"
+                  class="${fieldCls} tabular-nums"
                 >
-                <span>Single-day event</span>
+              </div>
+            </div>
+
+            <!-- Start Time & End Time -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="ev-start-hour" class="font-label text-label-md text-light-on-surface">
+                  Start Time <span class="text-light-error">*</span>
+                </label>
+                <input type="hidden" id="ev-time" value="09:00 AM">
+                <div class="flex items-center gap-gutter-xs rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs min-h-11 focus-within:border-light-primary focus-within:ring-2 focus-within:ring-light-primary/20">
+                  <select
+                    id="ev-start-hour"
+                    aria-label="Start Hour"
+                    onchange="syncTimePickerValue('start')"
+                    class="border-0 bg-transparent font-body text-body-md text-light-on-surface tabular-nums focus:ring-0 py-0 pl-1 pr-6 cursor-pointer"
+                  >
+                    ${buildHourOptions(9)}
+                  </select>
+                  <span class="text-light-on-surface-variant select-none">:</span>
+                  <select
+                    id="ev-start-min"
+                    aria-label="Start Minute"
+                    onchange="syncTimePickerValue('start')"
+                    class="border-0 bg-transparent font-body text-body-md text-light-on-surface tabular-nums focus:ring-0 py-0 pl-1 pr-6 cursor-pointer"
+                  >
+                    ${buildMinuteOptions(0)}
+                  </select>
+                  <div class="ml-auto inline-flex rounded-full bg-light-surface-container p-gutter-xs">
+                    <button
+                      type="button"
+                      id="ev-start-am"
+                      onclick="setTimePeriod('start', 'AM')"
+                      class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-sm transition-colors duration-state-change cursor-pointer"
+                    >
+                      AM
+                    </button>
+                    <button
+                      type="button"
+                      id="ev-start-pm"
+                      onclick="setTimePeriod('start', 'PM')"
+                      class="px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change cursor-pointer"
+                    >
+                      PM
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="ev-end-hour" class="font-label text-label-md text-light-on-surface">
+                  End Time <span class="text-light-error">*</span>
+                </label>
+                <input type="hidden" id="ev-end-time" value="11:00 AM">
+                <div class="flex items-center gap-gutter-xs rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs min-h-11 focus-within:border-light-primary focus-within:ring-2 focus-within:ring-light-primary/20">
+                  <select
+                    id="ev-end-hour"
+                    aria-label="End Hour"
+                    onchange="syncTimePickerValue('end')"
+                    class="border-0 bg-transparent font-body text-body-md text-light-on-surface tabular-nums focus:ring-0 py-0 pl-1 pr-6 cursor-pointer"
+                  >
+                    ${buildHourOptions(11)}
+                  </select>
+                  <span class="text-light-on-surface-variant select-none">:</span>
+                  <select
+                    id="ev-end-min"
+                    aria-label="End Minute"
+                    onchange="syncTimePickerValue('end')"
+                    class="border-0 bg-transparent font-body text-body-md text-light-on-surface tabular-nums focus:ring-0 py-0 pl-1 pr-6 cursor-pointer"
+                  >
+                    ${buildMinuteOptions(0)}
+                  </select>
+                  <div class="ml-auto inline-flex rounded-full bg-light-surface-container p-gutter-xs">
+                    <button
+                      type="button"
+                      id="ev-end-am"
+                      onclick="setTimePeriod('end', 'AM')"
+                      class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-sm transition-colors duration-state-change cursor-pointer"
+                    >
+                      AM
+                    </button>
+                    <button
+                      type="button"
+                      id="ev-end-pm"
+                      onclick="setTimePeriod('end', 'PM')"
+                      class="px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change cursor-pointer"
+                    >
+                      PM
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Venue & Organization -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface">Venue (optional)</span>
+                <input type="text" id="ev-venue" maxlength="120" placeholder="Auditorium B" class="${fieldCls}">
               </label>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div id="ev-start-date-wrap" class="sm:col-span-2">
-                  <label for="ev-date" id="ev-date-label" class="block text-[0.8rem] font-medium text-secondary mb-1.5">
-                    Start Date <span class="text-danger">*</span>
-                  </label>
-                  <input
-                    type="date"
-                    id="ev-date"
-                    onchange="handleStartDateChange(this.value)"
-                    class="w-full py-2.5 px-3.5 bg-input border border-theme rounded-xl text-main font-sans text-[0.9rem] focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all"
-                  >
-                </div>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface">Organization / Club (optional)</span>
+                <input type="text" id="ev-org" maxlength="120" placeholder="ACM Student Chapter" class="${fieldCls}">
+              </label>
+            </div>
 
-                <div id="ev-end-date-wrap" class="hidden">
-                  <label for="ev-end-date" class="block text-[0.8rem] font-medium text-secondary mb-1.5">
-                    End Date <span class="text-danger">*</span>
-                  </label>
-                  <input
-                    type="date"
-                    id="ev-end-date"
-                    class="w-full py-2.5 px-3.5 bg-input border border-theme rounded-xl text-main font-sans text-[0.9rem] focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all"
-                  >
-                </div>
+            <!-- Event Password -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="ev-pass" class="font-label text-label-md text-light-on-surface">
+                Event Password <span class="text-light-error">*</span>
+              </label>
+              <div class="relative flex items-center">
+                <input
+                  type="password"
+                  id="ev-pass"
+                  placeholder="Min. 4 characters"
+                  onkeydown="if(event.key==='Enter') createNewEvent()"
+                  class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant pl-gutter-md pr-11 py-gutter-sm min-h-11 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change"
+                >
+                <button
+                  type="button"
+                  onclick="togglePwd('ev-pass', this)"
+                  aria-label="Toggle event password visibility"
+                  class="absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
+                >
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
               </div>
+            </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div>
-                  <label for="ev-start-hour" class="block text-[0.8rem] font-medium text-secondary mb-1.5">
-                    Start Time <span class="text-danger">*</span>
-                  </label>
-                  <input type="hidden" id="ev-time" value="09:00 AM">
-                  <div class="flex items-center justify-between bg-input border border-theme rounded-xl px-3 py-2 gap-1.5 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all">
-                    <div class="flex items-center gap-1">
-                      <select
-                        id="ev-start-hour"
-                        aria-label="Start Hour"
-                        onchange="syncTimePickerValue('start')"
-                        class="bg-transparent text-main font-sans text-[0.9rem] font-normal py-0.5 px-1 rounded focus:outline-none cursor-pointer"
-                      >
-                        ${buildHourOptions(9)}
-                      </select>
-                      <span class="text-muted font-sans text-[0.9rem] select-none">:</span>
-                      <select
-                        id="ev-start-min"
-                        aria-label="Start Minute"
-                        onchange="syncTimePickerValue('start')"
-                        class="bg-transparent text-main font-sans text-[0.9rem] font-normal py-0.5 px-1 rounded focus:outline-none cursor-pointer"
-                      >
-                        ${buildMinuteOptions(0)}
-                      </select>
-                    </div>
-                    <div class="flex items-center bg-surface2 rounded-lg p-0.5 border border-theme">
-                      <button
-                        type="button"
-                        id="ev-start-am"
-                        onclick="setTimePeriod('start', 'AM')"
-                        class="py-0.5 px-2 rounded-md text-[0.78rem] font-medium font-sans transition-all bg-surface text-main border border-theme"
-                      >
-                        AM
-                      </button>
-                      <button
-                        type="button"
-                        id="ev-start-pm"
-                        onclick="setTimePeriod('start', 'PM')"
-                        class="py-0.5 px-2 rounded-md text-[0.78rem] font-normal font-sans transition-all bg-transparent text-muted hover:text-main border border-transparent"
-                      >
-                        PM
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                <div>
-                  <label for="ev-end-hour" class="block text-[0.8rem] font-medium text-secondary mb-1.5">
-                    End Time <span class="text-danger">*</span>
-                  </label>
-                  <input type="hidden" id="ev-end-time" value="11:00 AM">
-                  <div class="flex items-center justify-between bg-input border border-theme rounded-xl px-3 py-2 gap-1.5 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all">
-                    <div class="flex items-center gap-1">
-                      <select
-                        id="ev-end-hour"
-                        aria-label="End Hour"
-                        onchange="syncTimePickerValue('end')"
-                        class="bg-transparent text-main font-sans text-[0.9rem] font-normal py-0.5 px-1 rounded focus:outline-none cursor-pointer"
-                      >
-                        ${buildHourOptions(11)}
-                      </select>
-                      <span class="text-muted font-sans text-[0.9rem] select-none">:</span>
-                      <select
-                        id="ev-end-min"
-                        aria-label="End Minute"
-                        onchange="syncTimePickerValue('end')"
-                        class="bg-transparent text-main font-sans text-[0.9rem] font-normal py-0.5 px-1 rounded focus:outline-none cursor-pointer"
-                      >
-                        ${buildMinuteOptions(0)}
-                      </select>
-                    </div>
-                    <div class="flex items-center bg-surface2 rounded-lg p-0.5 border border-theme">
-                      <button
-                        type="button"
-                        id="ev-end-am"
-                        onclick="setTimePeriod('end', 'AM')"
-                        class="py-0.5 px-2 rounded-md text-[0.78rem] font-medium font-sans transition-all bg-surface text-main border border-theme"
-                      >
-                        AM
-                      </button>
-                      <button
-                        type="button"
-                        id="ev-end-pm"
-                        onclick="setTimePeriod('end', 'PM')"
-                        class="py-0.5 px-2 rounded-md text-[0.78rem] font-normal font-sans transition-all bg-transparent text-muted hover:text-main border border-transparent"
-                      >
-                        PM
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div>
-                  <label for="ev-venue" class="block text-[0.8rem] font-medium text-secondary mb-1.5">Venue (optional)</label>
-                  <input
-                    type="text"
-                    id="ev-venue"
-                    maxlength="120"
-                    placeholder="Auditorium B"
-                    class="w-full py-2.5 px-3.5 bg-input border border-theme rounded-xl text-main font-sans text-[0.9rem] focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all"
-                  >
-                </div>
-
-                <div>
-                  <label for="ev-org" class="block text-[0.8rem] font-medium text-secondary mb-1.5">Organization / Club (optional)</label>
-                  <input
-                    type="text"
-                    id="ev-org"
-                    maxlength="120"
-                    placeholder="ACM Student Chapter"
-                    class="w-full py-2.5 px-3.5 bg-input border border-theme rounded-xl text-main font-sans text-[0.9rem] focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all"
-                  >
-                </div>
-              </div>
-
-              <div>
-                <label for="ev-pass" class="block text-[0.8rem] font-medium text-secondary mb-1.5">
-                  Event Password <span class="text-danger">*</span>
-                </label>
-                <div class="relative w-full">
-                  <input
-                    type="password"
-                    id="ev-pass"
-                    placeholder="Min. 4 characters"
-                    onkeydown="if(event.key==='Enter') createNewEvent()"
-                    class="w-full py-2.5 pl-3.5 pr-11 bg-input border border-theme rounded-xl text-main font-sans text-[0.92rem] focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all"
-                  >
-                  <button
-                    type="button"
-                    onclick="togglePwd('ev-pass', this)"
-                    aria-label="Toggle password visibility"
-                    class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-muted hover:text-main hover:bg-surface2 transition-colors cursor-pointer focus:outline-none select-none"
-                  >
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-                  </button>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                id="btn-create-event"
-                onclick="createNewEvent()"
-                class="mt-1 w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-sans text-[0.9rem] font-semibold bg-primary hover:bg-primary-hover text-white shadow-btn-primary transition-all cursor-pointer focus:outline-none disabled:opacity-60 disabled:pointer-events-none"
-              >
+            <!-- Submit Action -->
+            <div class="pt-gutter-xs">
+              <button type="button" id="btn-create-event" onclick="createNewEvent()" class="${primaryBtnCls}">
                 Create Event
               </button>
             </div>
@@ -248,179 +244,180 @@
         </div>
       </section>
 
+      <!-- Event Created Screen -->
       <section id="screen-event-created" class="screen hidden flex-1 flex-col">
-        <div class="flex-1 flex flex-col justify-center py-8 px-4 sm:px-5">
-          <div class="max-w-[480px] mx-auto w-full">
-            <div class="text-[1.6rem] font-semibold mb-5 tracking-[-0.025em] text-main text-center">Event Created</div>
-
-            <div class="bg-surface-tint border border-dashed border-strong rounded-2xl p-6 text-center mb-4">
-              <div class="text-[0.72rem] text-accent uppercase tracking-[0.08em] mb-1 font-semibold">Event ID</div>
-              <div id="display-event-id" class="font-mono text-[2rem] font-semibold text-main tracking-[0.12em]">EV0000</div>
+        <div class="max-w-xl mx-auto w-full flex flex-col gap-gutter-lg py-gutter-md">
+          <div class="text-center">
+            <div class="w-12 h-12 rounded-full bg-success-container text-on-success-container inline-flex items-center justify-center mb-gutter-sm">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">check_circle</span>
             </div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface">Event Created</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">
+              Share this Event ID with co-organizers or students to track attendance.
+            </p>
+          </div>
 
-            <div class="bg-surface border border-theme rounded-2xl p-5 shadow-card mb-4">
-              <div class="text-[0.72rem] text-muted mb-1 uppercase tracking-[0.05em] font-semibold">Event Name</div>
-              <div id="display-event-name" class="font-semibold text-[1.04rem] text-main break-words"></div>
-              <div class="text-[0.72rem] text-muted mt-3.5 mb-1 uppercase tracking-[0.05em] font-semibold">Schedule</div>
-              <div id="display-event-dt" class="text-[0.9rem] text-accent font-medium"></div>
+          <div class="bg-light-secondary-container/35 border border-dashed border-light-primary rounded-xl p-gutter-lg text-center">
+            <p class="font-label text-label-md text-light-primary uppercase tracking-wider mb-gutter-xs">Event ID</p>
+            <div id="display-event-id" class="font-mono text-display-md text-light-on-surface tracking-widest">EV0000</div>
+          </div>
+
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+            <div>
+              <p class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Event Name</p>
+              <div id="display-event-name" class="font-headline text-title-lg text-light-on-surface mt-0.5 break-words"></div>
             </div>
-
-            <div id="display-email-confirmation" class="bg-success-bg border border-theme rounded-xl py-3 px-4 mb-5 text-[0.8rem] text-success leading-relaxed">
-              Confirmation email sent to <strong id="display-creator-email" class="font-semibold"></strong>.
-            </div>
-
-            <div class="flex flex-col gap-2.5">
-              <button
-                type="button"
-                onclick="enterAttendance()"
-                class="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-sans text-[0.9rem] font-semibold bg-primary hover:bg-primary-hover text-white shadow-btn-primary transition-all cursor-pointer focus:outline-none"
-              >
-                Open Event Session
-              </button>
-              <button
-                type="button"
-                onclick="copyEventId()"
-                class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-xl font-sans text-[0.86rem] font-medium text-secondary hover:text-main bg-surface2 hover:bg-surface-hover border border-theme hover:border-strong transition-all cursor-pointer focus:outline-none"
-              >
-                Copy Event ID
-              </button>
-              <button
-                type="button"
-                onclick="showScreen('screen-menu')"
-                class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-xl font-sans text-[0.86rem] font-medium text-secondary hover:text-main bg-surface2 hover:bg-surface-hover border border-theme hover:border-strong transition-all cursor-pointer focus:outline-none"
-              >
-                ← Back to Menu
-              </button>
+            <div class="pt-gutter-sm border-t border-light-outline-variant">
+              <p class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Schedule</p>
+              <div id="display-event-dt" class="font-body text-body-md text-light-primary font-medium mt-0.5 tabular-nums"></div>
             </div>
           </div>
-        </div>
-      </section>
 
-      <section id="screen-join" class="screen hidden flex-1 flex-col">
-        <div class="flex-1 flex flex-col justify-start py-8 px-4 sm:px-5">
-          <div class="max-w-[480px] mx-auto w-full">
-            <button
-              type="button"
-              onclick="showScreen('screen-menu')"
-              class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-surface2 hover:bg-surface-hover border border-theme hover:border-strong text-secondary hover:text-main cursor-pointer text-[0.8rem] font-medium font-sans mb-4 transition-all focus:outline-none"
-            >
-              ← Back to Menu
+          <div id="display-email-confirmation" class="bg-success-container border border-success/30 rounded-lg py-gutter-sm px-gutter-md font-body text-body-sm text-on-success-container">
+            Confirmation email sent to <strong id="display-creator-email" class="font-semibold"></strong>.
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <button type="button" onclick="enterAttendance()" class="${primaryBtnCls}">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+              <span>Open Event Session</span>
             </button>
-            <div class="text-[1.6rem] font-semibold mb-5 tracking-[-0.025em] text-main">Join Event</div>
-
-            <div class="bg-surface border border-theme rounded-2xl p-5 sm:p-7 shadow-card flex flex-col gap-4">
-              <div>
-                <label for="join-id" class="block text-[0.8rem] font-medium text-secondary mb-1.5">Event ID</label>
-                <input
-                  type="text"
-                  id="join-id"
-                  placeholder="e.g. EV2405"
-                  oninput="this.value=this.value.toUpperCase()"
-                  onkeydown="if(event.key==='Enter') joinEvent()"
-                  class="w-full py-2.5 px-3.5 bg-input border border-theme rounded-xl text-main font-mono text-[0.92rem] tracking-[0.08em] uppercase focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all"
-                >
-              </div>
-
-              <div>
-                <div class="flex items-center justify-between mb-1.5">
-                  <label for="join-pass" class="text-[0.8rem] font-medium text-secondary">Event Password</label>
-                  <button
-                    type="button"
-                    id="btn-forgot-event-pwd"
-                    onclick="openForgotEventPasswordModal()"
-                    class="bg-transparent border-none text-accent text-[0.78rem] font-medium cursor-pointer p-0 font-sans hover:underline focus:outline-none"
-                  >
-                    Forgot event password?
-                  </button>
-                </div>
-                <div class="relative w-full">
-                  <input
-                    type="password"
-                    id="join-pass"
-                    placeholder="••••••••"
-                    onkeydown="if(event.key==='Enter') joinEvent()"
-                    class="w-full py-2.5 pl-3.5 pr-11 bg-input border border-theme rounded-xl text-main font-sans text-[0.92rem] focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all"
-                  >
-                  <button
-                    type="button"
-                    onclick="togglePwd('join-pass', this)"
-                    aria-label="Toggle password visibility"
-                    class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-muted hover:text-main hover:bg-surface2 transition-colors cursor-pointer focus:outline-none select-none"
-                  >
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-                  </button>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                id="btn-join-event"
-                onclick="joinEvent()"
-                class="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-sans text-[0.9rem] font-semibold bg-primary hover:bg-primary-hover text-white shadow-btn-primary transition-all cursor-pointer focus:outline-none disabled:opacity-60 disabled:pointer-events-none"
-              >
-                Join Event
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <button type="button" onclick="copyEventId()" class="${secondaryBtnCls}">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+                <span>Copy Event ID</span>
               </button>
-            </div>
-
-            <div class="mt-8">
-              <div class="text-[0.74rem] font-semibold tracking-[0.05em] uppercase text-muted mb-3 flex items-center gap-2.5">
-                <span class="flex-1 h-px bg-theme"></span>
-                <span>Recent Events</span>
-                <span class="flex-1 h-px bg-theme"></span>
-              </div>
-              <div id="recent-events-list" class="flex flex-col gap-2"></div>
+              <button type="button" onclick="showScreen('screen-menu')" class="${secondaryBtnCls}">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+                <span>Back to Menu</span>
+              </button>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="screen-student-events" class="screen hidden flex-1 flex-col">
-        <div class="flex-1 flex flex-col justify-start py-8 px-4 sm:px-5">
-          <div class="max-w-[500px] mx-auto w-full">
-            <div class="text-[1.6rem] font-semibold mb-5 tracking-[-0.025em] text-main">Check Event Attendance</div>
+      <!-- Join Event Screen (Coordinator) -->
+      <section id="screen-join" class="screen hidden flex-1 flex-col">
+        <div class="max-w-2xl mx-auto w-full flex flex-col gap-gutter-lg py-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <button type="button" onclick="showScreen('screen-menu')" class="${backBtnCls}">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+              <span class="font-label text-label-md">Back to Menu</span>
+            </button>
+            <span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container">
+              <span class="font-label text-label-md">Coordinator / Staff</span>
+            </span>
+          </div>
 
-            <div class="bg-surface border border-theme rounded-2xl p-5 sm:p-7 shadow-card flex flex-col gap-4">
-              <div>
-                <label for="student-join-id" class="block text-[0.8rem] font-medium text-secondary mb-1.5">Event ID</label>
-                <input
-                  type="text"
-                  id="student-join-id"
-                  placeholder="e.g. EV2405"
-                  maxlength="20"
-                  oninput="this.value=this.value.toUpperCase()"
-                  onkeydown="if(event.key==='Enter') joinEventAsStudent()"
-                  class="w-full py-2.5 px-3.5 bg-input border border-theme rounded-xl text-main font-mono text-[0.92rem] tracking-[0.08em] uppercase focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all"
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface">Join Event</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">
+              Unlock an existing event session with its Event ID and coordinator password.
+            </p>
+          </div>
+
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="join-id" class="font-label text-label-md text-light-on-surface">Event ID</label>
+              <input
+                type="text"
+                id="join-id"
+                placeholder="e.g. EV2405"
+                oninput="this.value=this.value.toUpperCase()"
+                onkeydown="if(event.key==='Enter') joinEvent()"
+                class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm min-h-11 font-mono text-mono-md text-light-on-surface uppercase tracking-wider placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change"
+              >
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <label for="join-pass" class="font-label text-label-md text-light-on-surface">Event Password</label>
+                <button
+                  type="button"
+                  id="btn-forgot-event-pwd"
+                  onclick="openForgotEventPasswordModal()"
+                  class="bg-transparent border-0 text-light-primary font-label text-label-md cursor-pointer p-0 hover:underline"
                 >
+                  Forgot event password?
+                </button>
               </div>
-
-              <button
-                type="button"
-                id="btn-student-view-event"
-                onclick="joinEventAsStudent()"
-                class="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-sans text-[0.9rem] font-semibold bg-primary hover:bg-primary-hover text-white shadow-btn-primary transition-all cursor-pointer focus:outline-none disabled:opacity-60 disabled:pointer-events-none"
-              >
-                View Attendance List
-              </button>
-            </div>
-
-            <div class="mt-8">
-              <div class="text-[0.74rem] font-semibold tracking-[0.05em] uppercase text-muted mb-3 flex items-center gap-2.5">
-                <span class="flex-1 h-px bg-theme"></span>
-                <span>Recent Campus Events</span>
-                <span class="flex-1 h-px bg-theme"></span>
+              <div class="relative flex items-center">
+                <input
+                  type="password"
+                  id="join-pass"
+                  placeholder="Enter event password"
+                  onkeydown="if(event.key==='Enter') joinEvent()"
+                  class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant pl-gutter-md pr-11 py-gutter-sm min-h-11 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change"
+                >
+                <button
+                  type="button"
+                  onclick="togglePwd('join-pass', this)"
+                  aria-label="Toggle password visibility"
+                  class="absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
+                >
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
               </div>
-              <div id="student-recent-events-list" class="flex flex-col gap-2"></div>
             </div>
 
-            <div class="mt-8 text-center">
-              <button
-                type="button"
-                onclick="logout()"
-                class="inline-flex items-center justify-center py-2.5 px-5 rounded-xl font-sans text-[0.82rem] font-medium text-secondary hover:text-main bg-surface2 hover:bg-surface-hover border border-theme hover:border-strong transition-all cursor-pointer focus:outline-none"
-              >
-                Sign Out
-              </button>
+            <button type="button" id="btn-join-event" onclick="joinEvent()" class="${primaryBtnCls}">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+              <span>Join Event</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-light-on-surface">Recent Events</h2>
             </div>
+            <div id="recent-events-list" class="flex flex-col gap-gutter-sm"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Student Portal Events Screen -->
+      <section id="screen-student-events" class="screen hidden flex-1 flex-col">
+        <div class="max-w-2xl mx-auto w-full flex flex-col gap-gutter-lg py-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <button type="button" onclick="switchRoleScreen()" class="${backBtnCls}">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+              <span class="font-label text-label-md">Portal Menu</span>
+            </button>
+            <span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container">
+              <span class="font-label text-label-md">Student Portal</span>
+            </span>
+          </div>
+
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface">Check Event Attendance</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">
+              Enter an Event ID or pick a recent campus session to verify your attendance status.
+            </p>
+          </div>
+
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="student-join-id" class="font-label text-label-md text-light-on-surface">Event ID</label>
+              <input
+                type="text"
+                id="student-join-id"
+                placeholder="e.g. EV2405"
+                maxlength="20"
+                oninput="this.value=this.value.toUpperCase()"
+                onkeydown="if(event.key==='Enter') joinEventAsStudent()"
+                class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm min-h-11 font-mono text-mono-md text-light-on-surface uppercase tracking-wider placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change"
+              >
+            </div>
+
+            <button type="button" id="btn-student-view-event" onclick="joinEventAsStudent()" class="${primaryBtnCls}">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              <span>View Attendance List</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-light-on-surface">Recent Campus Events</h2>
+            <div id="student-recent-events-list" class="flex flex-col gap-gutter-sm"></div>
           </div>
         </div>
       </section>
@@ -438,14 +435,20 @@
     const endDateInput = document.getElementById('ev-end-date');
 
     if (singleDay) {
-      if (endWrap) endWrap.classList.add('hidden');
-      if (startWrap) startWrap.className = 'sm:col-span-2';
+      if (endWrap) {
+        endWrap.classList.add('hidden');
+        endWrap.classList.remove('flex');
+      }
+      if (startWrap) startWrap.className = 'md:col-span-2 flex flex-col gap-gutter-xs';
       if (endDateInput && startDateInput) {
         endDateInput.value = startDateInput.value;
       }
     } else {
-      if (endWrap) endWrap.classList.remove('hidden');
-      if (startWrap) startWrap.className = '';
+      if (endWrap) {
+        endWrap.classList.remove('hidden');
+        endWrap.classList.add('flex');
+      }
+      if (startWrap) startWrap.className = 'flex flex-col gap-gutter-xs';
       if (endDateInput && startDateInput) {
         endDateInput.min = startDateInput.value || '';
         if (!endDateInput.value || endDateInput.value < startDateInput.value) {
@@ -479,9 +482,9 @@
     const amBtn = document.getElementById(`ev-${which}-am`);
     const pmBtn = document.getElementById(`ev-${which}-pm`);
     const activeCls =
-      'py-0.5 px-2 rounded-md text-[0.78rem] font-medium font-sans transition-all bg-surface text-main border border-theme';
+      'px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-sm transition-colors duration-state-change cursor-pointer';
     const inactiveCls =
-      'py-0.5 px-2 rounded-md text-[0.78rem] font-normal font-sans transition-all bg-transparent text-muted hover:text-main border border-transparent';
+      'px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change cursor-pointer';
 
     if (amBtn && pmBtn) {
       amBtn.className = normalized === 'AM' ? activeCls : inactiveCls;
@@ -523,6 +526,7 @@
       AttendX.State.events = data;
       renderRecentEvents();
       renderStudentRecentEvents();
+      renderPortalOverviewEvents();
     }
   }
 
@@ -545,6 +549,83 @@
     return safeStartDate;
   }
 
+  function buildEventStatusBadgeHtml(expired) {
+    if (expired) {
+      return `<span role="status" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0">Closed</span>`;
+    }
+    return `<span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container shrink-0"><span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span><span class="font-label text-label-sm">Live Session</span></span>`;
+  }
+
+  function renderPortalOverviewEvents() {
+    const events = AttendX.State.events || [];
+    const { escapeHtml } = AttendX.Utils.Sanitizer;
+    const { isEventExpired } = AttendX.Backend.EventService;
+
+    const targets = [
+      { listId: 'portal-recent-events-list', countId: 'portal-events-count', mode: 'portal' },
+      { listId: 'coordinator-recent-events-list', countId: 'coordinator-events-count', mode: 'coordinator' }
+    ];
+
+    targets.forEach(({ listId, countId, mode }) => {
+      const container = document.getElementById(listId);
+      const countEl = document.getElementById(countId);
+      if (countEl) {
+        countEl.textContent = `${events.length} ${events.length === 1 ? 'session' : 'sessions'}`;
+      }
+      if (!container) return;
+
+      if (events.length === 0) {
+        container.innerHTML =
+          '<div class="col-span-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg text-center font-body text-body-md text-light-on-surface-variant">No campus events created yet. Click <strong>Create Event</strong> to start your first session.</div>';
+        return;
+      }
+
+      container.innerHTML = events
+        .slice(0, 4)
+        .map(ev => {
+          const safeId = escapeHtml(ev.id);
+          const safeName = escapeHtml(ev.name);
+          const scheduleStr = formatEventScheduleSnippet(ev);
+          const safeVenue = ev.venue ? ' · ' + escapeHtml(ev.venue) : '';
+          const expired = isEventExpired(ev);
+          const statusBadge = buildEventStatusBadgeHtml(expired);
+
+          return `
+            <button
+              type="button"
+              data-overview-event-id="${safeId}"
+              data-overview-mode="${mode}"
+              class="portal-overview-event-card group h-full w-full text-left bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container-lowest rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change cursor-pointer"
+            >
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <div class="flex items-center gap-gutter-sm flex-wrap">
+                  <h3 class="font-title text-title-md text-light-on-surface truncate">${safeName}</h3>
+                  ${statusBadge}
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums truncate">${scheduleStr}${safeVenue}</p>
+              </div>
+              <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary shrink-0">
+                <span class="font-mono text-mono-sm">${safeId}</span>
+              </span>
+            </button>
+          `;
+        })
+        .join('');
+
+      container.querySelectorAll('.portal-overview-event-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const evId = btn.getAttribute('data-overview-event-id');
+          if (!evId) return;
+          if (!AttendX.Backend.SecurityConfig.isCoordinator() && AttendX.State.user) {
+            AttendX.Backend.SecurityConfig.setSessionRole('coordinator', AttendX.State.user.id);
+          }
+          AttendX.App.showScreen('screen-join');
+          quickJoin(evId);
+        });
+      });
+    });
+  }
+
   function renderRecentEvents() {
     const container = document.getElementById('recent-events-list');
     if (!container) return;
@@ -555,36 +636,34 @@
 
     if (events.length === 0) {
       container.innerHTML =
-        '<p class="text-muted text-[0.85rem] text-center p-5 bg-surface border border-theme rounded-xl">No recent events found</p>';
+        '<p class="font-body text-body-md text-light-on-surface-variant text-center p-gutter-lg bg-light-surface-container-low border border-light-outline-variant rounded-lg">No recent events found</p>';
       return;
     }
 
     container.innerHTML = events
-      .slice(0, 5)
+      .slice(0, 6)
       .map(ev => {
         const safeId = escapeHtml(ev.id);
         const safeName = escapeHtml(ev.name);
         const scheduleStr = formatEventScheduleSnippet(ev);
         const expired = isEventExpired(ev);
-        const statusBadge = expired
-          ? '<span class="text-[0.68rem] py-0.5 px-2 rounded-md font-medium bg-warning-bg text-warning border border-theme shrink-0">Closed</span>'
-          : '<span class="text-[0.68rem] py-0.5 px-2 rounded-md font-medium bg-success-bg text-success border border-theme shrink-0">Active</span>';
+        const statusBadge = buildEventStatusBadgeHtml(expired);
         return `
           <button
             type="button"
             data-event-id="${safeId}"
-            class="recent-event-item w-full text-left flex items-center justify-between py-3.5 px-4 bg-surface border border-theme hover:border-strong hover:bg-surface2 rounded-xl gap-3 transition-all cursor-pointer animate-slide-in focus:outline-none active:scale-[0.99]"
+            class="recent-event-item w-full text-left flex items-center justify-between py-gutter-md px-gutter-lg bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container-lowest rounded-lg gap-gutter-md transition-colors duration-state-change ease-state-change cursor-pointer animate-slide-in"
           >
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2">
-                <span class="font-sans text-[0.92rem] font-semibold text-main truncate">${safeName}</span>
+            <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm flex-wrap">
+                <span class="font-title text-title-md text-light-on-surface truncate">${safeName}</span>
                 ${statusBadge}
               </div>
-              <div class="text-[0.76rem] text-muted mt-0.5 truncate"><span class="font-mono text-secondary">${safeId}</span> · ${scheduleStr}</div>
+              <div class="font-body text-body-sm text-light-on-surface-variant tabular-nums truncate">${scheduleStr}</div>
             </div>
-            <div class="text-[0.72rem] py-1 px-2.5 rounded-lg font-medium bg-surface-tint text-accent border border-theme shrink-0">
-              Select →
-            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-mono text-mono-sm shrink-0">
+              ${safeId}
+            </span>
           </button>
         `;
       })
@@ -608,7 +687,7 @@
 
     if (events.length === 0) {
       container.innerHTML =
-        '<p class="text-muted text-[0.85rem] text-center p-5 bg-surface border border-theme rounded-xl">No recent events found</p>';
+        '<p class="font-body text-body-md text-light-on-surface-variant text-center p-gutter-lg bg-light-surface-container-low border border-light-outline-variant rounded-lg">No recent events found</p>';
       return;
     }
 
@@ -619,25 +698,23 @@
         const scheduleStr = formatEventScheduleSnippet(ev);
         const safeVenue = ev.venue ? ' · ' + escapeHtml(ev.venue) : '';
         const expired = isEventExpired(ev);
-        const statusBadge = expired
-          ? '<span class="text-[0.68rem] py-0.5 px-2 rounded-md font-medium bg-warning-bg text-warning border border-theme shrink-0">Closed</span>'
-          : '<span class="text-[0.68rem] py-0.5 px-2 rounded-md font-medium bg-success-bg text-success border border-theme shrink-0">Active</span>';
+        const statusBadge = buildEventStatusBadgeHtml(expired);
         return `
           <button
             type="button"
             data-student-event-id="${safeId}"
-            class="student-recent-event-item w-full text-left flex items-center justify-between py-3.5 px-4 bg-surface border border-theme hover:border-strong hover:bg-surface2 rounded-xl gap-3 transition-all cursor-pointer animate-slide-in focus:outline-none active:scale-[0.99]"
+            class="student-recent-event-item w-full text-left flex items-center justify-between py-gutter-md px-gutter-lg bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container-lowest rounded-lg gap-gutter-md transition-colors duration-state-change ease-state-change cursor-pointer animate-slide-in"
           >
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2">
-                <span class="font-sans text-[0.92rem] font-semibold text-main truncate">${safeName}</span>
+            <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm flex-wrap">
+                <span class="font-title text-title-md text-light-on-surface truncate">${safeName}</span>
                 ${statusBadge}
               </div>
-              <div class="text-[0.76rem] text-muted mt-0.5 truncate"><span class="font-mono text-secondary">${safeId}</span> · ${scheduleStr}${safeVenue}</div>
+              <div class="font-body text-body-sm text-light-on-surface-variant tabular-nums truncate">${scheduleStr}${safeVenue}</div>
             </div>
-            <div class="text-[0.72rem] py-1 px-2.5 rounded-lg font-medium bg-surface-tint text-accent border border-theme shrink-0">
-              View List →
-            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-mono text-mono-sm shrink-0">
+              ${safeId}
+            </span>
           </button>
         `;
       })
@@ -655,7 +732,7 @@
     });
   }
 
-  async function createNewEvent() {
+    async function createNewEvent() {
     if (isCreatingEvent) return;
     const { Supabase, EventService, SecurityConfig } = AttendX.Backend;
     const { toast } = AttendX.Components.Toast;

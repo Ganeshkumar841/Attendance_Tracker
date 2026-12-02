@@ -12,173 +12,201 @@
 
     mount.innerHTML = `
       <section id="screen-attendance" class="screen hidden flex-1 flex-col">
-        <div class="border-b border-theme bg-surface">
-          <div class="max-w-[960px] mx-auto flex items-center justify-between py-3 px-4 sm:px-6 gap-3">
-            <div class="flex items-center gap-3 min-w-0">
+        <div class="max-w-4xl mx-auto w-full flex flex-col gap-gutter-lg py-gutter-xs">
+          <!-- Event Session Header -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-lg border-b border-light-outline-variant">
+            <div class="flex items-center gap-gutter-md min-w-0">
               <button
                 type="button"
                 id="hdr-back-btn"
                 onclick="leaveAttendanceScreen()"
-                class="py-1.5 px-3.5 rounded-lg text-[0.78rem] font-medium text-secondary hover:text-main bg-surface2 hover:bg-surface-hover border border-theme hover:border-strong cursor-pointer focus:outline-none shrink-0 transition-all"
+                class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer shrink-0"
               >
-                ← Back
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+                <span id="hdr-back-label">Menu</span>
               </button>
               <div class="min-w-0">
-                <strong id="hdr-event-name" class="block text-[1rem] font-semibold text-main truncate tracking-[-0.01em]">Event</strong>
-                <span id="hdr-event-schedule" class="block text-[0.73rem] text-muted truncate"></span>
+                <h1 id="hdr-event-name" class="font-headline text-headline-md text-light-on-surface truncate">Event</h1>
+                <p id="hdr-event-schedule" class="font-body text-body-sm text-light-on-surface-variant tabular-nums truncate"></p>
               </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0 text-right">
-              <span id="hdr-session-badge" class="hidden py-1 px-2.5 rounded-lg text-[0.72rem] font-semibold border border-theme"></span>
-              <span id="hdr-event-id" class="py-1 px-2.5 rounded-lg bg-surface-tint border border-theme font-mono text-accent font-semibold text-[0.8rem] tracking-wider"></span>
+
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <span id="hdr-session-badge" role="status" class="hidden inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md"></span>
+              <span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary">
+                <span id="hdr-event-id" class="font-mono text-mono-sm"></span>
+              </span>
             </div>
           </div>
-        </div>
 
-        <div class="flex-1 overflow-y-auto py-6 px-4 max-w-[760px] mx-auto w-full">
           <div
             id="session-expired-banner"
-            class="hidden mb-5 py-3.5 px-4 rounded-2xl border border-theme bg-warning-bg text-warning text-[0.83rem] leading-relaxed shadow-card"
+            class="hidden py-gutter-sm px-gutter-md rounded-lg border border-warning/30 bg-warning-container text-on-warning-container font-body text-body-md leading-relaxed"
           ></div>
 
-          <div class="grid grid-cols-3 gap-3.5 mb-6">
-            <div class="bg-surface border border-theme rounded-2xl py-4 px-3.5 text-center shadow-card">
-              <div id="stat-total" class="text-[1.6rem] font-semibold font-sans text-main leading-tight">0</div>
-              <div class="text-[0.68rem] text-muted uppercase tracking-[0.07em] mt-1 font-semibold">Total</div>
-            </div>
-            <div class="bg-surface border border-theme rounded-2xl py-4 px-3.5 text-center shadow-card">
-              <div id="stat-attended" class="text-[1.6rem] font-semibold font-sans text-success leading-tight">0</div>
-              <div class="text-[0.68rem] text-muted uppercase tracking-[0.07em] mt-1 font-semibold">Attended</div>
-            </div>
-            <div class="bg-surface border border-theme rounded-2xl py-4 px-3.5 text-center shadow-card">
-              <div id="stat-prereg" class="text-[1.6rem] font-semibold font-sans text-accent leading-tight">0</div>
-              <div class="text-[0.68rem] text-muted uppercase tracking-[0.07em] mt-1 font-semibold">Pre-reg</div>
-            </div>
+          <!-- 3 Equal-Height Metric Cards -->
+          <div aria-label="Attendance summary" class="grid grid-cols-3 gap-gutter-sm sm:gap-gutter-md items-stretch">
+            <article class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md sm:p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-xs">
+              <p id="stat-total" class="font-headline text-display-md-mobile sm:text-display-md text-light-on-surface tabular-nums">0</p>
+              <p class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Total</p>
+            </article>
+
+            <article class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md sm:p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-xs">
+              <p id="stat-attended" class="font-headline text-display-md-mobile sm:text-display-md text-success tabular-nums">0</p>
+              <p class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Attended</p>
+            </article>
+
+            <article class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md sm:p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-xs">
+              <p id="stat-prereg" class="font-headline text-display-md-mobile sm:text-display-md text-light-primary tabular-nums">0</p>
+              <p class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Pre-Reg</p>
+            </article>
           </div>
 
-          <div id="attendance-tabs-bar" class="flex bg-surface rounded-xl p-1 mb-6 border border-theme shadow-card gap-1">
+          <!-- Segmented Pill Tabs -->
+          <div id="attendance-tabs-bar" role="tablist" aria-label="Attendance workspace views" class="grid grid-cols-3 gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant">
             <button
               type="button"
+              role="tab"
               id="tab-entry"
+              aria-selected="true"
               onclick="switchTab('entry')"
-              class="nav-tab flex-1 py-2.5 px-3.5 rounded-lg font-sans text-[0.83rem] font-semibold cursor-pointer text-center transition-all border-none bg-primary text-white shadow-btn-primary focus:outline-none"
+              class="nav-tab px-gutter-sm sm:px-gutter-lg py-gutter-sm rounded-full bg-light-primary-container text-light-on-primary font-label text-label-md sm:text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer"
             >
               Take Attendance
             </button>
             <button
               type="button"
+              role="tab"
               id="tab-list"
+              aria-selected="false"
               onclick="switchTab('list')"
-              class="nav-tab flex-1 py-2.5 px-3.5 rounded-lg font-sans text-[0.83rem] font-medium cursor-pointer text-center transition-all border-none bg-transparent text-muted hover:text-main focus:outline-none"
+              class="nav-tab px-gutter-sm sm:px-gutter-lg py-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-md sm:text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer"
             >
               View List
             </button>
             <button
               type="button"
+              role="tab"
               id="tab-export"
+              aria-selected="false"
               onclick="switchTab('export')"
-              class="nav-tab flex-1 py-2.5 px-3.5 rounded-lg font-sans text-[0.83rem] font-medium cursor-pointer text-center transition-all border-none bg-transparent text-muted hover:text-main focus:outline-none"
+              class="nav-tab px-gutter-sm sm:px-gutter-lg py-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-md sm:text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer"
             >
               Export Data
             </button>
           </div>
 
-          <div id="panel-entry">
-            <div class="bg-surface border border-theme rounded-2xl p-6 mb-5 shadow-card">
-              <div class="text-[0.74rem] font-semibold tracking-[0.05em] uppercase text-muted mb-3">Select Year</div>
-              <div class="grid grid-cols-4 gap-2.5 mb-6">
-                <button
-                  type="button"
-                  onclick="selectYear(1)"
-                  class="year-btn py-3 px-2 rounded-xl font-sans text-[0.88rem] font-semibold cursor-pointer border border-theme bg-input text-secondary hover:border-strong hover:text-main transition-all text-center focus:outline-none"
-                >
-                  1st <span id="y1-prefix" class="prefix font-mono text-[0.68rem] text-muted block mt-[3px] font-normal"></span>
-                </button>
-                <button
-                  type="button"
-                  onclick="selectYear(2)"
-                  class="year-btn py-3 px-2 rounded-xl font-sans text-[0.88rem] font-semibold cursor-pointer border border-theme bg-input text-secondary hover:border-strong hover:text-main transition-all text-center focus:outline-none"
-                >
-                  2nd <span id="y2-prefix" class="prefix font-mono text-[0.68rem] text-muted block mt-[3px] font-normal"></span>
-                </button>
-                <button
-                  type="button"
-                  onclick="selectYear(3)"
-                  class="year-btn py-3 px-2 rounded-xl font-sans text-[0.88rem] font-semibold cursor-pointer border border-theme bg-input text-secondary hover:border-strong hover:text-main transition-all text-center focus:outline-none"
-                >
-                  3rd <span id="y3-prefix" class="prefix font-mono text-[0.68rem] text-muted block mt-[3px] font-normal"></span>
-                </button>
-                <button
-                  type="button"
-                  onclick="selectYear(4)"
-                  class="year-btn py-3 px-2 rounded-xl font-sans text-[0.88rem] font-semibold cursor-pointer border border-theme bg-input text-secondary hover:border-strong hover:text-main transition-all text-center focus:outline-none"
-                >
-                  4th <span id="y4-prefix" class="prefix font-mono text-[0.68rem] text-muted block mt-[3px] font-normal"></span>
-                </button>
+          <!-- Active Tab Panel: Take Attendance -->
+          <div id="panel-entry" class="flex flex-col gap-gutter-lg">
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+              <!-- Select Year -->
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Select Year</span>
+                <div class="grid grid-cols-4 gap-gutter-sm items-stretch">
+                  <button
+                    type="button"
+                    onclick="selectYear(1)"
+                    class="year-btn h-full flex flex-col items-center justify-center gap-gutter-xs p-gutter-sm sm:p-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary transition-colors duration-state-change ease-state-change cursor-pointer"
+                  >
+                    <span class="font-title text-title-md">1st</span>
+                    <span id="y1-prefix" class="prefix font-mono text-mono-sm text-light-on-surface-variant"></span>
+                  </button>
+                  <button
+                    type="button"
+                    onclick="selectYear(2)"
+                    class="year-btn h-full flex flex-col items-center justify-center gap-gutter-xs p-gutter-sm sm:p-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary transition-colors duration-state-change ease-state-change cursor-pointer"
+                  >
+                    <span class="font-title text-title-md">2nd</span>
+                    <span id="y2-prefix" class="prefix font-mono text-mono-sm text-light-on-surface-variant"></span>
+                  </button>
+                  <button
+                    type="button"
+                    onclick="selectYear(3)"
+                    class="year-btn h-full flex flex-col items-center justify-center gap-gutter-xs p-gutter-sm sm:p-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary transition-colors duration-state-change ease-state-change cursor-pointer"
+                  >
+                    <span class="font-title text-title-md">3rd</span>
+                    <span id="y3-prefix" class="prefix font-mono text-mono-sm text-light-on-surface-variant"></span>
+                  </button>
+                  <button
+                    type="button"
+                    onclick="selectYear(4)"
+                    class="year-btn h-full flex flex-col items-center justify-center gap-gutter-xs p-gutter-sm sm:p-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary transition-colors duration-state-change ease-state-change cursor-pointer"
+                  >
+                    <span class="font-title text-title-md">4th</span>
+                    <span id="y4-prefix" class="prefix font-mono text-mono-sm text-light-on-surface-variant"></span>
+                  </button>
+                </div>
               </div>
 
-              <div class="text-[0.74rem] font-semibold tracking-[0.05em] uppercase text-muted mb-3">Roll Number</div>
-              <div
-                id="roll-wrap"
-                class="flex items-center bg-input border border-theme rounded-xl overflow-hidden transition-all focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20"
-              >
+              <!-- Roll Number Input -->
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="roll-input" class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Roll Number</label>
                 <div
-                  id="roll-prefix"
-                  class="py-3 px-4 bg-surface-tint font-mono text-[0.92rem] text-accent whitespace-nowrap border-r border-theme font-semibold"
+                  id="roll-wrap"
+                  class="flex items-stretch rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden focus-within:border-light-primary focus-within:ring-2 focus-within:ring-light-primary/20 transition-colors duration-state-change"
                 >
-                  Y??
+                  <span
+                    id="roll-prefix"
+                    class="px-gutter-md flex items-center justify-center bg-light-surface-container text-light-primary font-mono text-mono-md border-r border-light-outline-variant whitespace-nowrap"
+                  >
+                    Y??
+                  </span>
+                  <input
+                    type="text"
+                    id="roll-input"
+                    placeholder="e.g. CSE001"
+                    maxlength="10"
+                    onkeydown="if(event.key==='Enter') addEntry()"
+                    oninput="this.value=this.value.toUpperCase()"
+                    class="flex-1 border-0 bg-transparent px-gutter-md py-gutter-sm min-h-12 font-mono text-mono-md text-light-on-surface uppercase placeholder:text-light-outline focus:ring-0 focus:outline-none"
+                  >
                 </div>
-                <input
-                  type="text"
-                  id="roll-input"
-                  placeholder="e.g. CSE001"
-                  maxlength="10"
-                  onkeydown="if(event.key==='Enter') addEntry()"
-                  oninput="this.value=this.value.toUpperCase()"
-                  class="flex-1 py-3 px-4 bg-transparent border-none outline-none text-main font-mono text-[0.95rem] uppercase font-medium"
-                >
               </div>
+
+              <!-- Primary Action -->
               <button
                 type="button"
                 id="btn-mark-attendance"
                 onclick="addEntry()"
-                class="mt-5 w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-sans text-[0.9rem] font-semibold bg-primary hover:bg-primary-hover text-white shadow-btn-primary transition-all cursor-pointer focus:outline-none disabled:opacity-60 disabled:pointer-events-none"
+                class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none"
               >
-                Mark Attendance
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+                <span>Mark Attendance</span>
               </button>
             </div>
 
-            <div id="prereg-card" class="bg-surface border border-theme rounded-2xl p-6 shadow-card">
-              <div class="text-[0.74rem] font-semibold tracking-[0.05em] uppercase text-muted mb-3">Pre-registration</div>
-
-              <div class="mb-3.5">
-                <div class="text-[0.72rem] font-semibold text-secondary mb-2">CSV Format Sample</div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <pre class="m-0 py-2 px-3 rounded-xl bg-input border border-theme font-mono text-[0.74rem] text-secondary leading-relaxed overflow-x-auto">23A91A0501
-23A91A0502
-23A91A0503</pre>
-                  <pre class="m-0 py-2 px-3 rounded-xl bg-input border border-theme font-mono text-[0.74rem] text-secondary leading-relaxed overflow-x-auto">roll_no
-23A91A0501
-23A91A0502</pre>
+            <!-- Pre-Registration CSV Format Sample -->
+            <div id="prereg-card" class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+                <div>
+                  <h2 class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Pre-Registration</h2>
+                  <p class="font-body text-body-md text-light-on-surface mt-gutter-xs">CSV Format Sample</p>
                 </div>
+                <input type="file" id="prereg-file" accept=".csv,text/csv" class="hidden" onchange="loadPreregCSV(this)">
+                <button
+                  type="button"
+                  id="btn-upload-prereg"
+                  onclick="document.getElementById('prereg-file').click()"
+                  class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none"
+                >
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload_file</span>
+                  <span>Upload CSV</span>
+                </button>
               </div>
 
-              <input type="file" id="prereg-file" accept=".csv,text/csv" class="hidden" onchange="loadPreregCSV(this)">
-              <button
-                type="button"
-                id="btn-upload-prereg"
-                onclick="document.getElementById('prereg-file').click()"
-                class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-xl font-sans text-[0.84rem] font-medium text-secondary hover:text-main bg-surface2 hover:bg-surface-hover border border-theme hover:border-strong transition-all cursor-pointer focus:outline-none disabled:opacity-60 disabled:pointer-events-none"
-              >
-                Upload Pre-reg CSV
-              </button>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <pre class="m-0 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md font-mono text-mono-sm text-light-on-surface tabular-nums leading-relaxed overflow-x-auto">23A91A0501
+23A91A0502
+23A91A0503</pre>
+                <pre class="m-0 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md font-mono text-mono-sm text-light-on-surface tabular-nums leading-relaxed overflow-x-auto"><span class="text-light-on-surface-variant">roll_no</span>
+23A91A0501
+23A91A0502</pre>
+              </div>
             </div>
           </div>
 
-          <div id="panel-list" class="hidden"></div>
-          <div id="panel-export" class="hidden"></div>
-
-          <div class="h-8"></div>
+          <div id="panel-list" class="hidden flex-col gap-gutter-md"></div>
+          <div id="panel-export" class="hidden flex-col gap-gutter-md"></div>
         </div>
       </section>
     `;
@@ -205,7 +233,7 @@
     const tabExport = document.getElementById('tab-export');
     const panelEntry = document.getElementById('panel-entry');
     const panelExport = document.getElementById('panel-export');
-    const backBtn = document.getElementById('hdr-back-btn');
+    const backLabel = document.getElementById('hdr-back-label');
     const scheduleEl = document.getElementById('hdr-event-schedule');
     const sessionBadge = document.getElementById('hdr-session-badge');
     const expiredBanner = document.getElementById('session-expired-banner');
@@ -225,13 +253,15 @@
 
     if (sessionBadge && ev) {
       if (isExpired) {
-        sessionBadge.textContent = 'Session Closed';
+        sessionBadge.innerHTML =
+          '<span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span><span>Session Closed</span>';
         sessionBadge.className =
-          'inline-flex items-center py-1 px-2.5 rounded-lg text-[0.72rem] font-semibold bg-warning-bg text-warning border border-theme';
+          'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md';
       } else {
-        sessionBadge.textContent = 'Live Session';
+        sessionBadge.innerHTML =
+          '<span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span><span>Live Session</span>';
         sessionBadge.className =
-          'inline-flex items-center py-1 px-2.5 rounded-lg text-[0.72rem] font-semibold bg-success-bg text-success border border-theme';
+          'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md';
       }
     }
 
@@ -274,13 +304,15 @@
         panelExport.classList.add('hidden');
         panelExport.style.display = 'none';
       }
-      if (backBtn) {
-        backBtn.textContent = '← Events';
+      if (backLabel) {
+        backLabel.textContent = 'Events';
       }
     } else {
       if (tabsBar) {
         tabsBar.classList.remove('hidden');
-        tabsBar.style.display = 'flex';
+        tabsBar.style.display = 'grid';
+        tabsBar.classList.toggle('grid-cols-2', isExpired);
+        tabsBar.classList.toggle('grid-cols-3', !isExpired);
       }
       if (isExpired) {
         if (tabEntry) {
@@ -319,8 +351,8 @@
           tabExport.textContent = 'Export Data';
         }
       }
-      if (backBtn) {
-        backBtn.textContent = '← Menu';
+      if (backLabel) {
+        backLabel.textContent = 'Menu';
       }
     }
   }
@@ -350,9 +382,9 @@
     syncAttendanceRoleUI();
 
     const activeTabClass =
-      'nav-tab flex-1 py-2.5 px-3.5 rounded-lg font-sans text-[0.83rem] font-semibold cursor-pointer text-center transition-all border-none bg-primary text-white shadow-btn-primary focus:outline-none';
+      'nav-tab px-gutter-sm sm:px-gutter-lg py-gutter-sm rounded-full bg-light-primary-container text-light-on-primary font-label text-label-md sm:text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer';
     const inactiveTabClass =
-      'nav-tab flex-1 py-2.5 px-3.5 rounded-lg font-sans text-[0.83rem] font-medium cursor-pointer text-center transition-all border-none bg-transparent text-muted hover:text-main focus:outline-none';
+      'nav-tab px-gutter-sm sm:px-gutter-lg py-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-md sm:text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer';
 
     ['entry', 'list', 'export'].forEach(t => {
       const tabBtn = document.getElementById('tab-' + t);
@@ -372,11 +404,12 @@
 
       if (tabBtn) {
         tabBtn.className = t === tab ? activeTabClass : inactiveTabClass;
+        tabBtn.setAttribute('aria-selected', t === tab ? 'true' : 'false');
       }
       if (panel) {
         if (t === tab) {
           panel.classList.remove('hidden');
-          panel.style.display = 'block';
+          panel.style.display = 'flex';
         } else {
           panel.classList.add('hidden');
           panel.style.display = 'none';
@@ -480,9 +513,11 @@
     const yearPrefixes = AttendX.State.yearPrefixes;
 
     const baseBtnClass =
-      'year-btn py-3 px-2 rounded-xl font-sans text-[0.88rem] font-semibold cursor-pointer border transition-all text-center focus:outline-none ';
-    const activeClass = 'bg-primary border-primary text-white shadow-btn-primary';
-    const inactiveClass = 'border-theme bg-input text-secondary hover:border-strong hover:text-main';
+      'year-btn h-full flex flex-col items-center justify-center gap-gutter-xs p-gutter-sm sm:p-gutter-md rounded-lg border transition-colors duration-state-change ease-state-change cursor-pointer ';
+    const activeClass =
+      'bg-light-secondary-container border-light-primary text-light-on-secondary-container';
+    const inactiveClass =
+      'bg-light-surface-container-lowest border-light-outline-variant text-light-on-surface hover:border-light-primary';
 
     document.querySelectorAll('.year-btn').forEach((btn, i) => {
       const isSelected = i + 1 === selectedYear;
@@ -490,8 +525,8 @@
       const prefixSpan = btn.querySelector('.prefix');
       if (prefixSpan) {
         prefixSpan.className =
-          'prefix font-mono text-[0.68rem] block mt-[3px] font-normal ' +
-          (isSelected ? 'text-white/85' : 'text-muted');
+          'prefix font-mono text-mono-sm ' +
+          (isSelected ? 'text-light-on-secondary-container' : 'text-light-on-surface-variant');
       }
     });
 
@@ -501,7 +536,7 @@
     }
   }
 
-  function enterAttendance(initialTabOverride = null, routeOptions = {}) {
+    function enterAttendance(initialTabOverride = null, routeOptions = {}) {
     const state = AttendX.State;
     const { SecurityConfig, EventService } = AttendX.Backend;
     if (!state.currentEvent) return;
