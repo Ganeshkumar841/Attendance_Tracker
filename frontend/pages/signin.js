@@ -74,7 +74,7 @@
                   <input
                     type="email"
                     id="login-email"
-                    placeholder="name@attendx.edu"
+                    placeholder="Email"
                     autocomplete="email"
                     inputmode="email"
                     onkeydown="if(event.key==='Enter') loginEmail()"
@@ -100,7 +100,7 @@
                   <input
                     type="password"
                     id="login-password"
-                    placeholder="Enter your password"
+                    placeholder="Password"
                     autocomplete="current-password"
                     onkeydown="if(event.key==='Enter') loginEmail()"
                     class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant pl-10 pr-11 py-gutter-sm min-h-11 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change"
