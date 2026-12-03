@@ -13,7 +13,7 @@
       'w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer';
 
     mount.innerHTML = `
-      <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-md sm:p-gutter-lg lg:p-gutter-xl flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
         <div>
           <h2 class="font-headline text-title-lg text-light-on-surface">Export Attendance Sheet</h2>
         </div>
@@ -21,7 +21,7 @@
           type="button"
           id="btn-download-excel"
           onclick="exportExcel()"
-          class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary-hover font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary-hover font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer"
         >
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
           <span>Download Excel Report(s)</span>

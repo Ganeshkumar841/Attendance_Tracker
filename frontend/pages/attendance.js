@@ -14,7 +14,7 @@
       <section id="screen-attendance" class="screen hidden flex-1 flex-col">
         <div class="max-w-4xl mx-auto w-full flex flex-col gap-gutter-lg py-gutter-xs">
           <!-- Event Session Header -->
-          <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-lg border-b border-light-outline-variant">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pb-gutter-lg border-b border-light-outline-variant">
             <div class="flex items-center gap-gutter-md min-w-0">
               <button
                 type="button"
@@ -72,7 +72,7 @@
               onclick="switchTab('entry')"
               class="nav-tab px-gutter-sm sm:px-gutter-lg py-gutter-sm rounded-full bg-light-primary-container text-light-on-primary font-label text-label-md sm:text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer"
             >
-              Take Attendance
+              Mark
             </button>
             <button
               type="button"
@@ -92,17 +92,17 @@
               onclick="switchTab('export')"
               class="nav-tab px-gutter-sm sm:px-gutter-lg py-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-md sm:text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer"
             >
-              Export Data
+              Export
             </button>
           </div>
 
           <!-- Active Tab Panel: Take Attendance -->
           <div id="panel-entry" class="flex flex-col gap-gutter-lg">
-            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-md sm:p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
               <!-- Select Year -->
               <div class="flex flex-col gap-gutter-sm">
                 <span class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Select Year</span>
-                <div class="grid grid-cols-4 gap-gutter-sm items-stretch">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm items-stretch">
                   <button
                     type="button"
                     onclick="selectYear(1)"
@@ -158,7 +158,7 @@
                     maxlength="10"
                     onkeydown="if(event.key==='Enter') addEntry()"
                     oninput="this.value=this.value.toUpperCase()"
-                    class="flex-1 border-0 bg-transparent px-gutter-md py-gutter-sm min-h-12 font-mono text-mono-md text-light-on-surface uppercase placeholder:text-light-outline focus:ring-0 focus:outline-none"
+                    class="flex-1 min-w-0 border-0 bg-transparent px-gutter-md py-gutter-sm min-h-12 font-mono text-mono-md text-light-on-surface uppercase placeholder:text-light-outline focus:ring-0 focus:outline-none"
                   >
                 </div>
               </div>
@@ -176,7 +176,7 @@
             </div>
 
             <!-- Pre-Registration CSV Format Sample -->
-            <div id="prereg-card" class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+            <div id="prereg-card" class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-md sm:p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md">
               <div class="flex flex-wrap items-center justify-between gap-gutter-md">
                 <div>
                   <h2 class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Pre-Registration</h2>
@@ -194,7 +194,7 @@
                 </button>
               </div>
 
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
                 <pre class="m-0 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md font-mono text-mono-sm text-light-on-surface tabular-nums leading-relaxed overflow-x-auto">23A91A0501
 23A91A0502
 23A91A0503</pre>
@@ -348,7 +348,7 @@
         if (tabExport) {
           tabExport.classList.remove('hidden');
           tabExport.style.display = '';
-          tabExport.textContent = 'Export Data';
+          tabExport.textContent = 'Export';
         }
       }
       if (backLabel) {

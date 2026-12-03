@@ -9,7 +9,7 @@
     mount.innerHTML = `
       <section id="screen-role" class="screen hidden flex-1 flex-col gap-gutter-xl">
         <!-- Welcome Header -->
-        <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-gutter-xs">
           <div>
             <h1 class="font-headline text-display-md-mobile sm:text-display-md text-light-on-surface text-balance">
               Welcome, <span id="role-user-name" class="text-light-primary">User</span>
@@ -18,7 +18,7 @@
           <button
             type="button"
             onclick="quickCreateFromPortal()"
-            class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-10 rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change cursor-pointer"
+            class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-10 rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change cursor-pointer"
           >
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
             <span class="font-label text-label-lg">Create Event</span>
@@ -26,7 +26,7 @@
         </div>
 
         <!-- Portal Selection Cards -->
-        <div aria-label="Portals" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+        <div aria-label="Portals" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md lg:gap-gutter-lg items-stretch">
           <button
             type="button"
             id="btn-role-coordinator"
@@ -34,8 +34,8 @@
             class="group h-full flex items-center justify-between gap-gutter-lg bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl hover:border-light-primary hover:bg-light-surface-container-lowest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change cursor-pointer text-left w-full"
           >
             <div class="flex items-center gap-gutter-md">
-              <div class="w-12 h-12 rounded-lg bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">verified_user</span>
+              <div class="w-11 h-11 rounded-lg bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">verified_user</span>
               </div>
               <div class="flex flex-col gap-gutter-xs">
                 <h2 class="font-headline text-title-lg text-light-on-surface">Coordinator / Staff</h2>
@@ -51,8 +51,8 @@
             class="group h-full flex items-center justify-between gap-gutter-lg bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl hover:border-light-primary hover:bg-light-surface-container-lowest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change cursor-pointer text-left w-full"
           >
             <div class="flex items-center gap-gutter-md">
-              <div class="w-12 h-12 rounded-lg bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">school</span>
+              <div class="w-11 h-11 rounded-lg bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">school</span>
               </div>
               <div class="flex flex-col gap-gutter-xs">
                 <h2 class="font-headline text-title-lg text-light-on-surface">Student Portal</h2>
@@ -78,7 +78,7 @@
 
       <section id="screen-menu" class="screen hidden flex-1 flex-col gap-gutter-xl">
         <!-- Coordinator Header -->
-        <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-gutter-xs">
           <div>
             <h1 class="font-headline text-display-md-mobile sm:text-display-md text-light-on-surface text-balance">
               Welcome back, <span id="user-name" class="text-light-primary">Coordinator</span>
@@ -87,7 +87,7 @@
           <button
             type="button"
             onclick="showScreen('screen-create')"
-            class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-10 rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change cursor-pointer"
+            class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-10 rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change cursor-pointer"
           >
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
             <span class="font-label text-label-lg">Create Event</span>
@@ -95,15 +95,15 @@
         </div>
 
         <!-- Coordinator Action Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md lg:gap-gutter-lg items-stretch">
           <button
             type="button"
             onclick="showScreen('screen-create')"
             class="group h-full flex items-center justify-between gap-gutter-lg bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl hover:border-light-primary hover:bg-light-surface-container-lowest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change cursor-pointer text-left w-full"
           >
             <div class="flex items-center gap-gutter-md">
-              <div class="w-12 h-12 rounded-lg bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">event_available</span>
+              <div class="w-11 h-11 rounded-lg bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">event_available</span>
               </div>
               <div class="flex flex-col gap-gutter-xs">
                 <h2 class="font-headline text-title-lg text-light-on-surface">Create New Event</h2>
@@ -118,8 +118,8 @@
             class="group h-full flex items-center justify-between gap-gutter-lg bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl hover:border-light-primary hover:bg-light-surface-container-lowest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change cursor-pointer text-left w-full"
           >
             <div class="flex items-center gap-gutter-md">
-              <div class="w-12 h-12 rounded-lg bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">fact_check</span>
+              <div class="w-11 h-11 rounded-lg bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">fact_check</span>
               </div>
               <div class="flex flex-col gap-gutter-xs">
                 <h2 class="font-headline text-title-lg text-light-on-surface">Join Existing Event</h2>

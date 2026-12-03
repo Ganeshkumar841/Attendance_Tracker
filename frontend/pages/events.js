@@ -61,7 +61,7 @@
           </div>
 
           <!-- Event Creation Form Card -->
-          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-md sm:p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
             <label class="flex flex-col gap-gutter-xs w-full">
               <span class="font-label text-label-md text-light-on-surface">Event Name <span class="text-light-error">*</span></span>
               <input type="text" id="ev-name" maxlength="120" placeholder="Tech Symposium 2026" class="${fieldCls}">
@@ -78,8 +78,8 @@
               <span class="font-label text-label-lg text-light-on-surface">Single-day event</span>
             </label>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
-              <div id="ev-start-date-wrap" class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div id="ev-start-date-wrap" class="sm:col-span-2 flex flex-col gap-gutter-xs">
                 <label for="ev-date" id="ev-date-label" class="font-label text-label-md text-light-on-surface">
                   Start Date <span class="text-light-error">*</span>
                 </label>
@@ -104,7 +104,7 @@
             </div>
 
             <!-- Start Time & End Time -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
               <div class="flex flex-col gap-gutter-xs">
                 <label for="ev-start-hour" class="font-label text-label-md text-light-on-surface">
                   Start Time <span class="text-light-error">*</span>
@@ -195,7 +195,7 @@
             </div>
 
             <!-- Venue & Organization -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
               <label class="flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-md text-light-on-surface">Venue (optional)</span>
                 <input type="text" id="ev-venue" maxlength="120" placeholder="Auditorium B" class="${fieldCls}">
@@ -307,7 +307,7 @@
             <h1 class="font-headline text-headline-lg text-light-on-surface">Join Event</h1>
           </div>
 
-          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-md sm:p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
             <div class="flex flex-col gap-gutter-xs">
               <label for="join-id" class="font-label text-label-md text-light-on-surface">Event ID</label>
               <input
@@ -383,7 +383,7 @@
             <h1 class="font-headline text-headline-lg text-light-on-surface">Check Event Attendance</h1>
           </div>
 
-          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-md sm:p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
             <div class="flex flex-col gap-gutter-xs">
               <label for="student-join-id" class="font-label text-label-md text-light-on-surface">Event ID</label>
               <input
@@ -427,7 +427,7 @@
         endWrap.classList.add('hidden');
         endWrap.classList.remove('flex');
       }
-      if (startWrap) startWrap.className = 'md:col-span-2 flex flex-col gap-gutter-xs';
+      if (startWrap) startWrap.className = 'sm:col-span-2 flex flex-col gap-gutter-xs';
       if (endDateInput && startDateInput) {
         endDateInput.value = startDateInput.value;
       }
@@ -583,7 +583,7 @@
               type="button"
               data-overview-event-id="${safeId}"
               data-overview-mode="${mode}"
-              class="portal-overview-event-card group h-full w-full text-left bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container-lowest rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change cursor-pointer"
+              class="portal-overview-event-card group h-full w-full text-left bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container-lowest rounded-lg p-gutter-md sm:p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm sm:gap-gutter-md transition-colors duration-state-change ease-state-change cursor-pointer"
             >
               <div class="flex flex-col gap-gutter-xs min-w-0">
                 <div class="flex items-center gap-gutter-sm flex-wrap">
@@ -592,7 +592,7 @@
                 </div>
                 <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums truncate">${scheduleStr}${safeVenue}</p>
               </div>
-              <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary shrink-0">
+              <span class="self-start sm:self-center inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary shrink-0">
                 <span class="font-mono text-mono-sm">${safeId}</span>
               </span>
             </button>

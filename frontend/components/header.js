@@ -40,8 +40,8 @@
       </header>
 
       <!-- Workspace Persistent Top App Bar -->
-      <header id="workspace-header" class="hidden h-16 px-gutter-md sm:px-gutter-lg items-center justify-between gap-gutter-md sm:gap-gutter-lg bg-light-surface-container-low shrink-0 sticky top-0 z-[200]">
-        <div class="flex items-center gap-gutter-sm sm:gap-gutter-md lg:min-w-[216px] shrink-0">
+      <header id="workspace-header" class="hidden h-16 px-gutter-md lg:px-gutter-lg items-center justify-between gap-gutter-sm lg:gap-gutter-lg bg-light-surface-container-low shrink-0 sticky top-0 z-[200]">
+        <div class="flex items-center gap-gutter-sm lg:gap-gutter-md lg:min-w-[216px] shrink-0">
           <button
             type="button"
             id="btn-toggle-sidebar"
@@ -82,7 +82,7 @@
 
           <button
             type="button"
-            onclick="AttendX.Components.Toast.toast('Use the left rail to switch portals, create events, or track live attendance.', 'info')"
+            onclick="AttendX.Components.Toast.toast('Use the left menu to switch portals, create events, or track attendance.', 'info')"
             aria-label="Help"
             class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
           >
@@ -91,7 +91,7 @@
 
           <div
             id="header-user-pill"
-            class="flex items-center gap-gutter-sm pl-gutter-xs pr-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant"
+            class="flex items-center gap-gutter-sm p-gutter-xs sm:pl-gutter-xs sm:pr-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant"
           >
             <div
               id="header-user-initials"
@@ -99,7 +99,7 @@
             >
               AX
             </div>
-            <span id="header-user-name" class="font-label text-label-md text-light-on-surface max-w-[130px] truncate">User</span>
+            <span id="header-user-name" class="hidden sm:inline font-label text-label-md text-light-on-surface max-w-[140px] truncate">User</span>
           </div>
         </div>
       </header>
@@ -107,60 +107,79 @@
 
     if (sidebarMount) {
       sidebarMount.innerHTML = `
-        <!-- Mobile Sidebar Backdrop -->
+        <!-- Mobile Navigation Drawer Backdrop -->
         <div
           id="sidebar-mobile-backdrop"
           onclick="closeMobileSidebar()"
-          class="hidden fixed inset-0 z-[240] sidebar-backdrop lg:hidden"
+          class="hidden fixed inset-0 bg-light-scrim/40 z-[240] lg:hidden"
         ></div>
 
-        <!-- Persistent Left Navigation Rail -->
+        <!-- Persistent Left Navigation Rail (Desktop) / Drawer (Mobile & Tablet) -->
         <aside
           id="app-sidebar"
           aria-label="Primary sidebar"
-          class="w-60 shrink-0 px-gutter-md py-gutter-lg flex flex-col justify-between bg-light-surface-container-low min-h-[calc(100vh-4rem)] lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] transition-transform duration-surface-enter ease-surface-enter"
+          class="w-64 lg:w-60 shrink-0 px-gutter-md py-gutter-lg flex flex-col justify-between bg-light-surface-container-low min-h-screen lg:min-h-[calc(100vh-4rem)] lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] border-r border-light-outline-variant lg:border-r-0 transition-transform duration-surface-enter ease-surface-enter"
         >
-          <nav aria-label="Main navigation" class="flex flex-col gap-gutter-xs">
-            <button
-              type="button"
-              data-nav-key="portal"
-              onclick="navigateFromSidebar('portal')"
-              class="sidebar-nav-item w-full text-left flex items-center gap-gutter-md px-gutter-md py-gutter-sm min-h-11 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
-            >
-              <span class="material-symbols-outlined text-[20px] sidebar-nav-icon" aria-hidden="true">home</span>
-              <span class="font-label text-label-lg">Portal Menu</span>
-            </button>
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between px-gutter-sm lg:hidden">
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-8 h-8 rounded-md bg-light-primary-container text-light-on-primary flex items-center justify-center font-headline text-label-lg select-none">
+                  AX
+                </div>
+                <span class="font-headline text-title-lg text-light-on-surface">AttendX</span>
+              </div>
+              <button
+                type="button"
+                aria-label="Close navigation"
+                onclick="closeMobileSidebar()"
+                class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-surface-container cursor-pointer"
+              >
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+              </button>
+            </div>
 
-            <button
-              type="button"
-              data-nav-key="create"
-              onclick="navigateFromSidebar('create')"
-              class="sidebar-nav-item w-full text-left flex items-center gap-gutter-md px-gutter-md py-gutter-sm min-h-11 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
-            >
-              <span class="material-symbols-outlined text-[20px] sidebar-nav-icon" aria-hidden="true">add_circle</span>
-              <span class="font-label text-label-lg">Create Event</span>
-            </button>
+            <nav aria-label="Main navigation" class="flex flex-col gap-gutter-xs">
+              <button
+                type="button"
+                data-nav-key="portal"
+                onclick="navigateFromSidebar('portal')"
+                class="sidebar-nav-item w-full text-left flex items-center gap-gutter-md px-gutter-md py-gutter-sm min-h-11 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
+              >
+                <span class="material-symbols-outlined text-[20px] sidebar-nav-icon" aria-hidden="true">home</span>
+                <span class="font-label text-label-lg">Portal Menu</span>
+              </button>
 
-            <button
-              type="button"
-              data-nav-key="attendance"
-              onclick="navigateFromSidebar('attendance')"
-              class="sidebar-nav-item w-full text-left flex items-center gap-gutter-md px-gutter-md py-gutter-sm min-h-11 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
-            >
-              <span class="material-symbols-outlined text-[20px] sidebar-nav-icon" aria-hidden="true">fact_check</span>
-              <span class="font-label text-label-lg">Attendance</span>
-            </button>
+              <button
+                type="button"
+                data-nav-key="create"
+                onclick="navigateFromSidebar('create')"
+                class="sidebar-nav-item w-full text-left flex items-center gap-gutter-md px-gutter-md py-gutter-sm min-h-11 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
+              >
+                <span class="material-symbols-outlined text-[20px] sidebar-nav-icon" aria-hidden="true">add_circle</span>
+                <span class="font-label text-label-lg">Create Event</span>
+              </button>
 
-            <button
-              type="button"
-              data-nav-key="student"
-              onclick="navigateFromSidebar('student')"
-              class="sidebar-nav-item w-full text-left flex items-center gap-gutter-md px-gutter-md py-gutter-sm min-h-11 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
-            >
-              <span class="material-symbols-outlined text-[20px] sidebar-nav-icon" aria-hidden="true">school</span>
-              <span class="font-label text-label-lg">Student Portal</span>
-            </button>
-          </nav>
+              <button
+                type="button"
+                data-nav-key="attendance"
+                onclick="navigateFromSidebar('attendance')"
+                class="sidebar-nav-item w-full text-left flex items-center gap-gutter-md px-gutter-md py-gutter-sm min-h-11 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
+              >
+                <span class="material-symbols-outlined text-[20px] sidebar-nav-icon" aria-hidden="true">fact_check</span>
+                <span class="font-label text-label-lg">Attendance</span>
+              </button>
+
+              <button
+                type="button"
+                data-nav-key="student"
+                onclick="navigateFromSidebar('student')"
+                class="sidebar-nav-item w-full text-left flex items-center gap-gutter-md px-gutter-md py-gutter-sm min-h-11 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
+              >
+                <span class="material-symbols-outlined text-[20px] sidebar-nav-icon" aria-hidden="true">school</span>
+                <span class="font-label text-label-lg">Student Portal</span>
+              </button>
+            </nav>
+          </div>
 
           <div class="pt-gutter-lg border-t border-light-outline-variant">
             <button
@@ -193,7 +212,7 @@
     const isDesktop = typeof window !== 'undefined' ? window.innerWidth >= 1024 : true;
     if (isDesktop) {
       if (backdrop) backdrop.classList.add('hidden');
-      sidebar.classList.remove('fixed', 'top-16', 'left-0', 'bottom-0', 'z-[250]', 'shadow-lg', 'border-r', 'border-light-outline-variant');
+      sidebar.classList.remove('fixed', 'inset-y-0', 'left-0', 'z-[250]', 'shadow-lg');
       if (sidebarCollapsedDesktop) {
         sidebarMount.classList.add('hidden');
       } else {
@@ -202,7 +221,7 @@
     } else {
       if (sidebarOpenMobile) {
         sidebarMount.classList.remove('hidden');
-        sidebar.classList.add('fixed', 'top-16', 'left-0', 'bottom-0', 'z-[250]', 'shadow-lg', 'border-r', 'border-light-outline-variant');
+        sidebar.classList.add('fixed', 'inset-y-0', 'left-0', 'z-[250]', 'shadow-lg');
         if (backdrop) backdrop.classList.remove('hidden');
       } else {
         sidebarMount.classList.add('hidden');
@@ -270,8 +289,6 @@
       AttendX.Pages.Menu.selectRole('student');
     }
   }
-
-
 
   function updateSidebarActiveState(currentScreen) {
     let activeKey = 'portal';
@@ -350,9 +367,9 @@
 
     if (appMain && canvasWrap) {
       if (isWorkspace) {
-        appMain.className = 'flex-1 flex flex-col min-w-0 px-gutter-md lg:pl-0 lg:pr-gutter-lg pb-gutter-lg';
+        appMain.className = 'flex-1 flex flex-col min-w-0 px-gutter-sm pb-gutter-md lg:pl-0 lg:pr-gutter-lg lg:pb-gutter-lg';
         canvasWrap.className =
-          'flex-1 flex flex-col min-h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md sm:p-gutter-xl';
+          'flex-1 flex flex-col min-h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md sm:p-gutter-lg lg:p-gutter-xl';
       } else {
         appMain.className = 'flex-1 flex flex-col min-w-0';
         canvasWrap.className = 'flex-1 flex flex-col min-h-full';
