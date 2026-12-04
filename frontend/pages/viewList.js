@@ -116,7 +116,7 @@
             placeholder="Search roll number (e.g. Y25CSE001 or CSE001)..."
             maxlength="20"
             oninput="handleSearchRollInput(this.value)"
-            class="w-full rounded-full bg-light-surface-container-lowest border border-light-outline-variant pl-10 pr-10 py-gutter-sm min-h-11 font-mono text-mono-md text-light-on-surface uppercase placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change"
+            class="w-full rounded-full bg-light-surface-container-lowest border border-light-outline-variant pl-10 pr-12 py-gutter-sm min-h-[44px] font-mono text-mono-md text-light-on-surface uppercase placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change"
           >
           <button
             type="button"
@@ -124,7 +124,7 @@
             onclick="clearSearchRollInput()"
             title="Clear search"
             aria-label="Clear search"
-            class="hidden absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container cursor-pointer"
+            class="hidden absolute right-1 inline-flex items-center justify-center w-11 h-11 rounded-full text-light-on-surface-variant hover:bg-light-surface-container cursor-pointer"
           >
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
           </button>
@@ -138,7 +138,7 @@
             type="button"
             data-filter="all"
             onclick="setFilter('all', this)"
-            class="filter-chip px-gutter-md py-gutter-xs min-h-9 rounded-full font-label text-label-md cursor-pointer border transition-colors duration-state-change bg-light-primary-container border-light-primary-container text-light-on-primary"
+            class="filter-chip px-gutter-md py-gutter-xs min-h-[44px] rounded-full font-label text-label-md cursor-pointer border transition-colors duration-state-change bg-light-primary-container border-light-primary-container text-light-on-primary"
           >
             All
           </button>
@@ -146,7 +146,7 @@
             type="button"
             data-filter="attended"
             onclick="setFilter('attended', this)"
-            class="filter-chip px-gutter-md py-gutter-xs min-h-9 rounded-full font-label text-label-md cursor-pointer border transition-colors duration-state-change border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container"
+            class="filter-chip px-gutter-md py-gutter-xs min-h-[44px] rounded-full font-label text-label-md cursor-pointer border transition-colors duration-state-change border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container"
           >
             Attended
           </button>
@@ -154,7 +154,7 @@
             type="button"
             data-filter="preregistered"
             onclick="setFilter('preregistered', this)"
-            class="filter-chip px-gutter-md py-gutter-xs min-h-9 rounded-full font-label text-label-md cursor-pointer border transition-colors duration-state-change border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container"
+            class="filter-chip px-gutter-md py-gutter-xs min-h-[44px] rounded-full font-label text-label-md cursor-pointer border transition-colors duration-state-change border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container"
           >
             Pre-reg
           </button>
@@ -176,7 +176,7 @@
           <button
             type="button"
             onclick="leaveAttendanceScreen()"
-            class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change cursor-pointer"
+            class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change cursor-pointer"
           >
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
             <span>Check Another Event</span>
@@ -184,7 +184,7 @@
           <button
             type="button"
             onclick="confirmLogout()"
-            class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change cursor-pointer"
+            class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change cursor-pointer"
           >
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
             <span>Sign Out</span>
@@ -227,9 +227,9 @@
     AttendX.State.currentFilter = filterKey;
 
     const activeChipClass =
-      'filter-chip px-gutter-md py-gutter-xs min-h-9 rounded-full font-label text-label-md cursor-pointer border transition-colors duration-state-change bg-light-primary-container border-light-primary-container text-light-on-primary';
+      'filter-chip px-gutter-md py-gutter-xs min-h-[44px] rounded-full font-label text-label-md cursor-pointer border transition-colors duration-state-change bg-light-primary-container border-light-primary-container text-light-on-primary';
     const inactiveChipClass =
-      'filter-chip px-gutter-md py-gutter-xs min-h-9 rounded-full font-label text-label-md cursor-pointer border transition-colors duration-state-change border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container';
+      'filter-chip px-gutter-md py-gutter-xs min-h-[44px] rounded-full font-label text-label-md cursor-pointer border transition-colors duration-state-change border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container';
 
     document.querySelectorAll('.filter-chip').forEach(chip => {
       const isMatch = el ? chip === el : chip.getAttribute('data-filter') === filterKey;
@@ -344,7 +344,7 @@
             type="button"
             id="btn-readd-all"
             onclick="reAddAllRemoved()"
-            class="px-gutter-md py-gutter-xs rounded-full font-label text-label-md bg-light-primary-container hover:bg-light-primary-hover text-light-on-primary transition-colors duration-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none"
+            class="px-gutter-md py-gutter-xs min-h-[44px] rounded-full font-label text-label-md bg-light-primary-container hover:bg-light-primary-hover text-light-on-primary transition-colors duration-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none"
           >
             Re-add All
           </button>
@@ -365,7 +365,7 @@
             <button
               type="button"
               data-readd-roll="${safeRoll}"
-              class="readd-single-btn px-gutter-md py-gutter-xs rounded-full font-label text-label-md bg-light-surface-container-lowest hover:bg-light-surface-container text-light-primary border border-light-outline-variant transition-colors duration-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none"
+              class="readd-single-btn px-gutter-md py-gutter-xs min-h-[44px] rounded-full font-label text-label-md bg-light-surface-container-lowest hover:bg-light-surface-container text-light-primary border border-light-outline-variant transition-colors duration-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none"
             >
               Re-add
             </button>
@@ -467,7 +467,7 @@
         let actionsHtml = '';
         if (isSelectMode) {
           actionsHtml += `
-            <label class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-9 rounded-full font-label text-label-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant cursor-pointer">
+            <label class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[44px] rounded-full font-label text-label-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant cursor-pointer">
               <input
                 type="checkbox"
                 id="att-select-all-checkbox"
@@ -483,7 +483,7 @@
                 type="button"
                 id="btn-delete-selected"
                 onclick="requestBulkDelete()"
-                class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-9 rounded-full font-label text-label-md bg-light-error-container text-light-on-error-container border border-light-error/30 hover:opacity-90 transition-colors cursor-pointer"
+                class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[44px] rounded-full font-label text-label-md bg-light-error-container text-light-on-error-container border border-light-error/30 hover:opacity-90 transition-colors cursor-pointer"
               >
                 <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
                 <span>Delete Selected (${selectedCount})</span>
@@ -496,7 +496,7 @@
             type="button"
             id="btn-toggle-select-mode"
             onclick="toggleSelectMode()"
-            class="px-gutter-md py-gutter-xs min-h-9 rounded-full font-label text-label-md cursor-pointer border transition-colors duration-state-change ${
+            class="px-gutter-md py-gutter-xs min-h-[44px] rounded-full font-label text-label-md cursor-pointer border transition-colors duration-state-change ${
               isSelectMode
                 ? 'bg-light-secondary-container border-light-primary text-light-on-secondary-container'
                 : 'border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container'
@@ -580,7 +580,7 @@
                   data-delete-roll="${safeRoll}"
                   title="Delete Entry"
                   aria-label="Delete ${safeRoll}"
-                  class="delete-participant-btn inline-flex items-center justify-center w-8 h-8 rounded-full text-light-error hover:bg-light-error-container transition-colors duration-state-change cursor-pointer"
+                  class="delete-participant-btn inline-flex items-center justify-center w-11 h-11 rounded-full text-light-error hover:bg-light-error-container transition-colors duration-state-change cursor-pointer"
                 >
                   <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
                 </button>

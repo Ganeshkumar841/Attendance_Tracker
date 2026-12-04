@@ -24,7 +24,8 @@
     'screen-create': '/events/create',
     'screen-event-created': '/events/create',
     'screen-join': '/events/join',
-    'screen-student-events': '/student'
+    'screen-student-events': '/student',
+    'screen-closed-events': '/events/closed'
   };
 
   AttendX.State = {
@@ -103,6 +104,9 @@
     if (clean === '/student') {
       return { type: 'screen', screenId: 'screen-student-events' };
     }
+    if (clean === '/events/closed') {
+      return { type: 'screen', screenId: 'screen-closed-events' };
+    }
 
     const evMatch = clean.match(/^\/events\/([A-Za-z0-9_-]+)\/(attendance|prereg|export|list)$/);
     if (evMatch) {
@@ -175,7 +179,7 @@
       id = 'screen-login';
     }
 
-    if (id !== 'screen-login' && id !== 'screen-role') {
+    if (id !== 'screen-login' && id !== 'screen-role' && id !== 'screen-closed-events') {
       const activeRole = SecurityConfig.getSessionRole();
       if (!activeRole) {
         id = 'screen-role';
@@ -208,7 +212,7 @@
     if (id === 'screen-attendance') {
       AttendX.Pages.Attendance.updateAttendanceUI();
     }
-    if (id === 'screen-join' || id === 'screen-student-events' || id === 'screen-role' || id === 'screen-menu') {
+    if (id === 'screen-join' || id === 'screen-student-events' || id === 'screen-role' || id === 'screen-menu' || id === 'screen-closed-events') {
       AttendX.Pages.Events.fetchRecentEvents();
     }
 
@@ -228,6 +232,10 @@
     }
 
     const activeRole = SecurityConfig.restoreSessionRole(state.user.id);
+    if (route && route.type === 'screen' && route.screenId === 'screen-closed-events') {
+      showScreen('screen-closed-events', options);
+      return true;
+    }
     if (!activeRole) {
       showScreen('screen-role', options);
       return true;

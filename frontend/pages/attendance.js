@@ -20,14 +20,14 @@
                 type="button"
                 id="hdr-back-btn"
                 onclick="leaveAttendanceScreen()"
-                class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer shrink-0"
+                class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer shrink-0"
               >
                 <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
                 <span id="hdr-back-label">Menu</span>
               </button>
               <div class="min-w-0">
-                <h1 id="hdr-event-name" class="font-headline text-headline-md text-light-on-surface truncate">Event</h1>
-                <p id="hdr-event-schedule" class="font-body text-body-sm text-light-on-surface-variant tabular-nums truncate"></p>
+                <h1 id="hdr-event-name" class="font-headline text-headline-md text-light-on-surface break-words">Event</h1>
+                <p id="hdr-event-schedule" class="font-body text-body-sm text-light-on-surface-variant tabular-nums break-words leading-snug"></p>
               </div>
             </div>
 
@@ -70,7 +70,7 @@
               id="tab-entry"
               aria-selected="true"
               onclick="switchTab('entry')"
-              class="nav-tab px-gutter-sm sm:px-gutter-lg py-gutter-sm rounded-full bg-light-primary-container text-light-on-primary font-label text-label-md sm:text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer"
+              class="nav-tab px-gutter-sm sm:px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-light-primary-container text-light-on-primary font-label text-label-md sm:text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer"
             >
               Mark
             </button>
@@ -80,7 +80,7 @@
               id="tab-list"
               aria-selected="false"
               onclick="switchTab('list')"
-              class="nav-tab px-gutter-sm sm:px-gutter-lg py-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-md sm:text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer"
+              class="nav-tab px-gutter-sm sm:px-gutter-lg py-gutter-sm min-h-[44px] rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-md sm:text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer"
             >
               View List
             </button>
@@ -90,7 +90,7 @@
               id="tab-export"
               aria-selected="false"
               onclick="switchTab('export')"
-              class="nav-tab px-gutter-sm sm:px-gutter-lg py-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-md sm:text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer"
+              class="nav-tab px-gutter-sm sm:px-gutter-lg py-gutter-sm min-h-[44px] rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-md sm:text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer"
             >
               Export
             </button>
@@ -187,7 +187,7 @@
                   type="button"
                   id="btn-upload-prereg"
                   onclick="document.getElementById('prereg-file').click()"
-                  class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none"
+                  class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none"
                 >
                   <span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload_file</span>
                   <span>Upload CSV</span>
@@ -382,9 +382,9 @@
     syncAttendanceRoleUI();
 
     const activeTabClass =
-      'nav-tab px-gutter-sm sm:px-gutter-lg py-gutter-sm rounded-full bg-light-primary-container text-light-on-primary font-label text-label-md sm:text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer';
+      'nav-tab px-gutter-sm sm:px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-light-primary-container text-light-on-primary font-label text-label-md sm:text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer';
     const inactiveTabClass =
-      'nav-tab px-gutter-sm sm:px-gutter-lg py-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-md sm:text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer';
+      'nav-tab px-gutter-sm sm:px-gutter-lg py-gutter-sm min-h-[44px] rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-md sm:text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer';
 
     ['entry', 'list', 'export'].forEach(t => {
       const tabBtn = document.getElementById('tab-' + t);

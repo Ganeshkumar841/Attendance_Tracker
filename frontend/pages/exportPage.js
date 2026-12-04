@@ -10,7 +10,7 @@
     if (!mount) return;
 
     const secondaryBtnCls =
-      'w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer';
+      'w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer';
 
     mount.innerHTML = `
       <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-md sm:p-gutter-lg lg:p-gutter-xl flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
@@ -59,7 +59,7 @@
           <button
             type="button"
             onclick="openModal('modal-delete-event')"
-            class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-10 rounded-full bg-light-error-container text-light-on-error-container border border-light-error/30 hover:opacity-90 font-label text-label-lg transition-colors duration-state-change cursor-pointer"
+            class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-light-error-container text-light-on-error-container border border-light-error/30 hover:opacity-90 font-label text-label-lg transition-colors duration-state-change cursor-pointer"
           >
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_forever</span>
             <span>Discard Event &amp; All Data</span>
@@ -91,7 +91,7 @@
         const safeBranch = escapeHtml(branch);
         const yearsStr = escapeHtml(Object.keys(groupByYear(students)).join(', '));
         return `
-          <div class="flex justify-between items-center py-gutter-sm px-gutter-md border-b border-light-outline-variant last:border-b-0">
+          <div class="flex flex-wrap justify-between items-center gap-gutter-sm py-gutter-sm px-gutter-md border-b border-light-outline-variant last:border-b-0">
             <div>
               <div class="font-title text-title-md text-light-on-surface">${safeBranch}</div>
               <div class="font-body text-body-sm text-light-on-surface-variant">${yearsStr}</div>

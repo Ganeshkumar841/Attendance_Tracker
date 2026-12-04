@@ -24,15 +24,15 @@
     const inputCls =
       'w-full rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm min-h-11 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change';
     const pwdInputCls =
-      'w-full rounded-md bg-light-surface-container-low border border-light-outline-variant pl-gutter-md pr-11 py-gutter-sm min-h-11 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change';
+      'w-full rounded-md bg-light-surface-container-low border border-light-outline-variant pl-gutter-md pr-12 py-gutter-sm min-h-[44px] font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change';
     const eyeBtnCls =
-      'absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer';
+      'absolute right-1 inline-flex items-center justify-center w-11 h-11 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer';
     const secondaryBtnCls =
-      'flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer';
+      'flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer';
     const primaryBtnCls =
-      'flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-10 rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary-hover font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none';
+      'flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary-hover font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none';
     const dangerBtnCls =
-      'flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-10 rounded-full bg-light-error text-light-on-error hover:opacity-90 font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none';
+      'flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-light-error text-light-on-error hover:opacity-90 font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none';
 
     mount.innerHTML = `
       <div
@@ -42,7 +42,7 @@
         aria-modal="true"
         aria-labelledby="modal-edit-auth-title"
       >
-        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl w-full max-w-[420px] shadow-card animate-modal-in flex flex-col gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl w-full max-w-[420px] max-h-[90dvh] overflow-y-auto shadow-card animate-modal-in flex flex-col gap-gutter-md">
           <div class="flex items-center gap-gutter-sm">
             <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">lock</span>
             <h3 id="modal-edit-auth-title" class="font-headline text-headline-md text-light-on-surface">Authorization Required</h3>
@@ -90,7 +90,7 @@
         aria-modal="true"
         aria-labelledby="modal-delete-confirm-title"
       >
-        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl w-full max-w-[420px] shadow-card animate-modal-in flex flex-col gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl w-full max-w-[420px] max-h-[90dvh] overflow-y-auto shadow-card animate-modal-in flex flex-col gap-gutter-md">
           <div class="flex items-center gap-gutter-sm">
             <span class="material-symbols-outlined text-[22px] text-light-error" aria-hidden="true">delete</span>
             <h3 id="modal-delete-confirm-title" class="font-headline text-headline-md text-light-error">Delete Entry?</h3>
@@ -112,7 +112,7 @@
         aria-modal="true"
         aria-labelledby="modal-delete-event-title"
       >
-        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl w-full max-w-[420px] shadow-card animate-modal-in flex flex-col gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl w-full max-w-[420px] max-h-[90dvh] overflow-y-auto shadow-card animate-modal-in flex flex-col gap-gutter-md">
           <div class="flex items-center gap-gutter-sm">
             <span class="material-symbols-outlined text-[22px] text-light-error" aria-hidden="true">warning</span>
             <h3 id="modal-delete-event-title" class="font-headline text-headline-md text-light-error">Discard Event?</h3>
@@ -151,7 +151,7 @@
         aria-modal="true"
         aria-labelledby="modal-change-event-pwd-title"
       >
-        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl w-full max-w-[420px] shadow-card animate-modal-in flex flex-col gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl w-full max-w-[420px] max-h-[90dvh] overflow-y-auto shadow-card animate-modal-in flex flex-col gap-gutter-md">
           <div class="flex items-center gap-gutter-sm">
             <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">key</span>
             <h3 id="modal-change-event-pwd-title" class="font-headline text-headline-md text-light-on-surface">Change Password</h3>
@@ -211,7 +211,7 @@
         aria-modal="true"
         aria-labelledby="modal-forgot-ev-pwd-title"
       >
-        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl w-full max-w-[440px] shadow-card animate-modal-in flex flex-col gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl w-full max-w-[440px] max-h-[90dvh] overflow-y-auto shadow-card animate-modal-in flex flex-col gap-gutter-md">
           <div class="flex items-center gap-gutter-sm">
             <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">mail</span>
             <h3 id="modal-forgot-ev-pwd-title" class="font-headline text-headline-md text-light-on-surface">Forgot Event Password</h3>

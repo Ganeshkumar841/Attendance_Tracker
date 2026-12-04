@@ -23,7 +23,7 @@
                 type="button"
                 id="btn-google-login"
                 onclick="loginGoogle()"
-                class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change cursor-pointer"
+                class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change cursor-pointer"
               >
                 <svg class="w-5 h-5 select-none" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"></path>
@@ -48,7 +48,7 @@
                 id="tab-auth-signin"
                 aria-selected="true"
                 onclick="switchAuthMode('signin')"
-                class="auth-tab px-gutter-md py-gutter-sm rounded-full bg-light-primary-container text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer"
+                class="auth-tab px-gutter-md py-gutter-sm min-h-[44px] rounded-full bg-light-primary-container text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer"
               >
                 Sign In
               </button>
@@ -58,7 +58,7 @@
                 id="tab-auth-signup"
                 aria-selected="false"
                 onclick="switchAuthMode('signup')"
-                class="auth-tab px-gutter-md py-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer"
+                class="auth-tab px-gutter-md py-gutter-sm min-h-[44px] rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer"
               >
                 Sign Up
               </button>
@@ -103,13 +103,13 @@
                     placeholder="Password"
                     autocomplete="current-password"
                     onkeydown="if(event.key==='Enter') loginEmail()"
-                    class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant pl-10 pr-11 py-gutter-sm min-h-11 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change"
+                    class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant pl-10 pr-12 py-gutter-sm min-h-[44px] font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change"
                   >
                   <button
                     type="button"
                     onclick="togglePwd('login-password', this)"
                     aria-label="Toggle password visibility"
-                    class="absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
+                    class="absolute right-1 inline-flex items-center justify-center w-11 h-11 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
                   >
                     <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
                   </button>
@@ -163,7 +163,7 @@
                   type="button"
                   id="btn-resend-otp"
                   onclick="resendVerificationEmail()"
-                  class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none"
+                  class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none"
                 >
                   Resend Email
                 </button>
@@ -188,13 +188,13 @@
                     id="new-password"
                     placeholder="Min. 8 chars (letters + digits)"
                     onkeydown="if(event.key==='Enter') submitNewPassword()"
-                    class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant pl-10 pr-11 py-gutter-sm min-h-11 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change"
+                    class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant pl-10 pr-12 py-gutter-sm min-h-[44px] font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change"
                   >
                   <button
                     type="button"
                     onclick="togglePwd('new-password', this)"
                     aria-label="Toggle password visibility"
-                    class="absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
+                    class="absolute right-1 inline-flex items-center justify-center w-11 h-11 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
                   >
                     <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
                   </button>
@@ -272,9 +272,9 @@
     updatePwdView.style.display = 'none';
 
     const activeTabClass =
-      'auth-tab px-gutter-md py-gutter-sm rounded-full bg-light-primary-container text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer';
+      'auth-tab px-gutter-md py-gutter-sm min-h-[44px] rounded-full bg-light-primary-container text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer';
     const inactiveTabClass =
-      'auth-tab px-gutter-md py-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer';
+      'auth-tab px-gutter-md py-gutter-sm min-h-[44px] rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer';
 
     if (mode === 'signin') {
       cardTitle.textContent = 'Sign in to continue';

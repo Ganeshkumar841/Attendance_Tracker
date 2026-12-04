@@ -47,7 +47,7 @@
             id="btn-toggle-sidebar"
             onclick="toggleWorkspaceSidebar()"
             aria-label="Toggle navigation"
-            class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
+            class="inline-flex items-center justify-center w-11 h-11 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
           >
             <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
           </button>
@@ -74,7 +74,7 @@
             id="header-switch-role-btn"
             onclick="switchRoleScreen()"
             title="Switch Portal Role"
-            class="hidden items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
+            class="hidden items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
           >
             <span class="material-symbols-outlined text-[16px]" aria-hidden="true">swap_horiz</span>
             <span class="font-label text-label-md hidden sm:inline">Switch Role</span>
@@ -118,7 +118,7 @@
         <aside
           id="app-sidebar"
           aria-label="Primary sidebar"
-          class="w-64 lg:w-60 shrink-0 px-gutter-md py-gutter-lg flex flex-col justify-between bg-light-surface-container-low min-h-screen lg:min-h-[calc(100vh-4rem)] lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] border-r border-light-outline-variant lg:border-r-0 transition-transform duration-surface-enter ease-surface-enter"
+          class="w-64 lg:w-60 shrink-0 px-gutter-md py-gutter-lg flex flex-col justify-between bg-light-surface-container-low h-[100dvh] lg:h-[calc(100vh-4rem)] overflow-y-auto lg:sticky lg:top-16 border-r border-light-outline-variant lg:border-r-0 transition-transform duration-surface-enter ease-surface-enter"
         >
           <div class="flex flex-col gap-gutter-md">
             <div class="flex items-center justify-between px-gutter-sm lg:hidden">
@@ -132,7 +132,7 @@
                 type="button"
                 aria-label="Close navigation"
                 onclick="closeMobileSidebar()"
-                class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-surface-container cursor-pointer"
+                class="inline-flex items-center justify-center w-11 h-11 rounded-full text-light-on-surface-variant hover:bg-light-surface-container cursor-pointer"
               >
                 <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
               </button>
@@ -178,6 +178,16 @@
                 <span class="material-symbols-outlined text-[20px] sidebar-nav-icon" aria-hidden="true">school</span>
                 <span class="font-label text-label-lg">Student Portal</span>
               </button>
+
+              <button
+                type="button"
+                data-nav-key="closed"
+                onclick="navigateFromSidebar('closed')"
+                class="sidebar-nav-item w-full text-left flex items-center gap-gutter-sm pl-9 pr-gutter-md py-gutter-sm min-h-[44px] rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
+              >
+                <span class="material-symbols-outlined text-[18px] sidebar-nav-icon" aria-hidden="true">event_busy</span>
+                <span class="font-label text-label-md">Closed Events</span>
+              </button>
             </nav>
           </div>
 
@@ -185,7 +195,7 @@
             <button
               type="button"
               onclick="logout()"
-              class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
+              class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
             >
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
               <span class="font-label text-label-lg">Sign Out</span>
@@ -206,6 +216,7 @@
       sidebarMount.classList.add('hidden');
       if (backdrop) backdrop.classList.add('hidden');
       sidebarOpenMobile = false;
+      document.body.classList.remove('drawer-open');
       return;
     }
 
@@ -213,6 +224,7 @@
     if (isDesktop) {
       if (backdrop) backdrop.classList.add('hidden');
       sidebar.classList.remove('fixed', 'inset-y-0', 'left-0', 'z-[250]', 'shadow-lg');
+      document.body.classList.remove('drawer-open');
       if (sidebarCollapsedDesktop) {
         sidebarMount.classList.add('hidden');
       } else {
@@ -223,9 +235,11 @@
         sidebarMount.classList.remove('hidden');
         sidebar.classList.add('fixed', 'inset-y-0', 'left-0', 'z-[250]', 'shadow-lg');
         if (backdrop) backdrop.classList.remove('hidden');
+        document.body.classList.add('drawer-open');
       } else {
         sidebarMount.classList.add('hidden');
         if (backdrop) backdrop.classList.add('hidden');
+        document.body.classList.remove('drawer-open');
       }
     }
   }
@@ -287,6 +301,11 @@
 
     if (targetKey === 'student') {
       AttendX.Pages.Menu.selectRole('student');
+      return;
+    }
+
+    if (targetKey === 'closed') {
+      AttendX.App.showScreen('screen-closed-events');
     }
   }
 
@@ -298,19 +317,25 @@
       activeKey = 'attendance';
     } else if (currentScreen === 'screen-student-events') {
       activeKey = 'student';
+    } else if (currentScreen === 'screen-closed-events') {
+      activeKey = 'closed';
     } else if (currentScreen === 'screen-role' || currentScreen === 'screen-menu') {
       activeKey = 'portal';
     }
 
-    const activeCls =
-      'sidebar-nav-item w-full text-left flex items-center gap-gutter-md px-gutter-md py-gutter-sm min-h-11 rounded-full bg-light-secondary-container text-light-on-secondary-container transition-colors duration-state-change ease-state-change cursor-pointer';
-    const inactiveCls =
-      'sidebar-nav-item w-full text-left flex items-center gap-gutter-md px-gutter-md py-gutter-sm min-h-11 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer';
-
     document.querySelectorAll('.sidebar-nav-item').forEach(btn => {
       const key = btn.getAttribute('data-nav-key');
       const isCurrent = key === activeKey;
-      btn.className = isCurrent ? activeCls : inactiveCls;
+      const isNested = key === 'closed';
+      const padCls = isNested ? 'gap-gutter-sm pl-9 pr-gutter-md' : 'gap-gutter-md px-gutter-md';
+      const colorCls = isCurrent
+        ? 'bg-light-secondary-container text-light-on-secondary-container'
+        : 'text-light-on-surface-variant hover:bg-light-surface-container';
+      btn.className =
+        'sidebar-nav-item w-full text-left flex items-center ' +
+        padCls +
+        ' py-gutter-sm min-h-[44px] rounded-full transition-colors duration-state-change ease-state-change cursor-pointer ' +
+        colorCls;
       if (isCurrent) {
         btn.setAttribute('aria-current', 'page');
       } else {

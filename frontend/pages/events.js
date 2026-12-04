@@ -34,11 +34,11 @@
     const fieldCls =
       'w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm min-h-11 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change';
     const backBtnCls =
-      'inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer';
+      'inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer';
     const primaryBtnCls =
       'w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary-hover font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none';
     const secondaryBtnCls =
-      'w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer';
+      'w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer';
 
     mount.innerHTML = `
       <!-- Create Event Screen -->
@@ -218,13 +218,13 @@
                   id="ev-pass"
                   placeholder="Min. 4 characters"
                   onkeydown="if(event.key==='Enter') createNewEvent()"
-                  class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant pl-gutter-md pr-11 py-gutter-sm min-h-11 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change"
+                  class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant pl-gutter-md pr-12 py-gutter-sm min-h-[44px] font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change"
                 >
                 <button
                   type="button"
                   onclick="togglePwd('ev-pass', this)"
                   aria-label="Toggle event password visibility"
-                  class="absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
+                  class="absolute right-1 inline-flex items-center justify-center w-11 h-11 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
                 >
                   <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
                 </button>
@@ -338,13 +338,13 @@
                   id="join-pass"
                   placeholder="Enter event password"
                   onkeydown="if(event.key==='Enter') joinEvent()"
-                  class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant pl-gutter-md pr-11 py-gutter-sm min-h-11 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change"
+                  class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant pl-gutter-md pr-12 py-gutter-sm min-h-[44px] font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change"
                 >
                 <button
                   type="button"
                   onclick="togglePwd('join-pass', this)"
                   aria-label="Toggle password visibility"
-                  class="absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
+                  class="absolute right-1 inline-flex items-center justify-center w-11 h-11 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
                 >
                   <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
                 </button>
@@ -404,8 +404,31 @@
           </div>
 
           <div class="flex flex-col gap-gutter-md">
-            <h2 class="font-headline text-headline-md text-light-on-surface">Recent Campus Events</h2>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-light-on-surface">Active &amp; Upcoming Events</h2>
+              <span id="student-events-count" class="font-label text-label-md text-light-on-surface-variant tabular-nums shrink-0">0 sessions</span>
+            </div>
             <div id="student-recent-events-list" class="flex flex-col gap-gutter-sm"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Closed Events Screen -->
+      <section id="screen-closed-events" class="screen hidden flex-1 flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-md pt-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <button type="button" onclick="switchRoleScreen()" class="${backBtnCls}">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+              <span class="font-label text-label-md">Portal Menu</span>
+            </button>
+            <span id="closed-events-count" class="font-label text-label-md text-light-on-surface-variant tabular-nums shrink-0">0 sessions</span>
+          </div>
+          <h1 class="font-headline text-display-md-mobile lg:text-display-md text-light-on-surface">Closed Events</h1>
+        </div>
+
+        <div id="closed-events-list" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+          <div class="col-span-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg text-center font-body text-body-md text-light-on-surface-variant">
+            No closed events yet
           </div>
         </div>
       </section>
@@ -509,12 +532,13 @@
     const { Supabase, EventService } = AttendX.Backend;
     if (!Supabase.isConfigured()) return;
 
-    const { data, error } = await EventService.fetchRecentEvents(8);
+    const { data, error } = await EventService.fetchRecentEvents(25);
     if (!error && data) {
       AttendX.State.events = data;
       renderRecentEvents();
       renderStudentRecentEvents();
       renderPortalOverviewEvents();
+      renderClosedEvents();
     }
   }
 
@@ -539,15 +563,16 @@
 
   function buildEventStatusBadgeHtml(expired) {
     if (expired) {
-      return `<span role="status" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0">Closed</span>`;
+      return `<span role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm leading-none whitespace-nowrap shrink-0">Closed</span>`;
     }
-    return `<span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container shrink-0"><span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span><span class="font-label text-label-sm">Live Session</span></span>`;
+    return `<span role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container leading-none whitespace-nowrap shrink-0"><span class="w-2 h-2 rounded-full bg-success shrink-0" aria-hidden="true"></span><span class="font-label text-label-sm">Live Session</span></span>`;
   }
 
   function renderPortalOverviewEvents() {
     const events = AttendX.State.events || [];
     const { escapeHtml } = AttendX.Utils.Sanitizer;
     const { isEventExpired } = AttendX.Backend.EventService;
+    const activeEvents = events.filter(ev => !isEventExpired(ev));
 
     const targets = [
       { listId: 'portal-recent-events-list', countId: 'portal-events-count', mode: 'portal' },
@@ -558,25 +583,23 @@
       const container = document.getElementById(listId);
       const countEl = document.getElementById(countId);
       if (countEl) {
-        countEl.textContent = `${events.length} ${events.length === 1 ? 'session' : 'sessions'}`;
+        countEl.textContent = `${activeEvents.length} ${activeEvents.length === 1 ? 'session' : 'sessions'}`;
       }
       if (!container) return;
 
-      if (events.length === 0) {
+      if (activeEvents.length === 0) {
         container.innerHTML =
-          '<div class="col-span-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg text-center font-body text-body-md text-light-on-surface-variant">No campus events created yet. Click <strong>Create Event</strong> to start your first session.</div>';
+          '<div class="col-span-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg text-center font-body text-body-md text-light-on-surface-variant">No active or upcoming events right now.</div>';
         return;
       }
 
-      container.innerHTML = events
-        .slice(0, 4)
+      container.innerHTML = activeEvents
         .map(ev => {
           const safeId = escapeHtml(ev.id);
           const safeName = escapeHtml(ev.name);
           const scheduleStr = formatEventScheduleSnippet(ev);
           const safeVenue = ev.venue ? ' · ' + escapeHtml(ev.venue) : '';
-          const expired = isEventExpired(ev);
-          const statusBadge = buildEventStatusBadgeHtml(expired);
+          const statusBadge = buildEventStatusBadgeHtml(false);
 
           return `
             <button
@@ -585,14 +608,14 @@
               data-overview-mode="${mode}"
               class="portal-overview-event-card group h-full w-full text-left bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container-lowest rounded-lg p-gutter-md sm:p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm sm:gap-gutter-md transition-colors duration-state-change ease-state-change cursor-pointer"
             >
-              <div class="flex flex-col gap-gutter-xs min-w-0">
+              <div class="flex flex-col gap-1.5 min-w-0">
                 <div class="flex items-center gap-gutter-sm flex-wrap">
-                  <h3 class="font-title text-title-md text-light-on-surface truncate">${safeName}</h3>
+                  <h3 class="font-title text-title-md text-light-on-surface break-words">${safeName}</h3>
                   ${statusBadge}
                 </div>
-                <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums truncate">${scheduleStr}${safeVenue}</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums break-words leading-snug">${scheduleStr}${safeVenue}</p>
               </div>
-              <span class="self-start sm:self-center inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary shrink-0">
+              <span class="self-start sm:self-center inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary shrink-0">
                 <span class="font-mono text-mono-sm">${safeId}</span>
               </span>
             </button>
@@ -614,6 +637,72 @@
     });
   }
 
+  function renderClosedEvents() {
+    const container = document.getElementById('closed-events-list');
+    const countEl = document.getElementById('closed-events-count');
+    const events = AttendX.State.events || [];
+    const { escapeHtml } = AttendX.Utils.Sanitizer;
+    const { isEventExpired } = AttendX.Backend.EventService;
+    const closedEvents = events.filter(ev => isEventExpired(ev));
+
+    if (countEl) {
+      countEl.textContent = `${closedEvents.length} ${closedEvents.length === 1 ? 'session' : 'sessions'}`;
+    }
+    if (!container) return;
+
+    if (closedEvents.length === 0) {
+      container.innerHTML =
+        '<div class="col-span-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg text-center font-body text-body-md text-light-on-surface-variant">No closed events yet</div>';
+      return;
+    }
+
+    container.innerHTML = closedEvents
+      .map(ev => {
+        const safeId = escapeHtml(ev.id);
+        const safeName = escapeHtml(ev.name);
+        const scheduleStr = formatEventScheduleSnippet(ev);
+        const safeVenue = ev.venue ? ' · ' + escapeHtml(ev.venue) : '';
+        const statusBadge = buildEventStatusBadgeHtml(true);
+
+        return `
+          <button
+            type="button"
+            data-closed-event-id="${safeId}"
+            class="closed-event-card group h-full w-full text-left bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container-lowest rounded-lg p-gutter-md sm:p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm sm:gap-gutter-md transition-colors duration-state-change ease-state-change cursor-pointer"
+          >
+            <div class="flex flex-col gap-1.5 min-w-0">
+              <div class="flex items-center gap-gutter-sm flex-wrap">
+                <h3 class="font-title text-title-md text-light-on-surface break-words">${safeName}</h3>
+                ${statusBadge}
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums break-words leading-snug">${scheduleStr}${safeVenue}</p>
+            </div>
+            <span class="self-start sm:self-center inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary shrink-0">
+              <span class="font-mono text-mono-sm">${safeId}</span>
+            </span>
+          </button>
+        `;
+      })
+      .join('');
+
+    container.querySelectorAll('.closed-event-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const evId = btn.getAttribute('data-closed-event-id');
+        if (!evId) return;
+        const { SecurityConfig } = AttendX.Backend;
+        if (SecurityConfig.isCoordinator()) {
+          AttendX.App.showScreen('screen-join');
+          quickJoin(evId);
+        } else {
+          if (!SecurityConfig.isStudent() && AttendX.State.user) {
+            SecurityConfig.setSessionRole('student', AttendX.State.user.id);
+          }
+          joinEventAsStudent(evId);
+        }
+      });
+    });
+  }
+
   function renderRecentEvents() {
     const container = document.getElementById('recent-events-list');
     if (!container) return;
@@ -621,35 +710,34 @@
     const events = AttendX.State.events || [];
     const { escapeHtml } = AttendX.Utils.Sanitizer;
     const { isEventExpired } = AttendX.Backend.EventService;
+    const activeEvents = events.filter(ev => !isEventExpired(ev));
 
-    if (events.length === 0) {
+    if (activeEvents.length === 0) {
       container.innerHTML =
-        '<p class="font-body text-body-md text-light-on-surface-variant text-center p-gutter-lg bg-light-surface-container-low border border-light-outline-variant rounded-lg">No recent events found</p>';
+        '<p class="font-body text-body-md text-light-on-surface-variant text-center p-gutter-lg bg-light-surface-container-low border border-light-outline-variant rounded-lg">No active events found</p>';
       return;
     }
 
-    container.innerHTML = events
-      .slice(0, 6)
+    container.innerHTML = activeEvents
       .map(ev => {
         const safeId = escapeHtml(ev.id);
         const safeName = escapeHtml(ev.name);
         const scheduleStr = formatEventScheduleSnippet(ev);
-        const expired = isEventExpired(ev);
-        const statusBadge = buildEventStatusBadgeHtml(expired);
+        const statusBadge = buildEventStatusBadgeHtml(false);
         return `
           <button
             type="button"
             data-event-id="${safeId}"
-            class="recent-event-item w-full text-left flex items-center justify-between py-gutter-md px-gutter-lg bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container-lowest rounded-lg gap-gutter-md transition-colors duration-state-change ease-state-change cursor-pointer animate-slide-in"
+            class="recent-event-item w-full text-left flex flex-col sm:flex-row sm:items-center justify-between py-gutter-md px-gutter-md sm:px-gutter-lg bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container-lowest rounded-lg gap-gutter-sm sm:gap-gutter-md transition-colors duration-state-change ease-state-change cursor-pointer animate-slide-in"
           >
-            <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+            <div class="min-w-0 flex-1 flex flex-col gap-1.5">
               <div class="flex items-center gap-gutter-sm flex-wrap">
-                <span class="font-title text-title-md text-light-on-surface truncate">${safeName}</span>
+                <span class="font-title text-title-md text-light-on-surface break-words">${safeName}</span>
                 ${statusBadge}
               </div>
-              <div class="font-body text-body-sm text-light-on-surface-variant tabular-nums truncate">${scheduleStr}</div>
+              <div class="font-body text-body-sm text-light-on-surface-variant tabular-nums break-words leading-snug">${scheduleStr}</div>
             </div>
-            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-mono text-mono-sm shrink-0">
+            <span class="self-start sm:self-center inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-mono text-mono-sm shrink-0">
               ${safeId}
             </span>
           </button>
@@ -667,40 +755,44 @@
 
   function renderStudentRecentEvents() {
     const container = document.getElementById('student-recent-events-list');
-    if (!container) return;
-
+    const countEl = document.getElementById('student-events-count');
     const events = AttendX.State.events || [];
     const { escapeHtml } = AttendX.Utils.Sanitizer;
     const { isEventExpired } = AttendX.Backend.EventService;
+    const activeEvents = events.filter(ev => !isEventExpired(ev));
 
-    if (events.length === 0) {
+    if (countEl) {
+      countEl.textContent = `${activeEvents.length} ${activeEvents.length === 1 ? 'session' : 'sessions'}`;
+    }
+    if (!container) return;
+
+    if (activeEvents.length === 0) {
       container.innerHTML =
-        '<p class="font-body text-body-md text-light-on-surface-variant text-center p-gutter-lg bg-light-surface-container-low border border-light-outline-variant rounded-lg">No recent events found</p>';
+        '<p class="font-body text-body-md text-light-on-surface-variant text-center p-gutter-lg bg-light-surface-container-low border border-light-outline-variant rounded-lg">No active or upcoming events right now.</p>';
       return;
     }
 
-    container.innerHTML = events
+    container.innerHTML = activeEvents
       .map(ev => {
         const safeId = escapeHtml(ev.id);
         const safeName = escapeHtml(ev.name);
         const scheduleStr = formatEventScheduleSnippet(ev);
         const safeVenue = ev.venue ? ' · ' + escapeHtml(ev.venue) : '';
-        const expired = isEventExpired(ev);
-        const statusBadge = buildEventStatusBadgeHtml(expired);
+        const statusBadge = buildEventStatusBadgeHtml(false);
         return `
           <button
             type="button"
             data-student-event-id="${safeId}"
-            class="student-recent-event-item w-full text-left flex items-center justify-between py-gutter-md px-gutter-lg bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container-lowest rounded-lg gap-gutter-md transition-colors duration-state-change ease-state-change cursor-pointer animate-slide-in"
+            class="student-recent-event-item w-full text-left flex flex-col sm:flex-row sm:items-center justify-between py-gutter-md px-gutter-md sm:px-gutter-lg bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container-lowest rounded-lg gap-gutter-sm sm:gap-gutter-md transition-colors duration-state-change ease-state-change cursor-pointer animate-slide-in"
           >
-            <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+            <div class="min-w-0 flex-1 flex flex-col gap-1.5">
               <div class="flex items-center gap-gutter-sm flex-wrap">
-                <span class="font-title text-title-md text-light-on-surface truncate">${safeName}</span>
+                <span class="font-title text-title-md text-light-on-surface break-words">${safeName}</span>
                 ${statusBadge}
               </div>
-              <div class="font-body text-body-sm text-light-on-surface-variant tabular-nums truncate">${scheduleStr}${safeVenue}</div>
+              <div class="font-body text-body-sm text-light-on-surface-variant tabular-nums break-words leading-snug">${scheduleStr}${safeVenue}</div>
             </div>
-            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-mono text-mono-sm shrink-0">
+            <span class="self-start sm:self-center inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-mono text-mono-sm shrink-0">
               ${safeId}
             </span>
           </button>
@@ -720,7 +812,7 @@
     });
   }
 
-    async function createNewEvent() {
+  async function createNewEvent() {
     if (isCreatingEvent) return;
     const { Supabase, EventService, SecurityConfig } = AttendX.Backend;
     const { toast } = AttendX.Components.Toast;

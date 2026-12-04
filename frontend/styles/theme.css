@@ -67,6 +67,7 @@ input:focus-visible {
 
 html {
   background-color: var(--bg);
+  overflow-x: hidden;
 }
 
 body {
@@ -92,4 +93,9 @@ input::placeholder {
 .sidebar-backdrop {
   background: rgba(25, 27, 35, 0.36);
   backdrop-filter: blur(2px);
+}
+
+body.drawer-open {
+  overflow: hidden;
+  touch-action: none;
 }
