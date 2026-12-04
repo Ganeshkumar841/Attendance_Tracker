@@ -166,7 +166,7 @@
                 class="sidebar-nav-item w-full text-left flex items-center gap-gutter-md px-gutter-md py-gutter-sm min-h-11 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
               >
                 <span class="material-symbols-outlined text-[20px] sidebar-nav-icon" aria-hidden="true">fact_check</span>
-                <span class="font-label text-label-lg">Attendance</span>
+                <span class="font-label text-label-lg">Join Event</span>
               </button>
 
               <button
