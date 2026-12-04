@@ -183,10 +183,10 @@
                 type="button"
                 data-nav-key="closed"
                 onclick="navigateFromSidebar('closed')"
-                class="sidebar-nav-item w-full text-left flex items-center gap-gutter-sm pl-9 pr-gutter-md py-gutter-sm min-h-[44px] rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
+                class="sidebar-nav-item w-full text-left flex items-center gap-gutter-md px-gutter-md py-gutter-sm min-h-[44px] rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
               >
-                <span class="material-symbols-outlined text-[18px] sidebar-nav-icon" aria-hidden="true">event_busy</span>
-                <span class="font-label text-label-md">Closed Events</span>
+                <span class="material-symbols-outlined text-[20px] sidebar-nav-icon" aria-hidden="true">event_busy</span>
+                <span class="font-label text-label-lg">Closed Events</span>
               </button>
             </nav>
           </div>
@@ -326,8 +326,7 @@
     document.querySelectorAll('.sidebar-nav-item').forEach(btn => {
       const key = btn.getAttribute('data-nav-key');
       const isCurrent = key === activeKey;
-      const isNested = key === 'closed';
-      const padCls = isNested ? 'gap-gutter-sm pl-9 pr-gutter-md' : 'gap-gutter-md px-gutter-md';
+      const padCls = 'gap-gutter-md px-gutter-md';
       const colorCls = isCurrent
         ? 'bg-light-secondary-container text-light-on-secondary-container'
         : 'text-light-on-surface-variant hover:bg-light-surface-container';

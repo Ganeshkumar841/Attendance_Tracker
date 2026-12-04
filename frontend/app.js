@@ -199,8 +199,27 @@
       s.classList.remove('flex', 'active');
     });
 
+    const pageMounts = [
+      'page-signin-mount',
+      'page-menu-mount',
+      'page-events-mount',
+      'page-attendance-mount'
+    ];
+    pageMounts.forEach(mountId => {
+      const mEl = document.getElementById(mountId);
+      if (mEl) {
+        mEl.classList.add('hidden');
+        mEl.classList.remove('flex', 'flex-1');
+      }
+    });
+
     const target = document.getElementById(id);
     if (target) {
+      const parentMount = target.closest('#page-signin-mount, #page-menu-mount, #page-events-mount, #page-attendance-mount');
+      if (parentMount) {
+        parentMount.classList.remove('hidden');
+        parentMount.classList.add('flex', 'flex-1');
+      }
       target.classList.remove('hidden');
       target.classList.add('flex', 'active');
     }

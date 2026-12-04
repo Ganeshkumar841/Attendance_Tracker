@@ -426,7 +426,7 @@
           <h1 class="font-headline text-display-md-mobile lg:text-display-md text-light-on-surface">Closed Events</h1>
         </div>
 
-        <div id="closed-events-list" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+        <div id="closed-events-list" class="flex flex-col gap-gutter-sm">
           <div class="col-span-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg text-center font-body text-body-md text-light-on-surface-variant">
             No closed events yet
           </div>
@@ -606,7 +606,7 @@
               type="button"
               data-overview-event-id="${safeId}"
               data-overview-mode="${mode}"
-              class="portal-overview-event-card group h-full w-full text-left bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container-lowest rounded-lg p-gutter-md sm:p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm sm:gap-gutter-md transition-colors duration-state-change ease-state-change cursor-pointer"
+              class="portal-overview-event-card group w-full text-left bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container-lowest rounded-lg p-gutter-md sm:p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm sm:gap-gutter-md transition-colors duration-state-change ease-state-change cursor-pointer"
             >
               <div class="flex flex-col gap-1.5 min-w-0">
                 <div class="flex items-center gap-gutter-sm flex-wrap">
@@ -668,7 +668,7 @@
           <button
             type="button"
             data-closed-event-id="${safeId}"
-            class="closed-event-card group h-full w-full text-left bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container-lowest rounded-lg p-gutter-md sm:p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm sm:gap-gutter-md transition-colors duration-state-change ease-state-change cursor-pointer"
+            class="closed-event-card group w-full text-left bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container-lowest rounded-lg p-gutter-md sm:p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm sm:gap-gutter-md transition-colors duration-state-change ease-state-change cursor-pointer"
           >
             <div class="flex flex-col gap-1.5 min-w-0">
               <div class="flex items-center gap-gutter-sm flex-wrap">

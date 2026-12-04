@@ -68,7 +68,7 @@
             <h2 class="font-headline text-headline-md text-light-on-surface">Active &amp; Upcoming Events</h2>
             <span id="portal-events-count" class="font-label text-label-md text-light-on-surface-variant tabular-nums">0 sessions</span>
           </div>
-          <div id="portal-recent-events-list" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+          <div id="portal-recent-events-list" class="flex flex-col gap-gutter-sm">
             <div class="col-span-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg text-center font-body text-body-md text-light-on-surface-variant">
               Loading recent campus sessions...
             </div>
@@ -135,7 +135,7 @@
             <h2 class="font-headline text-headline-md text-light-on-surface">Active &amp; Upcoming Events</h2>
             <span id="coordinator-events-count" class="font-label text-label-md text-light-on-surface-variant tabular-nums">0 sessions</span>
           </div>
-          <div id="coordinator-recent-events-list" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+          <div id="coordinator-recent-events-list" class="flex flex-col gap-gutter-sm">
             <div class="col-span-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg text-center font-body text-body-md text-light-on-surface-variant">
               Loading recent campus sessions...
             </div>
