@@ -78,7 +78,7 @@
       rollNo: String(dbRow.roll_no || '').toUpperCase(),
       year: Number(dbRow.year) || 1,
       yearLabel: dbRow.year_label || '1st',
-      branch: String(dbRow.branch || '').toUpperCase(),
+      branch: (AttendX.Utils?.Sanitizer?.normalizeBranchCode ? AttendX.Utils.Sanitizer.normalizeBranchCode(dbRow.branch) : String(dbRow.branch || '').toUpperCase()),
       num: String(dbRow.num || ''),
       status: dbRow.status === 'preregistered' ? 'preregistered' : 'attended',
       timestamp: dbRow.timestamp || new Date().toISOString(),
@@ -118,6 +118,38 @@
       };
     } catch (err) {
       return { data: [], error: err };
+    }
+  }
+
+  async function withTransientRetry(fn) {
+    let result = await fn();
+    const err = result?.error;
+    const isTransient =
+      err &&
+      err.code !== '23505' &&
+      err.code !== 'P0001' &&
+      (/network|fetch|timeout|502|503|504|temporar/i.test(String(err.message || '')) ||
+        (Number(err.status) >= 500 && Number(err.status) < 600));
+    if (isTransient) {
+      await new Promise(r => setTimeout(r, 400));
+      result = await fn();
+    }
+    return result;
+  }
+
+  async function fetchSingleByRoll(eventId, rollNo) {
+    const client = AttendX.Backend.Supabase.getClient();
+    if (!client || !eventId || !rollNo) return { data: null, error: null };
+    try {
+      const { data, error } = await client
+        .from('attendance')
+        .select('*')
+        .eq('event_id', String(eventId).trim().toUpperCase())
+        .eq('roll_no', String(rollNo).trim().toUpperCase())
+        .maybeSingle();
+      return { data: data ? mapDbToLocal(data) : null, error };
+    } catch (err) {
+      return { data: null, error: err };
     }
   }
 
@@ -192,23 +224,30 @@
 
     const normalizedStatus = status === 'preregistered' ? 'preregistered' : 'attended';
 
+    const cleanRoll = String(rollNo || '').trim().toUpperCase();
+    const cleanBranch = AttendX.Utils?.Sanitizer?.normalizeBranchCode
+      ? AttendX.Utils.Sanitizer.normalizeBranchCode(branch)
+      : String(branch || '').trim().toUpperCase();
+
     try {
-      const { data, error } = await client
-        .from('attendance')
-        .insert([
-          {
-            event_id: eventId,
-            roll_no: rollNo,
-            year,
-            year_label: yearLabel,
-            branch,
-            num,
-            status: normalizedStatus,
-            recorded_by: recordedBy || 'Coordinator'
-          }
-        ])
-        .select()
-        .single();
+      const { data, error } = await withTransientRetry(() =>
+        client
+          .from('attendance')
+          .insert([
+            {
+              event_id: String(eventId || '').trim().toUpperCase(),
+              roll_no: cleanRoll,
+              year,
+              year_label: yearLabel,
+              branch: cleanBranch,
+              num: String(num || '').trim().toUpperCase(),
+              status: normalizedStatus,
+              recorded_by: recordedBy || 'Coordinator'
+            }
+          ])
+          .select()
+          .single()
+      );
 
       const mapped = data ? mapDbToLocal(data) : null;
       if (!error && mapped) {
@@ -248,19 +287,40 @@
       return { data: [], error: null };
     }
 
-    try {
-      const { data, error } = await client
-        .from('attendance')
-        .upsert(records, { onConflict: 'event_id,roll_no', ignoreDuplicates: true })
-        .select();
+    const CHUNK_SIZE = 200;
+    const normalizedRecords = records.map(r => ({
+      ...r,
+      event_id: String(r.event_id || targetEventId || '').trim().toUpperCase(),
+      roll_no: String(r.roll_no || '').trim().toUpperCase(),
+      branch: AttendX.Utils?.Sanitizer?.normalizeBranchCode
+        ? AttendX.Utils.Sanitizer.normalizeBranchCode(r.branch)
+        : String(r.branch || '').trim().toUpperCase(),
+      num: String(r.num || '').trim().toUpperCase()
+    }));
 
-      const mappedList = Array.isArray(data) ? data.map(mapDbToLocal).filter(Boolean) : [];
-      if (!error && mappedList.length > 0) {
-        mappedList.forEach(item => emitCrossTabEvent('INSERT', targetEventId, item));
+    const allMapped = [];
+    try {
+      for (let i = 0; i < normalizedRecords.length; i += CHUNK_SIZE) {
+        const batch = normalizedRecords.slice(i, i + CHUNK_SIZE);
+        const { data, error } = await withTransientRetry(() =>
+          client
+            .from('attendance')
+            .upsert(batch, { onConflict: 'event_id,roll_no', ignoreDuplicates: true })
+            .select()
+        );
+        if (error) {
+          return { data: allMapped, error };
+        }
+        const mappedBatch = Array.isArray(data) ? data.map(mapDbToLocal).filter(Boolean) : [];
+        allMapped.push(...mappedBatch);
       }
-      return { data: mappedList, error };
+
+      if (allMapped.length > 0) {
+        emitCrossTabEvent('INSERT', targetEventId, allMapped[allMapped.length - 1]);
+      }
+      return { data: allMapped, error: null };
     } catch (err) {
-      return { data: [], error: err };
+      return { data: allMapped, error: err };
     }
   }
 
@@ -486,6 +546,7 @@
   AttendX.Backend.AttendanceService = {
     mapDbToLocal,
     fetchByEvent,
+    fetchSingleByRoll,
     markPresentFromPrereg,
     insertEntry,
     bulkInsertPrereg,

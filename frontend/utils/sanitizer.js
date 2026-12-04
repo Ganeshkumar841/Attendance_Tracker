@@ -79,39 +79,99 @@
     return 1;
   }
 
-  function parseRollSuffix(rawSuffix) {
-    const clean = String(rawSuffix || '').trim().toUpperCase();
+  const COLLEGE_BRANCH_ALIASES = {
+    ACS: 'ACS', CS: 'ACS', CSE: 'ACS',
+    AIT: 'AIT', IT: 'AIT',
+    AEC: 'AEC', EC: 'AEC', ECE: 'AEC',
+    AEE: 'AEE', EE: 'AEE', EEE: 'AEE',
+    ACM: 'ACM', CM: 'ACM', CSM: 'ACM', AIML: 'ACM',
+    ACB: 'ACB', CB: 'ACB', CSB: 'ACB', CSBS: 'ACB',
+    ADS: 'ADS', DS: 'ADS', CSD: 'ADS',
+    AME: 'AME', ME: 'AME', MECH: 'AME',
+    ACE: 'ACE', CE: 'ACE', CIV: 'ACE', CIVIL: 'ACE'
+  };
+
+  function normalizeBranchCode(rawBranch) {
+    const clean = String(rawBranch || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (!clean) return 'OTHER';
+    return COLLEGE_BRANCH_ALIASES[clean] || clean;
+  }
+
+  function parseRollSuffix(rawSuffix, yearPrefixes) {
+    const clean = String(rawSuffix || '').trim().toUpperCase().replace(/[\s\-_.]/g, '');
     if (!clean) {
-      return { valid: false, error: 'Enter roll number suffix' };
+      return { valid: false, error: 'Enter roll number suffix (e.g. ACS424)' };
     }
 
-    // Standard suffix: BRANCH + digits (e.g. CSE042, ECE007)
-    const match = clean.match(/^([A-Z]{2,6})(\d{2,4})$/);
+    // If coordinator typed/pasted the full roll number including Y24/Y23 prefix
+    let working = clean;
+    let embeddedYear = null;
+    let embeddedYearPrefix = null;
+    const fullPrefixMatch = working.match(/^(Y(\d{2}))([A-Z]{2,6})(\d{1,4})$/);
+    if (fullPrefixMatch) {
+      embeddedYearPrefix = fullPrefixMatch[1];
+      embeddedYear = resolveYearFromTwoDigits(fullPrefixMatch[2], yearPrefixes);
+      working = fullPrefixMatch[3] + fullPrefixMatch[4];
+    }
+
+    // Standard suffix: BRANCH + digits (e.g. ACS424, CS424, ACM424, CSE042)
+    const match = working.match(/^([A-Z]{2,6})(\d{1,4})$/);
     if (match) {
+      const rawBranch = match[1];
+      const canonicalBranch = normalizeBranchCode(rawBranch);
+      const num = match[2];
+      const canonicalSuffix = canonicalBranch + num;
       return {
         valid: true,
-        branch: match[1],
-        num: match[2],
-        suffix: clean
+        branch: canonicalBranch,
+        num,
+        suffix: canonicalSuffix,
+        autoCorrected: rawBranch !== canonicalBranch,
+        rawInput: clean,
+        embeddedYear,
+        embeddedYearPrefix
       };
     }
 
     // Numeric branch code + alphanumeric roll shorthand (e.g. 05A2, 0501, 04B1)
-    const shortMatch = clean.match(/^(\d{2})([A-Z0-9]{2,4})$/);
+    const shortMatch = working.match(/^(\d{2})([A-Z0-9]{2,4})$/);
     if (shortMatch) {
       const branchCode = shortMatch[1];
-      const branchName = JNTU_BRANCH_CODE_MAP[branchCode] || ('B' + branchCode);
+      const branchName = normalizeBranchCode(JNTU_BRANCH_CODE_MAP[branchCode] || ('B' + branchCode));
       return {
         valid: true,
         branch: branchName,
         num: shortMatch[2],
-        suffix: clean
+        suffix: working,
+        autoCorrected: false,
+        rawInput: clean,
+        embeddedYear,
+        embeddedYearPrefix
+      };
+    }
+
+    // Fallback: allow other valid alphanumeric college registration suffixes (at least 1 letter + 1 digit)
+    // so no valid student is ever turned away during event rush
+    if (/^[A-Z0-9]{4,12}$/.test(working) && /[A-Z]/.test(working) && /\d/.test(working)) {
+      const fallbackBranchMatch = working.match(/[A-Z]{2,6}/);
+      const fallbackNumMatch = working.match(/\d{1,4}$/);
+      const branch = fallbackBranchMatch ? normalizeBranchCode(fallbackBranchMatch[0]) : 'OTHER';
+      const num = fallbackNumMatch ? fallbackNumMatch[0] : working;
+      return {
+        valid: true,
+        branch,
+        num,
+        suffix: working,
+        autoCorrected: false,
+        rawInput: clean,
+        embeddedYear,
+        embeddedYearPrefix
       };
     }
 
     return {
       valid: false,
-      error: 'Format: BRANCH + digits (e.g. CSE042 or 05A2)'
+      error: 'Format: BRANCH + digits (e.g. ACS424 or CS424)'
     };
   }
 
@@ -126,10 +186,10 @@
     const firstNonEmpty = columns.find(Boolean);
     if (!firstNonEmpty) return null;
 
-    // skip header rows like "roll_no", "ROLL_NO", "Student ID"
+    // skip header rows like "roll_no", "REG_NO", "Student ID"
     if (
-      /^(ROLL|REG|SNO|SRNO|SLNO|STUDENT|ID|NAME|NUMBER|REGISTERED|EMAIL|BRANCH|YEAR|STATUS)/.test(firstNonEmpty) &&
-      !/^Y\d{2}[A-Z]{2,6}\d{2,4}$/.test(firstNonEmpty) &&
+      /^(ROLL|REG|REDG|SNO|SRNO|SLNO|STUDENT|ID|NAME|NUMBER|REGISTERED|EMAIL|BRANCH|YEAR|STATUS)/.test(firstNonEmpty) &&
+      !/^[YL]\d{2}[A-Z]{2,6}\d{1,4}$/.test(firstNonEmpty) &&
       !/^\d{2}[A-Z0-9]{4}\d{2}[A-Z0-9]{2}$/.test(firstNonEmpty)
     ) {
       return null;
@@ -137,17 +197,22 @@
 
     for (let i = 0; i < columns.length; i++) {
       const col = columns[i];
+      if (!col) continue;
 
-      // Format 1: Y25CSE001
-      const mY = col.match(/^(Y(\d{2}))([A-Z]{2,6})(\d{2,4})$/);
+      // Format 1: Y24ACS424, Y23ACM424, Y24CS424 (auto-normalized to canonical college branch)
+      const mY = col.match(/^([YL](\d{2}))([A-Z]{2,6})(\d{1,4})$/);
       if (mY) {
-        const year = resolveYearFromTwoDigits(mY[2], yearPrefixes);
+        const prefix = mY[1];
+        const yearDigits = mY[2];
+        const canonicalBranch = normalizeBranchCode(mY[3]);
+        const num = mY[4];
+        const year = resolveYearFromTwoDigits(yearDigits, yearPrefixes);
         return {
-          rollNo: mY[0],
+          rollNo: (prefix + canonicalBranch + num).toUpperCase(),
           year,
           yearLabel: YEAR_LABELS[year] || '1st',
-          branch: mY[3],
-          num: mY[4]
+          branch: canonicalBranch,
+          num
         };
       }
 
@@ -158,9 +223,9 @@
         const branchCode = m10[3];
         const rollSeq = m10[4];
         const year = resolveYearFromTwoDigits(yearDigits, yearPrefixes);
-        const branch = JNTU_BRANCH_CODE_MAP[branchCode] || ('B' + branchCode);
+        const branch = normalizeBranchCode(JNTU_BRANCH_CODE_MAP[branchCode] || ('B' + branchCode));
         return {
-          rollNo: m10[0],
+          rollNo: m10[0].toUpperCase(),
           year,
           yearLabel: YEAR_LABELS[year] || '1st',
           branch,
@@ -307,6 +372,7 @@
     getTodayDateInKolkata,
     computeAcademicYears,
     YEAR_LABELS,
+    normalizeBranchCode,
     parseRollSuffix,
     parseFullRollRow,
     parseTimeString,

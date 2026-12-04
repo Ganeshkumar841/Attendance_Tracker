@@ -3,8 +3,10 @@
   AttendX.Utils = AttendX.Utils || {};
 
   function groupByBranch(records) {
+    const normalizeBranch = AttendX.Utils?.Sanitizer?.normalizeBranchCode;
     return (records || []).reduce((acc, item) => {
-      const b = item.branch || 'OTHER';
+      const rawB = String(item.branch || 'OTHER').trim().toUpperCase();
+      const b = typeof normalizeBranch === 'function' ? normalizeBranch(rawB) : rawB;
       (acc[b] = acc[b] || []).push(item);
       return acc;
     }, {});
@@ -65,9 +67,9 @@
       const rows = [
         ['Registered Number (Roll No)', 'Year', 'Branch', 'Status', 'Time', 'Recorded By'],
         ...sorted.map(s => [
-          s.rollNo,
+          String(s.rollNo || '').toUpperCase(),
           (s.yearLabel || '1st') + ' Year',
-          s.branch,
+          branch,
           s.status,
           formatTime(s.timestamp),
           s.recordedBy || '-'

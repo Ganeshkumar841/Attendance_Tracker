@@ -4,6 +4,8 @@
 
   let sidebarCollapsedDesktop = false;
   let sidebarOpenMobile = false;
+  let profileMenuOpen = false;
+  let profileListenersBound = false;
 
   function getUserInitials(name) {
     const clean = String(name || 'User').trim();
@@ -13,6 +15,48 @@
       return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
     }
     return clean.slice(0, 2).toUpperCase();
+  }
+
+  function closeProfileMenu() {
+    profileMenuOpen = false;
+    const menu = document.getElementById('profile-dropdown-menu');
+    const trigger = document.getElementById('header-user-pill');
+    if (menu) menu.classList.add('hidden');
+    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+  }
+
+  function toggleProfileMenu(evt) {
+    if (evt && typeof evt.stopPropagation === 'function') {
+      evt.stopPropagation();
+    }
+    profileMenuOpen = !profileMenuOpen;
+    const menu = document.getElementById('profile-dropdown-menu');
+    const trigger = document.getElementById('header-user-pill');
+    if (menu) {
+      menu.classList.toggle('hidden', !profileMenuOpen);
+    }
+    if (trigger) {
+      trigger.setAttribute('aria-expanded', profileMenuOpen ? 'true' : 'false');
+    }
+  }
+
+  function bindProfileMenuListeners() {
+    if (profileListenersBound || typeof document === 'undefined') return;
+    profileListenersBound = true;
+
+    document.addEventListener('click', e => {
+      if (!profileMenuOpen) return;
+      const wrap = document.getElementById('header-profile-wrap');
+      if (wrap && !wrap.contains(e.target)) {
+        closeProfileMenu();
+      }
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && profileMenuOpen) {
+        closeProfileMenu();
+      }
+    });
   }
 
   function renderHeader() {
@@ -32,7 +76,7 @@
         <button
           type="button"
           onclick="AttendX.Components.Toast.toast('Sign in with Google or your campus email to access AttendX.', 'info')"
-          class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
+          class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[44px] rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
         >
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help</span>
           <span class="font-label text-label-md">Help</span>
@@ -89,17 +133,62 @@
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
           </button>
 
-          <div
-            id="header-user-pill"
-            class="flex items-center gap-gutter-sm p-gutter-xs sm:pl-gutter-xs sm:pr-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant"
-          >
-            <div
-              id="header-user-initials"
-              class="w-7 h-7 rounded-full bg-light-primary-container text-light-on-primary flex items-center justify-center font-label text-label-md select-none"
+          <!-- Profile Trigger + Dropdown Menu -->
+          <div id="header-profile-wrap" class="relative">
+            <button
+              type="button"
+              id="header-user-pill"
+              onclick="toggleProfileMenu(event)"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-label="Account menu"
+              class="flex items-center gap-gutter-sm p-gutter-xs sm:pl-gutter-xs sm:pr-gutter-md min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
             >
-              AX
+              <div
+                id="header-user-initials"
+                class="w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary flex items-center justify-center font-label text-label-md select-none shrink-0"
+              >
+                AX
+              </div>
+              <span id="header-user-name" class="hidden sm:inline font-label text-label-md text-light-on-surface max-w-[140px] truncate">User</span>
+              <span class="hidden sm:inline-flex material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+
+            <div
+              id="profile-dropdown-menu"
+              role="menu"
+              aria-label="Account options"
+              class="hidden absolute right-0 mt-2 w-64 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-card p-gutter-sm z-[300] animate-slide-in"
+            >
+              <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm">
+                <div
+                  id="profile-menu-initials"
+                  class="w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary flex items-center justify-center font-label text-label-md select-none shrink-0"
+                >
+                  AX
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div id="profile-menu-name" class="font-title text-title-md text-light-on-surface truncate">User</div>
+                  <div id="profile-menu-email" class="font-body text-body-sm text-light-on-surface-variant truncate"></div>
+                </div>
+              </div>
+
+              <div id="profile-menu-role-wrap" class="hidden px-gutter-sm pb-gutter-sm">
+                <span id="profile-menu-role" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm"></span>
+              </div>
+
+              <div class="h-px bg-light-outline-variant my-gutter-xs"></div>
+
+              <button
+                type="button"
+                role="menuitem"
+                onclick="closeProfileMenu(); logout();"
+                class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded-full text-light-error hover:bg-light-error-container/60 font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer"
+              >
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+                <span>Sign Out</span>
+              </button>
             </div>
-            <span id="header-user-name" class="hidden sm:inline font-label text-label-md text-light-on-surface max-w-[140px] truncate">User</span>
           </div>
         </div>
       </header>
@@ -118,7 +207,7 @@
         <aside
           id="app-sidebar"
           aria-label="Primary sidebar"
-          class="w-64 lg:w-60 shrink-0 px-gutter-md py-gutter-lg flex flex-col justify-between bg-light-surface-container-low h-[100dvh] lg:h-[calc(100vh-4rem)] overflow-y-auto lg:sticky lg:top-16 border-r border-light-outline-variant lg:border-r-0 transition-transform duration-surface-enter ease-surface-enter"
+          class="w-64 lg:w-60 shrink-0 px-gutter-md py-gutter-lg flex flex-col bg-light-surface-container-low h-[100dvh] lg:h-[calc(100vh-4rem)] overflow-y-auto lg:sticky lg:top-16 border-r border-light-outline-variant lg:border-r-0 transition-transform duration-surface-enter ease-surface-enter"
         >
           <div class="flex flex-col gap-gutter-md">
             <div class="flex items-center justify-between px-gutter-sm lg:hidden">
@@ -143,7 +232,7 @@
                 type="button"
                 data-nav-key="portal"
                 onclick="navigateFromSidebar('portal')"
-                class="sidebar-nav-item w-full text-left flex items-center gap-gutter-md px-gutter-md py-gutter-sm min-h-11 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
+                class="sidebar-nav-item w-full text-left flex items-center gap-gutter-md px-gutter-md py-gutter-sm min-h-[44px] rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
               >
                 <span class="material-symbols-outlined text-[20px] sidebar-nav-icon" aria-hidden="true">home</span>
                 <span class="font-label text-label-lg">Portal Menu</span>
@@ -153,7 +242,7 @@
                 type="button"
                 data-nav-key="create"
                 onclick="navigateFromSidebar('create')"
-                class="sidebar-nav-item w-full text-left flex items-center gap-gutter-md px-gutter-md py-gutter-sm min-h-11 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
+                class="sidebar-nav-item w-full text-left flex items-center gap-gutter-md px-gutter-md py-gutter-sm min-h-[44px] rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
               >
                 <span class="material-symbols-outlined text-[20px] sidebar-nav-icon" aria-hidden="true">add_circle</span>
                 <span class="font-label text-label-lg">Create Event</span>
@@ -163,9 +252,9 @@
                 type="button"
                 data-nav-key="attendance"
                 onclick="navigateFromSidebar('attendance')"
-                class="sidebar-nav-item w-full text-left flex items-center gap-gutter-md px-gutter-md py-gutter-sm min-h-11 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
+                class="sidebar-nav-item w-full text-left flex items-center gap-gutter-md px-gutter-md py-gutter-sm min-h-[44px] rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
               >
-                <span class="material-symbols-outlined text-[20px] sidebar-nav-icon" aria-hidden="true">fact_check</span>
+                <span class="material-symbols-outlined text-[20px] sidebar-nav-icon" aria-hidden="true">login</span>
                 <span class="font-label text-label-lg">Join Event</span>
               </button>
 
@@ -173,7 +262,7 @@
                 type="button"
                 data-nav-key="student"
                 onclick="navigateFromSidebar('student')"
-                class="sidebar-nav-item w-full text-left flex items-center gap-gutter-md px-gutter-md py-gutter-sm min-h-11 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
+                class="sidebar-nav-item w-full text-left flex items-center gap-gutter-md px-gutter-md py-gutter-sm min-h-[44px] rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
               >
                 <span class="material-symbols-outlined text-[20px] sidebar-nav-icon" aria-hidden="true">school</span>
                 <span class="font-label text-label-lg">Student Portal</span>
@@ -190,20 +279,11 @@
               </button>
             </nav>
           </div>
-
-          <div class="pt-gutter-lg border-t border-light-outline-variant">
-            <button
-              type="button"
-              onclick="logout()"
-              class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
-            >
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
-              <span class="font-label text-label-lg">Sign Out</span>
-            </button>
-          </div>
         </aside>
       `;
     }
+
+    bindProfileMenuListeners();
   }
 
   function applySidebarVisibility(isWorkspace) {
@@ -245,6 +325,7 @@
   }
 
   function toggleWorkspaceSidebar() {
+    closeProfileMenu();
     const isDesktop = typeof window !== 'undefined' ? window.innerWidth >= 1024 : true;
     if (isDesktop) {
       sidebarCollapsedDesktop = !sidebarCollapsedDesktop;
@@ -263,6 +344,7 @@
 
   function navigateFromSidebar(targetKey) {
     closeMobileSidebar();
+    closeProfileMenu();
     const state = AttendX.State;
     const { SecurityConfig } = AttendX.Backend;
     if (!state.user) {
@@ -326,14 +408,11 @@
     document.querySelectorAll('.sidebar-nav-item').forEach(btn => {
       const key = btn.getAttribute('data-nav-key');
       const isCurrent = key === activeKey;
-      const padCls = 'gap-gutter-md px-gutter-md';
       const colorCls = isCurrent
         ? 'bg-light-secondary-container text-light-on-secondary-container'
         : 'text-light-on-surface-variant hover:bg-light-surface-container';
       btn.className =
-        'sidebar-nav-item w-full text-left flex items-center ' +
-        padCls +
-        ' py-gutter-sm min-h-[44px] rounded-full transition-colors duration-state-change ease-state-change cursor-pointer ' +
+        'sidebar-nav-item w-full text-left flex items-center gap-gutter-md px-gutter-md py-gutter-sm min-h-[44px] rounded-full transition-colors duration-state-change ease-state-change cursor-pointer ' +
         colorCls;
       if (isCurrent) {
         btn.setAttribute('aria-current', 'page');
@@ -348,6 +427,8 @@
   }
 
   function updateHeaderRoleBadge(activeScreenId) {
+    closeProfileMenu();
+
     const authHeader = document.getElementById('auth-header');
     const workspaceHeader = document.getElementById('workspace-header');
     const footerMount = document.getElementById('app-footer-mount');
@@ -357,6 +438,11 @@
     const switchBtn = document.getElementById('header-switch-role-btn');
     const userNameEl = document.getElementById('header-user-name');
     const userInitialsEl = document.getElementById('header-user-initials');
+    const menuNameEl = document.getElementById('profile-menu-name');
+    const menuEmailEl = document.getElementById('profile-menu-email');
+    const menuInitialsEl = document.getElementById('profile-menu-initials');
+    const menuRoleWrap = document.getElementById('profile-menu-role-wrap');
+    const menuRoleEl = document.getElementById('profile-menu-role');
 
     const user = AttendX.State?.user;
     const role = AttendX.Backend?.SecurityConfig?.getSessionRole?.() || AttendX.State?.role;
@@ -405,9 +491,24 @@
       updateSidebarActiveState(currentScreen);
     }
 
-    if (user && userNameEl && userInitialsEl) {
-      userNameEl.textContent = user.name || 'User';
-      userInitialsEl.textContent = getUserInitials(user.name);
+    if (user) {
+      const displayName = user.name || 'User';
+      const initials = getUserInitials(displayName);
+      if (userNameEl) userNameEl.textContent = displayName;
+      if (userInitialsEl) userInitialsEl.textContent = initials;
+      if (menuNameEl) menuNameEl.textContent = displayName;
+      if (menuEmailEl) menuEmailEl.textContent = user.email || '';
+      if (menuInitialsEl) menuInitialsEl.textContent = initials;
+    }
+
+    if (menuRoleWrap && menuRoleEl) {
+      if (isWorkspace && role) {
+        menuRoleEl.textContent = role === 'student' ? 'Student Portal' : 'Coordinator / Staff';
+        menuRoleWrap.classList.remove('hidden');
+      } else {
+        menuRoleWrap.classList.add('hidden');
+        menuRoleEl.textContent = '';
+      }
     }
 
     if (!badge) return;
@@ -447,11 +548,15 @@
   global.toggleWorkspaceSidebar = toggleWorkspaceSidebar;
   global.closeMobileSidebar = closeMobileSidebar;
   global.navigateFromSidebar = navigateFromSidebar;
+  global.toggleProfileMenu = toggleProfileMenu;
+  global.closeProfileMenu = closeProfileMenu;
 
   AttendX.Components.Header = {
     renderHeader,
     updateHeaderRoleBadge,
     toggleWorkspaceSidebar,
-    closeMobileSidebar
+    closeMobileSidebar,
+    toggleProfileMenu,
+    closeProfileMenu
   };
 })(window);

@@ -154,8 +154,8 @@
                   <input
                     type="text"
                     id="roll-input"
-                    placeholder="e.g. CSE001"
-                    maxlength="10"
+                    placeholder="e.g. ACS424"
+                    maxlength="16"
                     onkeydown="if(event.key==='Enter') addEntry()"
                     oninput="this.value=this.value.toUpperCase()"
                     class="flex-1 min-w-0 border-0 bg-transparent px-gutter-md py-gutter-sm min-h-12 font-mono text-mono-md text-light-on-surface uppercase placeholder:text-light-outline focus:ring-0 focus:outline-none"
@@ -195,12 +195,12 @@
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-                <pre class="m-0 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md font-mono text-mono-sm text-light-on-surface tabular-nums leading-relaxed overflow-x-auto">23A91A0501
-23A91A0502
-23A91A0503</pre>
+                <pre class="m-0 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md font-mono text-mono-sm text-light-on-surface tabular-nums leading-relaxed overflow-x-auto">Y24ACS424
+Y24ACM424
+Y24AIT424</pre>
                 <pre class="m-0 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md font-mono text-mono-sm text-light-on-surface tabular-nums leading-relaxed overflow-x-auto"><span class="text-light-on-surface-variant">roll_no</span>
-23A91A0501
-23A91A0502</pre>
+Y24ACS424
+Y24AEC424</pre>
               </div>
             </div>
           </div>
@@ -657,13 +657,15 @@
     }
 
     const rollInput = document.getElementById('roll-input');
-    const parsed = parseRollSuffix(rollInput ? rollInput.value : '');
+    const parsed = parseRollSuffix(rollInput ? rollInput.value : '', state.yearPrefixes);
     if (!parsed.valid) {
       toast(parsed.error, 'error');
       return;
     }
 
-    const fullRoll = state.yearPrefixes[state.selectedYear] + parsed.suffix;
+    const effectiveYear = parsed.embeddedYear || state.selectedYear;
+    const effectivePrefix = parsed.embeddedYearPrefix || state.yearPrefixes[effectiveYear];
+    const fullRoll = (effectivePrefix + parsed.suffix).toUpperCase();
     const existing = state.attendance.find(a => a.rollNo === fullRoll);
 
     const btn = document.getElementById('btn-mark-attendance');
@@ -706,8 +708,8 @@
       const { data, error } = await AttendanceService.insertEntry({
         eventId: state.currentEvent.id,
         rollNo: fullRoll,
-        year: state.selectedYear,
-        yearLabel: YEAR_LABELS[state.selectedYear],
+        year: effectiveYear,
+        yearLabel: YEAR_LABELS[effectiveYear] || '1st',
         branch: parsed.branch,
         num: parsed.num,
         recordedBy: state.user?.name
@@ -718,6 +720,28 @@
           handleSessionExpiredTransition();
         }
         if (error.code === '23505') {
+          const { data: liveRow } = await AttendanceService.fetchSingleByRoll(state.currentEvent.id, fullRoll);
+          if (liveRow && liveRow.status === 'preregistered') {
+            const { data: promoted, error: promoErr } = await AttendanceService.markPresentFromPrereg(
+              liveRow.id,
+              state.currentEvent.id,
+              fullRoll
+            );
+            if (!promoErr && promoted) {
+              const idx = state.attendance.findIndex(a => a.rollNo === fullRoll);
+              if (idx !== -1) state.attendance[idx] = promoted;
+              else state.attendance.push(promoted);
+              updateAttendanceUI();
+              if (rollInput) { rollInput.value = ''; rollInput.focus(); }
+              toast('Pre-reg verified: ' + fullRoll, 'success');
+              return;
+            }
+          } else if (liveRow) {
+            if (!state.attendance.some(a => a.rollNo === liveRow.rollNo)) {
+              state.attendance.push(liveRow);
+              updateAttendanceUI();
+            }
+          }
           toast('Already marked: ' + fullRoll, 'error');
         } else {
           toast(error.message || 'Unable to mark attendance. Please try again.', 'error');
@@ -738,8 +762,8 @@
         updateAttendanceUI();
       }
 
-      if (rollInput) rollInput.value = '';
-      toast('Marked: ' + fullRoll, 'success');
+      if (rollInput) { rollInput.value = ''; rollInput.focus(); }
+      toast(parsed.autoCorrected ? ('Marked: ' + fullRoll + ' (normalized)') : ('Marked: ' + fullRoll), 'success');
     } catch (_err) {
       toast('Network error. Unable to mark attendance.', 'error');
     } finally {
@@ -798,7 +822,7 @@
     const resetBtn = () => {
       if (btn) {
         btn.disabled = EventService.isEventExpired(state.currentEvent);
-        btn.innerHTML = 'Upload Pre-reg CSV';
+        btn.innerHTML = '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload_file</span><span>Upload CSV</span>';
       }
     };
 
