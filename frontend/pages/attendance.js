@@ -628,11 +628,11 @@ Y24AEC424</pre>
     switchTab(targetTab, routeOptions);
   }
 
-  async function addEntry() {
+  async function addEntry(skipNonStandardConfirm = false) {
     if (isSubmittingEntry) return;
     const state = AttendX.State;
     const { toast } = AttendX.Components.Toast;
-    const { parseRollSuffix, YEAR_LABELS } = AttendX.Utils.Sanitizer;
+    const { parseRollSuffix, checkStandardCollegeRoll, YEAR_LABELS } = AttendX.Utils.Sanitizer;
     const { AttendanceService, EventService, SecurityConfig, AuditService } = AttendX.Backend;
 
     if (
@@ -667,6 +667,30 @@ Y24AEC424</pre>
     const effectivePrefix = parsed.embeddedYearPrefix || state.yearPrefixes[effectiveYear];
     const fullRoll = (effectivePrefix + parsed.suffix).toUpperCase();
     const existing = state.attendance.find(a => a.rollNo === fullRoll);
+
+    if (!skipNonStandardConfirm && !existing) {
+      const stdCheck = checkStandardCollegeRoll(fullRoll, parsed.branch);
+      if (!stdCheck.isStandard) {
+        state.pendingNonStandardEntry = {
+          fullRoll,
+          branch: parsed.branch,
+          num: parsed.num,
+          embeddedYearPrefix: parsed.embeddedYearPrefix
+        };
+        const rollDisp = document.getElementById('nonstandard-roll-display');
+        const branchBadge = document.getElementById('nonstandard-branch-badge');
+        const reasonEl = document.getElementById('nonstandard-reason-text');
+        if (rollDisp) rollDisp.textContent = fullRoll;
+        if (branchBadge) branchBadge.textContent = parsed.branch || 'OTHER';
+        if (reasonEl) reasonEl.textContent = stdCheck.reason;
+        AttendX.Components.Modals.openModal('modal-confirm-nonstandard-roll');
+        setTimeout(() => {
+          document.getElementById('btn-confirm-nonstandard-entry')?.focus();
+        }, 60);
+        return;
+      }
+    }
+    state.pendingNonStandardEntry = null;
 
     const btn = document.getElementById('btn-mark-attendance');
     isSubmittingEntry = true;
@@ -921,7 +945,41 @@ Y24AEC424</pre>
   global.leaveAttendanceScreen = leaveAttendanceScreen;
   global.selectYear = selectYear;
   global.enterAttendance = enterAttendance;
+  function confirmNonStandardEntry() {
+    AttendX.Components.Modals.closeModal('modal-confirm-nonstandard-roll');
+    addEntry(true);
+  }
+
+  function cancelNonStandardEntry() {
+    AttendX.State.pendingNonStandardEntry = null;
+    AttendX.Components.Modals.closeModal('modal-confirm-nonstandard-roll');
+    const rollInput = document.getElementById('roll-input');
+    if (rollInput) {
+      rollInput.focus();
+      rollInput.select();
+    }
+  }
+
+  function applySuggestedBranch(branchCode) {
+    const pending = AttendX.State.pendingNonStandardEntry;
+    const rollInput = document.getElementById('roll-input');
+    const cleanBranch = String(branchCode || '').trim().toUpperCase();
+    if (rollInput && cleanBranch) {
+      const numPart = pending?.num && /^\d+$/.test(pending.num) ? pending.num : (rollInput.value.match(/\d{1,4}$/)?.[0] || '');
+      const prefixPart = pending?.embeddedYearPrefix ? pending.embeddedYearPrefix : '';
+      rollInput.value = prefixPart + cleanBranch + numPart;
+    }
+    AttendX.State.pendingNonStandardEntry = null;
+    AttendX.Components.Modals.closeModal('modal-confirm-nonstandard-roll');
+    if (rollInput) {
+      rollInput.focus();
+    }
+  }
+
   global.addEntry = addEntry;
+  global.confirmNonStandardEntry = confirmNonStandardEntry;
+  global.cancelNonStandardEntry = cancelNonStandardEntry;
+  global.applySuggestedBranch = applySuggestedBranch;
   global.loadPreregCSV = loadPreregCSV;
   global.updateAttendanceUI = updateAttendanceUI;
 

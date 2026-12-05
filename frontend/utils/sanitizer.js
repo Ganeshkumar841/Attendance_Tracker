@@ -79,6 +79,32 @@
     return 1;
   }
 
+  const OFFICIAL_COLLEGE_BRANCHES = [
+    'ACS', 'AIT', 'AEC', 'AEE', 'ACM', 'ACB', 'ADS', 'ACE', 'AME'
+  ];
+  const OFFICIAL_COLLEGE_BRANCH_SET = new Set(OFFICIAL_COLLEGE_BRANCHES);
+
+  function checkStandardCollegeRoll(fullRoll, branch) {
+    const cleanRoll = String(fullRoll || '').trim().toUpperCase();
+    const cleanBranch = String(branch || '').trim().toUpperCase();
+    const isKnownBranch = OFFICIAL_COLLEGE_BRANCH_SET.has(cleanBranch);
+    const matchesStandardPattern = /^Y\d{2}(ACS|AIT|AEC|AEE|ACM|ACB|ADS|ACE|AME)\d{3}$/.test(cleanRoll);
+
+    if (isKnownBranch && matchesStandardPattern) {
+      return { isStandard: true, reason: '' };
+    }
+    if (!isKnownBranch) {
+      return {
+        isStandard: false,
+        reason: `Branch "${cleanBranch || 'UNKNOWN'}" is not in the standard college branches.`
+      };
+    }
+    return {
+      isStandard: false,
+      reason: 'Roll number does not match the standard Y##<BRANCH>### format.'
+    };
+  }
+
   const COLLEGE_BRANCH_ALIASES = {
     ACS: 'ACS', CS: 'ACS', CSE: 'ACS',
     AIT: 'AIT', IT: 'AIT',
@@ -372,6 +398,8 @@
     getTodayDateInKolkata,
     computeAcademicYears,
     YEAR_LABELS,
+    OFFICIAL_COLLEGE_BRANCHES,
+    checkStandardCollegeRoll,
     normalizeBranchCode,
     parseRollSuffix,
     parseFullRollRow,

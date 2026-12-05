@@ -6,7 +6,8 @@
     'modal-edit-auth',
     'modal-delete-confirm',
     'modal-delete-event',
-    'modal-change-event-password'
+    'modal-change-event-password',
+    'modal-confirm-nonstandard-roll'
   ]);
 
   const ALL_MODAL_IDS = [
@@ -14,7 +15,8 @@
     'modal-delete-confirm',
     'modal-delete-event',
     'modal-change-event-password',
-    'modal-forgot-event-password'
+    'modal-forgot-event-password',
+    'modal-confirm-nonstandard-roll'
   ];
 
   function renderModals() {
@@ -243,6 +245,48 @@
           <div class="flex gap-gutter-sm pt-gutter-xs">
             <button type="button" onclick="closeModal('modal-forgot-event-password')" class="${secondaryBtnCls}">Close</button>
             <button type="button" id="btn-submit-forgot-ev-pwd" onclick="submitForgotEventPassword()" class="${primaryBtnCls}">Send Password</button>
+          </div>
+        </div>
+      </div>
+
+      <div
+        id="modal-confirm-nonstandard-roll"
+        class="modal-overlay hidden fixed inset-0 bg-light-scrim/40 backdrop-blur-[2px] z-[500] items-center justify-center p-gutter-md"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-nonstandard-title"
+      >
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl w-full max-w-[440px] max-h-[90dvh] overflow-y-auto shadow-card animate-modal-in flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-10 h-10 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">warning</span>
+            </div>
+            <h3 id="modal-nonstandard-title" class="font-headline text-headline-md text-light-on-surface">Confirm Roll Number</h3>
+          </div>
+
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+              <span id="nonstandard-roll-display" class="font-mono text-title-lg text-light-on-surface tracking-wide"></span>
+              <span id="nonstandard-branch-badge" class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-mono text-mono-sm leading-none"></span>
+            </div>
+            <p id="nonstandard-reason-text" class="font-body text-body-sm text-light-on-surface-variant leading-snug"></p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Standard branches (tap to fix)</span>
+            <div id="nonstandard-branch-chips" class="flex flex-wrap gap-1.5">
+              ${['ACS', 'AIT', 'AEC', 'AEE', 'ACM', 'ACB', 'ADS', 'ACE', 'AME']
+                .map(
+                  b =>
+                    `<button type="button" onclick="applySuggestedBranch('${b}')" class="px-2.5 py-1 min-h-[36px] rounded-full bg-light-surface-container hover:bg-light-secondary-container text-light-on-surface-variant hover:text-light-on-secondary-container border border-light-outline-variant font-mono text-mono-sm transition-colors duration-state-change cursor-pointer">${b}</button>`
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <div class="flex gap-gutter-sm pt-gutter-xs">
+            <button type="button" onclick="cancelNonStandardEntry()" class="${secondaryBtnCls}">Edit</button>
+            <button type="button" id="btn-confirm-nonstandard-entry" onclick="confirmNonStandardEntry()" class="${primaryBtnCls}">Mark Anyway</button>
           </div>
         </div>
       </div>
