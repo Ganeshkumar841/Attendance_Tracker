@@ -1,6 +1,9 @@
 {
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/$1" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/((?!api/|robots\\.txt|sitemap\\.xml|google[a-z0-9]+\\.html|.*\\.(?:js|css|png|ico|svg|json|txt|xml|html)$).*)",
+      "destination": "/index.html"
+    }
   ]
 }
