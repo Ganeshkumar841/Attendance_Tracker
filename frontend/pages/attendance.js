@@ -180,9 +180,9 @@
               <div class="flex flex-wrap items-center justify-between gap-gutter-md">
                 <div>
                   <h2 class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Pre-Registration</h2>
-                  <p class="font-body text-body-md text-light-on-surface mt-gutter-xs">CSV Format Sample</p>
+                  <p class="font-body text-body-md text-light-on-surface mt-gutter-xs">CSV / Excel Format Sample</p>
                 </div>
-                <input type="file" id="prereg-file" accept=".csv,text/csv" class="hidden" onchange="loadPreregCSV(this)">
+                <input type="file" id="prereg-file" accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" class="hidden" onchange="loadPreregCSV(this)">
                 <button
                   type="button"
                   id="btn-upload-prereg"
@@ -190,7 +190,7 @@
                   class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none"
                 >
                   <span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload_file</span>
-                  <span>Upload CSV</span>
+                  <span>Upload CSV / Excel</span>
                 </button>
               </div>
 
@@ -812,7 +812,7 @@ Y24AEC424</pre>
       !SecurityConfig.isEventCoordinatorVerified(state.currentEvent?.id)
     ) {
       AuditService.logAction('UNAUTHORIZED_CSV_UPLOAD_BLOCKED', { role: SecurityConfig.getSessionRole() });
-      toast('Access denied: Student accounts cannot upload CSV files.', 'error');
+      toast('Access denied: Student accounts cannot upload pre-registration files.', 'error');
       input.value = '';
       return;
     }
@@ -824,14 +824,24 @@ Y24AEC424</pre>
       return;
     }
 
-    if (!file.name.toLowerCase().endsWith('.csv') && file.type !== 'text/csv') {
-      toast('Only .csv files are supported', 'error');
+    const lowerName = String(file.name || '').toLowerCase();
+    const isExcel = lowerName.endsWith('.xlsx') || lowerName.endsWith('.xls');
+    const isCsv = lowerName.endsWith('.csv') || file.type === 'text/csv';
+
+    if (!isCsv && !isExcel) {
+      toast('Only .csv, .xlsx, or .xls files are supported', 'error');
+      input.value = '';
+      return;
+    }
+
+    if (isExcel && typeof global.XLSX === 'undefined') {
+      toast('Excel reader library failed to load. Check your internet connection.', 'error');
       input.value = '';
       return;
     }
 
     if (file.size > SecurityConfig.MAX_FILE_SIZE_BYTES) {
-      toast('CSV file exceeds the 5 MB size limit', 'error');
+      toast('File exceeds the 5 MB size limit', 'error');
       input.value = '';
       return;
     }
@@ -840,44 +850,42 @@ Y24AEC424</pre>
     if (btn) {
       btn.disabled = true;
       btn.innerHTML =
-        '<span class="inline-block w-[13px] h-[13px] border-2 border-white/20 border-t-main rounded-full animate-spin shrink-0 align-middle"></span> Uploading...';
+        '<span class="inline-block w-[13px] h-[13px] border-2 border-light-outline-variant border-t-light-primary rounded-full animate-spin shrink-0 align-middle"></span><span>Uploading...</span>';
     }
 
     const resetBtn = () => {
       if (btn) {
         btn.disabled = EventService.isEventExpired(state.currentEvent);
-        btn.innerHTML = '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload_file</span><span>Upload CSV</span>';
+        btn.innerHTML =
+          '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload_file</span><span>Upload CSV / Excel</span>';
       }
     };
 
-    const reader = new FileReader();
-    reader.onerror = () => {
-      toast('Failed to read CSV file', 'error');
-      resetBtn();
-    };
-
-    reader.onload = async e => {
+    const processExtractedLines = async lines => {
       try {
-        const text = String(e.target?.result || '');
-        const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-
         if (lines.length > SecurityConfig.MAX_CSV_ROWS) {
-          toast(`CSV exceeds maximum limit of ${SecurityConfig.MAX_CSV_ROWS} rows`, 'error');
+          toast(`File exceeds maximum limit of ${SecurityConfig.MAX_CSV_ROWS} rows`, 'error');
           resetBtn();
           return;
         }
 
+        const { checkStandardCollegeRoll } = AttendX.Utils.Sanitizer;
         const seenInBatch = new Set();
         const existingRolls = new Set((state.attendance || []).map(a => a.rollNo));
-        const toInsert = [];
+        const standardToInsert = [];
+        const flaggedToReview = [];
+        let skippedDuplicates = 0;
 
         lines.forEach(line => {
           const parsed = parseFullRollRow(line, state.yearPrefixes);
           if (!parsed) return;
-          if (existingRolls.has(parsed.rollNo) || seenInBatch.has(parsed.rollNo)) return;
+          if (existingRolls.has(parsed.rollNo) || seenInBatch.has(parsed.rollNo)) {
+            skippedDuplicates += 1;
+            return;
+          }
 
           seenInBatch.add(parsed.rollNo);
-          toInsert.push({
+          const dbRecord = {
             event_id: state.currentEvent.id,
             roll_no: parsed.rollNo,
             year: parsed.year,
@@ -886,38 +894,110 @@ Y24AEC424</pre>
             num: parsed.num,
             status: 'preregistered',
             recorded_by: 'pre-registration setup'
-          });
+          };
+
+          const stdCheck = checkStandardCollegeRoll(parsed.rollNo, parsed.branch);
+          if (stdCheck.isStandard) {
+            standardToInsert.push(dbRecord);
+          } else {
+            flaggedToReview.push({
+              ...dbRecord,
+              originalRoll: parsed.rollNo,
+              reason: stdCheck.reason,
+              selected: true
+            });
+          }
         });
 
-        if (toInsert.length === 0) {
+        if (standardToInsert.length === 0 && flaggedToReview.length === 0) {
           toast('No new valid roll numbers to add (duplicates/headers skipped)', 'info');
           resetBtn();
           return;
         }
 
-        const { data, error } = await AttendanceService.bulkInsertPrereg(toInsert);
-        if (error) {
-          toast(error.message || 'Error uploading pre-registrations', 'error');
-        } else {
+        let standardAddedCount = 0;
+        if (standardToInsert.length > 0) {
+          const { data, error } = await AttendanceService.bulkInsertPrereg(standardToInsert);
+          if (error) {
+            toast(error.message || 'Error uploading pre-registrations', 'error');
+            resetBtn();
+            return;
+          }
           const addedRows = Array.isArray(data) && data.length > 0
             ? data
-            : toInsert.map(AttendX.Backend.AttendanceService.mapDbToLocal);
+            : standardToInsert.map(AttendX.Backend.AttendanceService.mapDbToLocal);
           addedRows.forEach(row => {
             if (row && !state.attendance.some(a => a.rollNo === row.rollNo)) {
               state.attendance.push(row);
             }
           });
+          standardAddedCount = addedRows.length;
           updateAttendanceUI();
-          toast(`${addedRows.length} pre-registered students added`, 'success');
+        }
+
+        if (flaggedToReview.length > 0) {
+          state.pendingFlaggedPrereg = flaggedToReview;
+          if (standardAddedCount > 0) {
+            toast(`${standardAddedCount} standard entries added · review ${flaggedToReview.length} non-standard`, 'info');
+          }
+          openPreregReviewModal(standardAddedCount);
+        } else {
+          const dupNote = skippedDuplicates > 0 ? ` (${skippedDuplicates} duplicate${skippedDuplicates === 1 ? '' : 's'} skipped)` : '';
+          toast(`${standardAddedCount} pre-registered students added${dupNote}`, 'success');
         }
       } catch (_err) {
-        toast('Error processing CSV file', 'error');
+        toast('Error processing uploaded file', 'error');
       } finally {
         resetBtn();
       }
     };
 
-    reader.readAsText(file);
+    const reader = new FileReader();
+    reader.onerror = () => {
+      toast('Failed to read uploaded file', 'error');
+      resetBtn();
+    };
+
+    reader.onload = async e => {
+      try {
+        let lines = [];
+        if (isExcel) {
+          const buffer = new Uint8Array(e.target?.result);
+          const workbook = global.XLSX.read(buffer, { type: 'array' });
+          const firstSheetName = workbook.SheetNames?.[0];
+          const sheet = firstSheetName ? workbook.Sheets[firstSheetName] : null;
+          if (!sheet) {
+            toast('Excel workbook has no readable worksheet', 'error');
+            resetBtn();
+            return;
+          }
+          const rows = global.XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+          lines = rows
+            .map(row =>
+              Array.isArray(row)
+                ? row
+                    .map(cell => (cell === null || cell === undefined ? '' : String(cell).trim()))
+                    .join(',')
+                : ''
+            )
+            .filter(l => l.replace(/,/g, '').trim().length > 0);
+        } else {
+          const text = String(e.target?.result || '');
+          lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        }
+
+        await processExtractedLines(lines);
+      } catch (_err) {
+        toast('Unable to parse Excel/CSV file', 'error');
+        resetBtn();
+      }
+    };
+
+    if (isExcel) {
+      reader.readAsArrayBuffer(file);
+    } else {
+      reader.readAsText(file);
+    }
     input.value = '';
   }
 
@@ -976,7 +1056,199 @@ Y24AEC424</pre>
     }
   }
 
+  function openPreregReviewModal(standardAddedCount = 0) {
+    const subEl = document.getElementById('prereg-review-subtitle');
+    if (subEl) {
+      subEl.textContent =
+        standardAddedCount > 0
+          ? `${standardAddedCount} standard entries already added. Review these non-standard rows:`
+          : 'Confirm, fix branch, or discard non-standard roll numbers:';
+    }
+    renderPreregReviewList();
+    AttendX.Components.Modals.openModal('modal-prereg-review');
+  }
+
+  function renderPreregReviewList() {
+    const listEl = document.getElementById('prereg-review-list');
+    const countBadge = document.getElementById('prereg-review-count-badge');
+    const confirmBtn = document.getElementById('btn-confirm-prereg-review');
+    const items = Array.isArray(AttendX.State.pendingFlaggedPrereg) ? AttendX.State.pendingFlaggedPrereg : [];
+    const { escapeHtml, OFFICIAL_COLLEGE_BRANCHES } = AttendX.Utils.Sanitizer;
+
+    const selectedCount = items.filter(it => it.selected).length;
+    if (countBadge) {
+      countBadge.textContent = `${items.length} to review`;
+    }
+    if (confirmBtn) {
+      confirmBtn.textContent = selectedCount > 0 ? `Add Selected (${selectedCount})` : 'Add Selected';
+      confirmBtn.disabled = selectedCount === 0;
+    }
+    if (!listEl) return;
+
+    if (items.length === 0) {
+      AttendX.Components.Modals.closeModal('modal-prereg-review');
+      return;
+    }
+
+    const branchOptions = (OFFICIAL_COLLEGE_BRANCHES || ['ACS', 'AIT', 'AEC', 'AEE', 'ACM', 'ACB', 'ADS', 'ACE', 'AME'])
+      .map(b => `<option value="${b}">Fix → ${b}</option>`)
+      .join('');
+
+    listEl.innerHTML = items
+      .map((item, idx) => {
+        const safeRoll = escapeHtml(item.roll_no);
+        const safeBranch = escapeHtml(item.branch || 'OTHER');
+        const safeReason = escapeHtml(item.reason || 'Non-standard format');
+        const isYStyle = /^[YL]\d{2}[A-Z]{2,6}\d{1,4}$/.test(item.roll_no);
+        const fixDropdownHtml = isYStyle
+          ? `
+            <select
+              aria-label="Fix branch for ${safeRoll}"
+              onchange="fixFlaggedPreregBranch(${idx}, this.value)"
+              class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-2 py-1 min-h-[36px] font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none cursor-pointer"
+            >
+              <option value="">Keep (${safeBranch})</option>
+              ${branchOptions}
+            </select>
+          `
+          : '';
+
+        return `
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-sm sm:p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label class="flex items-center gap-gutter-sm min-w-0 cursor-pointer flex-1">
+                <input
+                  type="checkbox"
+                  ${item.selected ? 'checked' : ''}
+                  onchange="toggleFlaggedPreregItem(${idx}, this.checked)"
+                  class="w-4 h-4 rounded-sm border-light-outline text-light-primary-container focus:ring-light-primary cursor-pointer shrink-0"
+                >
+                <span class="font-mono text-mono-md text-light-on-surface break-all">${safeRoll}</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-mono text-label-sm shrink-0">${safeBranch}</span>
+              </label>
+              <button
+                type="button"
+                onclick="discardFlaggedPreregItem(${idx})"
+                aria-label="Discard ${safeRoll}"
+                title="Discard"
+                class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-error hover:bg-light-error-container transition-colors duration-state-change cursor-pointer shrink-0"
+              >
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pl-6">
+              <span class="font-body text-body-sm text-light-on-surface-variant">${safeReason}</span>
+              ${fixDropdownHtml}
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
+  function toggleFlaggedPreregItem(idx, checked) {
+    const items = AttendX.State.pendingFlaggedPrereg;
+    if (!Array.isArray(items) || !items[idx]) return;
+    items[idx].selected = Boolean(checked);
+    renderPreregReviewList();
+  }
+
+  function fixFlaggedPreregBranch(idx, newBranch) {
+    const items = AttendX.State.pendingFlaggedPrereg;
+    if (!Array.isArray(items) || !items[idx] || !newBranch) return;
+    const cleanBranch = String(newBranch).trim().toUpperCase();
+    const item = items[idx];
+    const m = String(item.roll_no || '').match(/^([YL]\d{2})([A-Z]{2,6})(\d{1,4})$/);
+    if (m) {
+      item.branch = cleanBranch;
+      item.roll_no = (m[1] + cleanBranch + m[3]).toUpperCase();
+      item.reason = `Updated branch to ${cleanBranch}`;
+      item.selected = true;
+      renderPreregReviewList();
+    }
+  }
+
+  function discardFlaggedPreregItem(idx) {
+    const items = AttendX.State.pendingFlaggedPrereg;
+    if (!Array.isArray(items)) return;
+    items.splice(idx, 1);
+    renderPreregReviewList();
+  }
+
+  function discardAllFlaggedPrereg() {
+    AttendX.State.pendingFlaggedPrereg = [];
+    AttendX.Components.Modals.closeModal('modal-prereg-review');
+    AttendX.Components.Toast.toast('Non-standard entries discarded', 'info');
+  }
+
+  async function confirmSelectedFlaggedPrereg() {
+    const state = AttendX.State;
+    const { AttendanceService } = AttendX.Backend;
+    const { toast } = AttendX.Components.Toast;
+    const items = Array.isArray(state.pendingFlaggedPrereg) ? state.pendingFlaggedPrereg : [];
+    const existingRolls = new Set((state.attendance || []).map(a => a.rollNo));
+    const seen = new Set();
+
+    const toInsert = [];
+    items.forEach(item => {
+      if (!item.selected) return;
+      const rollUpper = String(item.roll_no || '').trim().toUpperCase();
+      if (!rollUpper || existingRolls.has(rollUpper) || seen.has(rollUpper)) return;
+      seen.add(rollUpper);
+      toInsert.push({
+        event_id: item.event_id,
+        roll_no: rollUpper,
+        year: item.year,
+        year_label: item.year_label,
+        branch: item.branch,
+        num: item.num,
+        status: 'preregistered',
+        recorded_by: 'pre-registration setup'
+      });
+    });
+
+    const btn = document.getElementById('btn-confirm-prereg-review');
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = 'Adding...';
+    }
+
+    try {
+      if (toInsert.length === 0) {
+        state.pendingFlaggedPrereg = [];
+        AttendX.Components.Modals.closeModal('modal-prereg-review');
+        toast('No new non-standard entries to add', 'info');
+        return;
+      }
+
+      const { data, error } = await AttendanceService.bulkInsertPrereg(toInsert);
+      if (error) {
+        toast(error.message || 'Error adding reviewed entries', 'error');
+        return;
+      }
+      const addedRows = Array.isArray(data) && data.length > 0
+        ? data
+        : toInsert.map(AttendanceService.mapDbToLocal);
+      addedRows.forEach(row => {
+        if (row && !state.attendance.some(a => a.rollNo === row.rollNo)) {
+          state.attendance.push(row);
+        }
+      });
+      updateAttendanceUI();
+      state.pendingFlaggedPrereg = [];
+      AttendX.Components.Modals.closeModal('modal-prereg-review');
+      toast(`${addedRows.length} reviewed pre-registered entr${addedRows.length === 1 ? 'y' : 'ies'} added`, 'success');
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
   global.addEntry = addEntry;
+  global.toggleFlaggedPreregItem = toggleFlaggedPreregItem;
+  global.fixFlaggedPreregBranch = fixFlaggedPreregBranch;
+  global.discardFlaggedPreregItem = discardFlaggedPreregItem;
+  global.discardAllFlaggedPrereg = discardAllFlaggedPrereg;
+  global.confirmSelectedFlaggedPrereg = confirmSelectedFlaggedPrereg;
   global.confirmNonStandardEntry = confirmNonStandardEntry;
   global.cancelNonStandardEntry = cancelNonStandardEntry;
   global.applySuggestedBranch = applySuggestedBranch;

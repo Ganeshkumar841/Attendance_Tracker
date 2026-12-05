@@ -24,12 +24,12 @@
           class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary-hover font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer"
         >
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
-          <span>Download Excel Report(s)</span>
+          <span>Download Attendance Folder (.zip)</span>
         </button>
       </div>
 
       <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-sm">
-        <div class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Branch Summary (Attended)</div>
+        <div class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Branch Summary (All Entries)</div>
         <div id="branch-summary" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden"></div>
       </div>
 
@@ -76,9 +76,15 @@
     const { groupByBranch, groupByYear } = AttendX.Utils.Exporter;
     const { escapeHtml } = AttendX.Utils.Sanitizer;
 
-    const attendedRecords = (AttendX.State.attendance || []).filter(a => a.status === 'attended');
-    const branches = groupByBranch(attendedRecords);
-    const entries = Object.entries(branches);
+    const allRecords = Array.isArray(AttendX.State.attendance) ? AttendX.State.attendance : [];
+    const branches = groupByBranch(allRecords);
+    const entries = Object.entries(branches).sort((a, b) => {
+      const attA = a[1].filter(r => r.status === 'attended').length;
+      const attB = b[1].filter(r => r.status === 'attended').length;
+      if (attB !== attA) return attB - attA;
+      if (b[1].length !== a[1].length) return b[1].length - a[1].length;
+      return a[0].localeCompare(b[0]);
+    });
 
     if (entries.length === 0) {
       container.innerHTML =
@@ -90,20 +96,37 @@
       .map(([branch, students]) => {
         const safeBranch = escapeHtml(branch);
         const yearsStr = escapeHtml(Object.keys(groupByYear(students)).join(', '));
+        const attendedCount = students.filter(s => s.status === 'attended').length;
+        const preregCount = students.filter(s => s.status === 'preregistered').length;
+        const totalCount = students.length;
+
+        const attendedPill =
+          attendedCount > 0
+            ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">${attendedCount} Attended</span>`
+            : '';
+        const preregPill =
+          preregCount > 0
+            ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm tabular-nums">${preregCount} Pre-reg</span>`
+            : '';
+
         return `
           <div class="flex flex-wrap justify-between items-center gap-gutter-sm py-gutter-sm px-gutter-md border-b border-light-outline-variant last:border-b-0">
-            <div>
+            <div class="min-w-0">
               <div class="font-title text-title-md text-light-on-surface">${safeBranch}</div>
               <div class="font-body text-body-sm text-light-on-surface-variant">${yearsStr}</div>
             </div>
-            <div class="font-mono text-title-lg text-light-primary font-semibold tabular-nums">${students.length}</div>
+            <div class="flex items-center gap-gutter-sm flex-wrap">
+              ${attendedPill}
+              ${preregPill}
+              <div class="font-mono text-title-lg text-light-primary font-semibold tabular-nums min-w-[2ch] text-right">${totalCount}</div>
+            </div>
           </div>
         `;
       })
       .join('');
   }
 
-    function exportExcel() {
+  function exportExcel() {
     const { SecurityConfig, AuditService } = AttendX.Backend;
     const { toast } = AttendX.Components.Toast;
     const state = AttendX.State;

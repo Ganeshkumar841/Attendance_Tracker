@@ -7,7 +7,8 @@
     'modal-delete-confirm',
     'modal-delete-event',
     'modal-change-event-password',
-    'modal-confirm-nonstandard-roll'
+    'modal-confirm-nonstandard-roll',
+    'modal-prereg-review'
   ]);
 
   const ALL_MODAL_IDS = [
@@ -16,7 +17,8 @@
     'modal-delete-event',
     'modal-change-event-password',
     'modal-forgot-event-password',
-    'modal-confirm-nonstandard-roll'
+    'modal-confirm-nonstandard-roll',
+    'modal-prereg-review'
   ];
 
   function renderModals() {
@@ -287,6 +289,36 @@
           <div class="flex gap-gutter-sm pt-gutter-xs">
             <button type="button" onclick="cancelNonStandardEntry()" class="${secondaryBtnCls}">Edit</button>
             <button type="button" id="btn-confirm-nonstandard-entry" onclick="confirmNonStandardEntry()" class="${primaryBtnCls}">Mark Anyway</button>
+          </div>
+        </div>
+      </div>
+
+      <div
+        id="modal-prereg-review"
+        class="modal-overlay hidden fixed inset-0 bg-light-scrim/40 backdrop-blur-[2px] z-[500] items-center justify-center p-gutter-md"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-prereg-review-title"
+      >
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl w-full max-w-[560px] max-h-[90dvh] overflow-y-auto shadow-card animate-modal-in flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <div class="w-10 h-10 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">fact_check</span>
+              </div>
+              <div class="min-w-0">
+                <h3 id="modal-prereg-review-title" class="font-headline text-headline-md text-light-on-surface">Review Non-Standard Entries</h3>
+                <p id="prereg-review-subtitle" class="font-body text-body-sm text-light-on-surface-variant"></p>
+              </div>
+            </div>
+            <span id="prereg-review-count-badge" class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0">0</span>
+          </div>
+
+          <div id="prereg-review-list" class="flex flex-col gap-gutter-sm max-h-[46vh] overflow-y-auto pr-0.5"></div>
+
+          <div class="flex flex-col sm:flex-row gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+            <button type="button" onclick="discardAllFlaggedPrereg()" class="${secondaryBtnCls}">Discard All</button>
+            <button type="button" id="btn-confirm-prereg-review" onclick="confirmSelectedFlaggedPrereg()" class="${primaryBtnCls}">Add Selected</button>
           </div>
         </div>
       </div>
