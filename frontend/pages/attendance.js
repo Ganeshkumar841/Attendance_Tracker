@@ -53,7 +53,7 @@
 
             <article class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md sm:p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-xs">
               <p id="stat-attended" class="font-headline text-display-md-mobile sm:text-display-md text-success tabular-nums">0</p>
-              <p class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Attended</p>
+              <p class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Manual</p>
             </article>
 
             <article class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md sm:p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-xs">
