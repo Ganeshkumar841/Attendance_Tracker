@@ -38,14 +38,14 @@
         'Campus event attendance portal for Bapatla Engineering College (BEC) — built for fast check-ins, pre-registration imports, and branch-wise Excel reporting.',
 
       // Optional: Fill to display a version badge (e.g., 'v4.0'). Leave '' to hide.
-      version: '4.0',
+      version: '',
 
       // Optional: Fill to display a credit line (e.g., 'Built for BEC'). Leave '' to hide.
-      builtBy: 'bec',
+      builtBy: '',
 
       // Optional: Fill to display feature chips (e.g., ['Live Check-In', 'Excel Export']).
       // Leave [] to hide.
-      highlights: [fjsf]
+      highlights: []
     },
 
     // ------------------------------------------------------------------------
@@ -58,15 +58,15 @@
       email: 'attendxtracker@gmail.com',
 
       // Optional: Fill to show a phone number (e.g., '+91 98765 43210'). Leave '' to hide.
-      phone: '30924',
+      phone: '',
 
       // Optional: Fill to show support hours (e.g., 'Mon–Sat · 9:00 AM – 5:00 PM IST').
       // Leave '' to hide.
-      hours: '48',
+      hours: '',
 
       // Optional: Add clickable links in the format { label: 'GitHub', url: 'https://...' }.
       // Leave [] to hide.
-      links: [hh]
+      links: []
     },
 
     // ------------------------------------------------------------------------
