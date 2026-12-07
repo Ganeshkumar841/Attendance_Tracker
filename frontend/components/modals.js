@@ -18,7 +18,8 @@
     'modal-change-event-password',
     'modal-forgot-event-password',
     'modal-confirm-nonstandard-roll',
-    'modal-prereg-review'
+    'modal-prereg-review',
+    'modal-support-message'
   ];
 
   function renderModals() {
@@ -322,6 +323,57 @@
           </div>
         </div>
       </div>
+
+      <div
+        id="modal-support-message"
+        class="modal-overlay hidden fixed inset-0 bg-light-scrim/40 backdrop-blur-[2px] z-[500] items-center justify-center p-gutter-md"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-support-title"
+      >
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl w-full max-w-[460px] max-h-[90dvh] overflow-y-auto shadow-card animate-modal-in flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span id="modal-support-icon" class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">bug_report</span>
+              <h3 id="modal-support-title" class="font-headline text-headline-md text-light-on-surface">Report an Issue</h3>
+            </div>
+            <button
+              type="button"
+              onclick="closeModal('modal-support-message')"
+              aria-label="Close dialog"
+              class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors cursor-pointer"
+            >
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="support-sender-email" class="font-label text-label-md text-light-on-surface">Your Email</label>
+            <input
+              type="email"
+              id="support-sender-email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              class="${inputCls}"
+            >
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label id="support-message-label" for="support-message-text" class="font-label text-label-md text-light-on-surface">Describe the Issue</label>
+            <textarea
+              id="support-message-text"
+              rows="4"
+              placeholder="Write your message here..."
+              class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change resize-y min-h-[112px]"
+            ></textarea>
+          </div>
+
+          <div class="flex gap-gutter-sm pt-gutter-xs">
+            <button type="button" onclick="closeModal('modal-support-message')" class="${secondaryBtnCls}">Cancel</button>
+            <button type="button" id="btn-submit-support" onclick="submitSupportMessage()" class="${primaryBtnCls}">Send Report</button>
+          </div>
+        </div>
+      </div>
     `;
 
     mount.querySelectorAll('.modal-overlay').forEach(overlay => {
@@ -385,6 +437,9 @@
     } else if (id === 'modal-forgot-event-password') {
       const emailInp = document.getElementById('forgot-ev-email-input');
       if (emailInp) emailInp.value = '';
+    } else if (id === 'modal-support-message') {
+      const msgInp = document.getElementById('support-message-text');
+      if (msgInp) msgInp.value = '';
     }
   }
 

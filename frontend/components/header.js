@@ -195,6 +195,13 @@
     `;
 
     if (sidebarMount) {
+      const appInfo = AttendX.Config?.AppInfo || {};
+      const sidebarAboutLabel = (appInfo.sidebarLabel || 'Contact & About').trim();
+      const sidebarFooterText = (appInfo.sidebarFooterText || '').trim();
+      const sidebarFooterHtml = sidebarFooterText
+        ? `<p class="px-gutter-md pt-1 font-body text-label-sm text-light-on-surface-variant/80 leading-snug">${sidebarFooterText.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>`
+        : '';
+
       sidebarMount.innerHTML = `
         <!-- Mobile Navigation Drawer Backdrop -->
         <div
@@ -278,6 +285,19 @@
                 <span class="font-label text-label-lg">Closed Events</span>
               </button>
             </nav>
+          </div>
+
+          <div class="mt-auto pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+            <button
+              type="button"
+              data-nav-key="about"
+              onclick="navigateFromSidebar('about')"
+              class="sidebar-nav-item w-full text-left flex items-center gap-gutter-md px-gutter-md py-gutter-sm min-h-[44px] rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
+            >
+              <span class="material-symbols-outlined text-[20px] sidebar-nav-icon" aria-hidden="true">info</span>
+              <span class="font-label text-label-lg">${sidebarAboutLabel.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</span>
+            </button>
+            ${sidebarFooterHtml}
           </div>
         </aside>
       `;
@@ -388,6 +408,11 @@
 
     if (targetKey === 'closed') {
       AttendX.App.showScreen('screen-closed-events');
+      return;
+    }
+
+    if (targetKey === 'about') {
+      AttendX.App.showScreen('screen-about');
     }
   }
 
@@ -401,6 +426,8 @@
       activeKey = 'student';
     } else if (currentScreen === 'screen-closed-events') {
       activeKey = 'closed';
+    } else if (currentScreen === 'screen-about') {
+      activeKey = 'about';
     } else if (currentScreen === 'screen-role' || currentScreen === 'screen-menu') {
       activeKey = 'portal';
     }

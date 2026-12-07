@@ -7,29 +7,31 @@
   const SCRIPTS = [
     'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',
     'https://cdn.tailwindcss.com?plugins=forms,container-queries',
-    'frontend/styles/tailwind.config.js?v=3.9',
-    'backend/config/securityConfig.js?v=3.9',
-    'backend/config/supabaseClient.js?v=3.9',
-    'backend/middleware/rateLimiter.js?v=3.9',
-    'backend/middleware/sessionManager.js?v=3.9',
-    'backend/services/auditService.js?v=3.9',
-    'backend/services/authService.js?v=3.9',
-    'backend/services/eventService.js?v=3.9',
-    'backend/services/attendanceService.js?v=3.9',
-    'frontend/utils/sanitizer.js?v=3.9',
-    'frontend/utils/theme.js?v=3.9',
-    'frontend/utils/exporter.js?v=3.9',
-    'frontend/components/header.js?v=3.9',
-    'frontend/components/footer.js?v=3.9',
-    'frontend/components/modals.js?v=3.9',
-    'frontend/components/toast.js?v=3.9',
-    'frontend/pages/signin.js?v=3.9',
-    'frontend/pages/menu.js?v=3.9',
-    'frontend/pages/events.js?v=3.9',
-    'frontend/pages/viewList.js?v=3.9',
-    'frontend/pages/exportPage.js?v=3.9',
-    'frontend/pages/attendance.js?v=3.9',
-    'frontend/app.js?v=3.9'
+    'frontend/styles/tailwind.config.js?v=4.0',
+    'backend/config/securityConfig.js?v=4.0',
+    'backend/config/supabaseClient.js?v=4.0',
+    'backend/middleware/rateLimiter.js?v=4.0',
+    'backend/middleware/sessionManager.js?v=4.0',
+    'backend/services/auditService.js?v=4.0',
+    'backend/services/authService.js?v=4.0',
+    'backend/services/eventService.js?v=4.0',
+    'backend/services/attendanceService.js?v=4.0',
+    'frontend/config/appInfo.js?v=4.0',
+    'frontend/utils/sanitizer.js?v=4.0',
+    'frontend/utils/theme.js?v=4.0',
+    'frontend/utils/exporter.js?v=4.0',
+    'frontend/components/header.js?v=4.0',
+    'frontend/components/footer.js?v=4.0',
+    'frontend/components/modals.js?v=4.0',
+    'frontend/components/toast.js?v=4.0',
+    'frontend/pages/signin.js?v=4.0',
+    'frontend/pages/menu.js?v=4.0',
+    'frontend/pages/events.js?v=4.0',
+    'frontend/pages/viewList.js?v=4.0',
+    'frontend/pages/exportPage.js?v=4.0',
+    'frontend/pages/attendance.js?v=4.0',
+    'frontend/pages/about.js?v=4.0',
+    'frontend/app.js?v=4.0'
   ];
 
   function ensureModularMounts() {
@@ -46,6 +48,7 @@
               <div id="page-menu-mount" class="flex-1 flex flex-col"></div>
               <div id="page-events-mount" class="flex-1 flex flex-col"></div>
               <div id="page-attendance-mount" class="flex-1 flex flex-col"></div>
+              <div id="page-about-mount" class="flex-1 flex flex-col"></div>
             </div>
           </main>
         </div>

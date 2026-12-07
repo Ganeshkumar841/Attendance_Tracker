@@ -25,7 +25,8 @@
     'screen-event-created': '/events/create',
     'screen-join': '/events/join',
     'screen-student-events': '/student',
-    'screen-closed-events': '/events/closed'
+    'screen-closed-events': '/events/closed',
+    'screen-about': '/about'
   };
 
   AttendX.State = {
@@ -107,6 +108,9 @@
     if (clean === '/events/closed') {
       return { type: 'screen', screenId: 'screen-closed-events' };
     }
+    if (clean === '/about') {
+      return { type: 'screen', screenId: 'screen-about' };
+    }
 
     const evMatch = clean.match(/^\/events\/([A-Za-z0-9_-]+)\/(attendance|prereg|export|list)$/);
     if (evMatch) {
@@ -179,7 +183,7 @@
       id = 'screen-login';
     }
 
-    if (id !== 'screen-login' && id !== 'screen-role' && id !== 'screen-closed-events') {
+    if (id !== 'screen-login' && id !== 'screen-role' && id !== 'screen-closed-events' && id !== 'screen-about') {
       const activeRole = SecurityConfig.getSessionRole();
       if (!activeRole) {
         id = 'screen-role';
@@ -203,7 +207,8 @@
       'page-signin-mount',
       'page-menu-mount',
       'page-events-mount',
-      'page-attendance-mount'
+      'page-attendance-mount',
+      'page-about-mount'
     ];
     pageMounts.forEach(mountId => {
       const mEl = document.getElementById(mountId);
@@ -215,7 +220,7 @@
 
     const target = document.getElementById(id);
     if (target) {
-      const parentMount = target.closest('#page-signin-mount, #page-menu-mount, #page-events-mount, #page-attendance-mount');
+      const parentMount = target.closest('#page-signin-mount, #page-menu-mount, #page-events-mount, #page-attendance-mount, #page-about-mount');
       if (parentMount) {
         parentMount.classList.remove('hidden');
         parentMount.classList.add('flex', 'flex-1');
@@ -534,6 +539,7 @@
     AttendX.Pages.Menu.renderMenuPage();
     AttendX.Pages.Events.renderEventsPages();
     AttendX.Pages.Attendance.renderAttendancePage();
+    AttendX.Pages.About.renderAboutPage();
     AttendX.Components.Footer.renderFooter();
     AttendX.Components.Modals.renderModals();
 

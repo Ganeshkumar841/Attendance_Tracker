@@ -6,7 +6,7 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ sent: false, error: 'Method not allowed. Use POST.' });
   }
 
-  const { to, subject, html, text } = req.body || {};
+  const { to, subject, html, text, replyTo } = req.body || {};
   if (!to || !subject || (!html && !text)) {
     return res.status(400).json({ sent: false, error: 'Missing required email fields (to, subject, html/text).' });
   }
@@ -34,6 +34,7 @@ module.exports = async function handler(req, res) {
         body: JSON.stringify({
           from: fromAddress,
           to: [to],
+          ...(replyTo ? { reply_to: replyTo } : {}),
           subject,
           html: html || `<pre>${text}</pre>`,
           text: text || ''
@@ -65,6 +66,7 @@ module.exports = async function handler(req, res) {
         body: JSON.stringify({
           sender: { name: senderName, email: senderEmail },
           to: [{ email: to }],
+          ...(replyTo ? { replyTo: { email: replyTo } } : {}),
           subject,
           htmlContent: html || `<pre>${text}</pre>`,
           textContent: text || ''
