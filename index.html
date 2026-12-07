@@ -6,12 +6,14 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>AttendX — BEC Campus Event Attendance Tracker</title>
-  <meta name="description" content="AttendX for BEC (Bapatla Engineering College) — live campus event attendance tracking and student attendance portal.">
+  <title>AttendXBEC — Bapatla Engineering College Event Attendance Tracker</title>
+  <meta name="description" content="AttendXBEC (AttendX BEC) — live campus event attendance tracker and student attendance portal for Bapatla Engineering College.">
+  <meta name="application-name" content="AttendXBEC">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://attendxtracker.vercel.app/">
-  <meta property="og:title" content="AttendX — BEC Campus Event Attendance">
-  <meta property="og:description" content="Track live campus event attendance and check student attendance records for BEC.">
+  <meta property="og:site_name" content="AttendXBEC">
+  <meta property="og:title" content="AttendXBEC — Campus Event Attendance Tracker">
+  <meta property="og:description" content="AttendXBEC — track live campus event attendance and verify student attendance records for Bapatla Engineering College (BEC).">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://attendxtracker.vercel.app/">
   <meta property="og:image" content="https://attendxtracker.vercel.app/favicon.png">
@@ -19,11 +21,22 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "AttendX BEC",
-    "alternateName": ["AttendX", "AttendX Bapatla Engineering College"],
-    "url": "https://attendxtracker.vercel.app/",
-    "applicationCategory": "EducationalApplication"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "AttendXBEC",
+        "alternateName": ["AttendX BEC", "AttendX", "AttendX Bapatla Engineering College"],
+        "url": "https://attendxtracker.vercel.app/"
+      },
+      {
+        "@type": "WebApplication",
+        "name": "AttendXBEC",
+        "alternateName": ["AttendX BEC", "AttendX"],
+        "url": "https://attendxtracker.vercel.app/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web"
+      }
+    ]
   }
   </script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -48,8 +61,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
 
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="frontend/styles/tailwind.config.js?v=3.8"></script>
-  <link rel="stylesheet" href="frontend/styles/theme.css?v=3.8">
+  <script src="frontend/styles/tailwind.config.js?v=3.9"></script>
+  <link rel="stylesheet" href="frontend/styles/theme.css?v=3.9">
 </head>
 <body class="bg-light-surface-container-low text-light-on-surface font-body antialiased min-h-screen overflow-x-hidden flex flex-col">
   <div id="app-header-mount" class="shrink-0"></div>
@@ -77,30 +90,30 @@
     class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-[95px] bg-light-inverse-surface text-light-inverse-on-surface border border-light-outline-variant/20 py-2.5 px-5 rounded-full text-body-md font-medium shadow-toast transition-transform duration-surface-enter ease-surface-enter z-[1000] whitespace-nowrap pointer-events-none"
   ></div>
 
-  <script src="config.js?v=3.8"></script>
+  <script src="config.js?v=3.9"></script>
 
-  <script src="backend/config/securityConfig.js?v=3.8"></script>
-  <script src="backend/config/supabaseClient.js?v=3.8"></script>
-  <script src="backend/middleware/rateLimiter.js?v=3.8"></script>
-  <script src="backend/middleware/sessionManager.js?v=3.8"></script>
-  <script src="backend/services/auditService.js?v=3.8"></script>
-  <script src="backend/services/authService.js?v=3.8"></script>
-  <script src="backend/services/eventService.js?v=3.8"></script>
-  <script src="backend/services/attendanceService.js?v=3.8"></script>
+  <script src="backend/config/securityConfig.js?v=3.9"></script>
+  <script src="backend/config/supabaseClient.js?v=3.9"></script>
+  <script src="backend/middleware/rateLimiter.js?v=3.9"></script>
+  <script src="backend/middleware/sessionManager.js?v=3.9"></script>
+  <script src="backend/services/auditService.js?v=3.9"></script>
+  <script src="backend/services/authService.js?v=3.9"></script>
+  <script src="backend/services/eventService.js?v=3.9"></script>
+  <script src="backend/services/attendanceService.js?v=3.9"></script>
 
-  <script src="frontend/utils/sanitizer.js?v=3.8"></script>
-  <script src="frontend/utils/theme.js?v=3.8"></script>
-  <script src="frontend/utils/exporter.js?v=3.8"></script>
-  <script src="frontend/components/header.js?v=3.8"></script>
-  <script src="frontend/components/footer.js?v=3.8"></script>
-  <script src="frontend/components/modals.js?v=3.8"></script>
-  <script src="frontend/components/toast.js?v=3.8"></script>
-  <script src="frontend/pages/signin.js?v=3.8"></script>
-  <script src="frontend/pages/menu.js?v=3.8"></script>
-  <script src="frontend/pages/events.js?v=3.8"></script>
-  <script src="frontend/pages/viewList.js?v=3.8"></script>
-  <script src="frontend/pages/exportPage.js?v=3.8"></script>
-  <script src="frontend/pages/attendance.js?v=3.8"></script>
-  <script src="frontend/app.js?v=3.8"></script>
+  <script src="frontend/utils/sanitizer.js?v=3.9"></script>
+  <script src="frontend/utils/theme.js?v=3.9"></script>
+  <script src="frontend/utils/exporter.js?v=3.9"></script>
+  <script src="frontend/components/header.js?v=3.9"></script>
+  <script src="frontend/components/footer.js?v=3.9"></script>
+  <script src="frontend/components/modals.js?v=3.9"></script>
+  <script src="frontend/components/toast.js?v=3.9"></script>
+  <script src="frontend/pages/signin.js?v=3.9"></script>
+  <script src="frontend/pages/menu.js?v=3.9"></script>
+  <script src="frontend/pages/events.js?v=3.9"></script>
+  <script src="frontend/pages/viewList.js?v=3.9"></script>
+  <script src="frontend/pages/exportPage.js?v=3.9"></script>
+  <script src="frontend/pages/attendance.js?v=3.9"></script>
+  <script src="frontend/app.js?v=3.9"></script>
 </body>
 </html>
