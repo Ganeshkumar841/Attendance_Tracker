@@ -24,7 +24,7 @@
     sidebarLabel: 'Contact & About',
 
     // Small muted line below the sidebar button (leave '' to hide)
-    sidebarFooterText: 'AttendXBEC · Bapatla Engineering College',
+    sidebarFooterText: '',
 
     // Heading shown at the top of the Contact & About page
     pageTitle: 'Contact & About',
