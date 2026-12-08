@@ -983,10 +983,6 @@
         return { success: false, error: 'New password must be different from the current password.' };
       }
 
-      saveEventMeta(cleanId, {
-        password_override: nextPass
-      });
-
       const { error: updateErr } = await client
         .from('events')
         .update({ password: nextPass })
@@ -995,6 +991,10 @@
       if (updateErr) {
         return { success: false, error: 'Failed to update password in database.' };
       }
+
+      saveEventMeta(cleanId, {
+        password_override: nextPass
+      });
 
       if (AttendX.State?.currentEvent && AttendX.State.currentEvent.id === cleanId) {
         AttendX.State.currentEvent.password = nextPass;

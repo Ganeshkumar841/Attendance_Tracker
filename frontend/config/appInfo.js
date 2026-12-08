@@ -24,7 +24,7 @@
     sidebarLabel: 'Contact & About',
 
     // Small muted line below the sidebar button (leave '' to hide)
-    sidebarFooterText: '',
+    sidebarFooterText: 'AttendXBEC',
 
     // Heading shown at the top of the Contact & About page
     pageTitle: 'Contact & About',

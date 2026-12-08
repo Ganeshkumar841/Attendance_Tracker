@@ -32,6 +32,11 @@
   }
 
   function stopSessionMonitor() {
+    if (isTracking) {
+      ACTIVITY_EVENTS.forEach(evt => {
+        document.removeEventListener(evt, resetTimer);
+      });
+    }
     isTracking = false;
     clearTimeout(inactivityTimer);
     inactivityTimer = null;

@@ -5,6 +5,40 @@
   let supabaseClient = null;
   const memoryStore = new Map();
 
+  // Capture auth URL params synchronously BEFORE Supabase createClient() strips window.location.hash
+  function parseInitialAuthUrlState() {
+    try {
+      const loc = global.location;
+      if (!loc) return { isRecovery: false, isSignupConfirm: false, authError: '', tokenHash: '', type: '' };
+      const hashStr = String(loc.hash || '').replace(/^#/, '');
+      const searchStr = String(loc.search || '').replace(/^\?/, '');
+      const hashParams = new URLSearchParams(hashStr);
+      const searchParams = new URLSearchParams(searchStr);
+
+      const type = (hashParams.get('type') || searchParams.get('type') || '').toLowerCase();
+      const tokenHash = searchParams.get('token_hash') || hashParams.get('token_hash') || '';
+      const errorDesc =
+        hashParams.get('error_description') ||
+        searchParams.get('error_description') ||
+        hashParams.get('error') ||
+        searchParams.get('error') ||
+        '';
+
+      return {
+        isRecovery: type === 'recovery',
+        isSignupConfirm: type === 'signup' || type === 'email',
+        authError: errorDesc ? decodeURIComponent(String(errorDesc).replace(/\+/g, ' ')) : '',
+        tokenHash,
+        type,
+        hasTokensInHash: Boolean(hashParams.get('access_token') || hashParams.get('refresh_token'))
+      };
+    } catch (_e) {
+      return { isRecovery: false, isSignupConfirm: false, authError: '', tokenHash: '', type: '', hasTokensInHash: false };
+    }
+  }
+
+  const initialAuthUrlState = parseInitialAuthUrlState();
+
   // fallback to in-memory map when strict incognito mode blocks web storage
   const safeLocalStorage = {
     getItem(key) {
@@ -433,9 +467,14 @@
 
   initSupabaseClient();
 
+  function getInitialAuthUrlState() {
+    return initialAuthUrlState;
+  }
+
   AttendX.Backend.Supabase = {
     getClient,
     isConfigured,
-    safeLocalStorage
+    safeLocalStorage,
+    getInitialAuthUrlState
   };
 })(window);

@@ -76,7 +76,7 @@
 
   function getRedirectUrl() {
     if (window.location.protocol.startsWith('http')) {
-      return window.location.origin + window.location.pathname;
+      return window.location.origin + '/';
     }
     return undefined;
   }
@@ -96,8 +96,7 @@
 
   async function signInWithPassword(email, password) {
     const client = AttendX.Backend.Supabase.getClient();
-    const redirectUrl = getRedirectUrl();
-    return client.auth.signInWithPassword({ email, password, options: redirectUrl ? { redirectTo: redirectUrl } : undefined });
+    return client.auth.signInWithPassword({ email, password });
   }
 
   async function signUp(email, password) {

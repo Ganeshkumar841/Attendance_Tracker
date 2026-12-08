@@ -4,6 +4,7 @@
   const CACHED_USER_KEY = 'attendx_cached_user_v2';
   const ACTIVE_EVENT_KEY = 'attendx_active_event_v2';
   const SIGNOUT_SIGNAL_KEY = 'attendx_signout_signal_v2';
+  const PASSWORD_RECOVERY_KEY = 'attendx_pwd_recovery_v1';
 
   let signoutChannel = null;
   let isHandlingPopState = false;
@@ -50,6 +51,54 @@
     selectedYear: null,
     yearPrefixes
   };
+
+  function setPasswordRecoveryState(active) {
+    AttendX.State.isPasswordRecovery = Boolean(active);
+    try {
+      if (active) {
+        sessionStorage.setItem(PASSWORD_RECOVERY_KEY, '1');
+      } else {
+        sessionStorage.removeItem(PASSWORD_RECOVERY_KEY);
+      }
+    } catch (_e) {}
+  }
+
+  function isPasswordRecoveryActive() {
+    if (AttendX.State.isPasswordRecovery) return true;
+    try {
+      if (sessionStorage.getItem(PASSWORD_RECOVERY_KEY) === '1') {
+        AttendX.State.isPasswordRecovery = true;
+        return true;
+      }
+    } catch (_e) {}
+    return false;
+  }
+
+  function clearPasswordRecoveryState() {
+    setPasswordRecoveryState(false);
+  }
+
+  function stripAuthTokensFromUrl() {
+    if (!isHttpEnvironment() || !window.history) return;
+    try {
+      if (window.location.hash || /[?&](code|token_hash|type|error|error_description)=/i.test(window.location.search)) {
+        const cleanPath = window.location.pathname === '/' ? '/signin' : window.location.pathname;
+        window.history.replaceState({}, document.title, cleanPath);
+      }
+    } catch (_e) {}
+  }
+
+  function enterPasswordRecoveryUI(bannerMsg = 'Reset link verified! Enter your new password below.') {
+    setPasswordRecoveryState(true);
+    stripAuthTokensFromUrl();
+    showScreen('screen-login', { replaceHistory: true });
+    if (AttendX.Pages?.SignIn?.switchAuthMode) {
+      AttendX.Pages.SignIn.switchAuthMode('update-password');
+    }
+    if (bannerMsg && AttendX.Pages?.SignIn?.showAuthBanner) {
+      AttendX.Pages.SignIn.showAuthBanner(bannerMsg, 'success');
+    }
+  }
 
   function isHttpEnvironment() {
     return typeof window !== 'undefined' && /^https?:$/i.test(window.location?.protocol || '');
@@ -256,8 +305,8 @@
     }
 
     const activeRole = SecurityConfig.restoreSessionRole(state.user.id);
-    if (route && route.type === 'screen' && route.screenId === 'screen-closed-events') {
-      showScreen('screen-closed-events', options);
+    if (route && route.type === 'screen' && (route.screenId === 'screen-closed-events' || route.screenId === 'screen-about')) {
+      showScreen(route.screenId, options);
       return true;
     }
     if (!activeRole) {
@@ -421,6 +470,7 @@
     state.pendingDeleteId = null;
     state.pendingDeleteRoll = null;
     state.pendingBulkDelete = false;
+    clearPasswordRecoveryState();
 
     if (AttendX.Pages?.SignIn?.switchAuthMode) {
       AttendX.Pages.SignIn.switchAuthMode('signin');
@@ -504,6 +554,13 @@
     client.auth
       .getSession()
       .then(({ data: { session } }) => {
+        if (isPasswordRecoveryActive()) {
+          if (session) {
+            state.user = AuthService.extractUserFromSession(session);
+          }
+          enterPasswordRecoveryUI();
+          return;
+        }
         if (session) {
           state.user = AuthService.extractUserFromSession(session);
           afterLogin(true);
@@ -512,17 +569,37 @@
         }
       })
       .catch(() => {
-        if (!state.user) {
+        if (isPasswordRecoveryActive()) {
+          enterPasswordRecoveryUI();
+        } else if (!state.user) {
           showScreen('screen-login');
         }
       });
 
     client.auth.onAuthStateChange((event, session) => {
-      if (event === 'SIGNED_OUT' || !session) {
-        handleSignedOutCleanup();
+      if (event === 'PASSWORD_RECOVERY') {
+        if (session) {
+          state.user = AuthService.extractUserFromSession(session);
+        }
+        enterPasswordRecoveryUI('Reset link verified! Enter your new password below.');
         return;
       }
+
+      if (event === 'SIGNED_OUT' || !session) {
+        if (!isPasswordRecoveryActive()) {
+          handleSignedOutCleanup();
+        }
+        return;
+      }
+
+      if (isPasswordRecoveryActive()) {
+        state.user = AuthService.extractUserFromSession(session);
+        enterPasswordRecoveryUI('Reset link verified! Enter your new password below.');
+        return;
+      }
+
       if (session) {
+        stripAuthTokensFromUrl();
         state.user = AuthService.extractUserFromSession(session);
         cacheUserSession(state.user);
         const loginScreen = document.getElementById('screen-login');
@@ -565,6 +642,57 @@
     }
 
     const { SecurityConfig } = AttendX.Backend;
+
+    const initialAuthUrl = AttendX.Backend.Supabase.getInitialAuthUrlState
+      ? AttendX.Backend.Supabase.getInitialAuthUrlState()
+      : { isRecovery: false, isSignupConfirm: false, authError: '', tokenHash: '' };
+
+    if (initialAuthUrl.authError) {
+      clearPasswordRecoveryState();
+      stripAuthTokensFromUrl();
+      showScreen('screen-login', { replaceHistory: true });
+      AttendX.Pages.SignIn.switchAuthMode('signin');
+      const friendlyErr = AttendX.Backend.AuthService.formatAuthError(initialAuthUrl.authError, 'recovery');
+      AttendX.Pages.SignIn.showAuthBanner(friendlyErr, 'error');
+      initSupabaseAuthListeners();
+      return;
+    }
+
+    if (initialAuthUrl.isRecovery) {
+      setPasswordRecoveryState(true);
+      if (initialAuthUrl.tokenHash) {
+        try {
+          const { data, error } = await AttendX.Backend.AuthService.verifyOtpPayload({
+            token_hash: initialAuthUrl.tokenHash,
+            type: 'recovery'
+          });
+          if (error) {
+            clearPasswordRecoveryState();
+            stripAuthTokensFromUrl();
+            showScreen('screen-login', { replaceHistory: true });
+            AttendX.Pages.SignIn.switchAuthMode('signin');
+            AttendX.Pages.SignIn.showAuthBanner(
+              AttendX.Backend.AuthService.formatAuthError(error, 'recovery'),
+              'error'
+            );
+            initSupabaseAuthListeners();
+            return;
+          }
+          if (data?.session) {
+            AttendX.State.user = AttendX.Backend.AuthService.extractUserFromSession(data.session);
+          }
+        } catch (_e) {}
+      }
+      enterPasswordRecoveryUI('Reset link verified! Enter your new password below.');
+      initSupabaseAuthListeners();
+      return;
+    }
+
+    if (isPasswordRecoveryActive()) {
+      enterPasswordRecoveryUI('Enter your new password below.');
+      initSupabaseAuthListeners();
+      return;
+    }
 
     const cachedUser = loadCachedUserSession();
     if (cachedUser) {
@@ -621,6 +749,8 @@
     confirmLogout,
     handleSignedOutCleanup,
     persistActiveEventSession,
-    clearPersistedActiveEvent
+    clearPersistedActiveEvent,
+    clearPasswordRecoveryState,
+    isPasswordRecoveryActive
   };
 })(window);

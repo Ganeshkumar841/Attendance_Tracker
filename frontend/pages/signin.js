@@ -138,35 +138,49 @@
             </div>
 
             <div id="auth-view-otp" class="hidden flex-col gap-gutter-md">
-              <div class="flex flex-col gap-gutter-xs">
-                <label for="otp-code" id="otp-input-label" class="font-label text-label-md text-light-on-surface">
-                  Verification Link or Code (<span id="otp-email-display" class="text-light-primary font-medium"></span>)
-                </label>
-                <input
-                  type="text"
-                  id="otp-code"
-                  placeholder="Paste link from email or enter code..."
-                  onkeydown="if(event.key==='Enter') verifyEmailOtp()"
-                  class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm min-h-11 font-mono text-mono-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change"
-                >
+              <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs text-light-primary">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mark_email_read</span>
+                  <span id="otp-instruction-title" class="font-label text-label-lg text-light-on-surface">Open the link in your email</span>
+                </div>
+                <p id="otp-instruction-text" class="font-body text-body-sm text-light-on-surface-variant leading-relaxed">
+                  We sent a link to <span id="otp-email-display" class="text-light-primary font-medium break-all"></span>. Open that email and click the link to continue. Check Spam if you don't see it.
+                </p>
               </div>
+
               <div class="flex flex-col gap-gutter-sm">
-                <button
-                  type="button"
-                  id="btn-verify-otp"
-                  onclick="verifyEmailOtp()"
-                  class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary-hover font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none"
-                >
-                  Verify Code &amp; Continue
-                </button>
                 <button
                   type="button"
                   id="btn-resend-otp"
                   onclick="resendVerificationEmail()"
-                  class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none"
+                  class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none"
                 >
                   Resend Email
                 </button>
+
+                <details id="otp-manual-fallback" class="rounded-md border border-light-outline-variant/80 px-gutter-md py-2 bg-light-surface-container-low/50">
+                  <summary class="font-label text-label-md text-light-on-surface-variant cursor-pointer select-none">
+                    Have a verification code or copied link?
+                  </summary>
+                  <div class="flex flex-col gap-gutter-sm pt-gutter-sm">
+                    <input
+                      type="text"
+                      id="otp-code"
+                      placeholder="Enter 6-digit code or paste email link..."
+                      onkeydown="if(event.key==='Enter') verifyEmailOtp()"
+                      class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm min-h-11 font-mono text-mono-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change"
+                    >
+                    <button
+                      type="button"
+                      id="btn-verify-otp"
+                      onclick="verifyEmailOtp()"
+                      class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary-hover font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none"
+                    >
+                      Verify &amp; Continue
+                    </button>
+                  </div>
+                </details>
+
                 <button
                   type="button"
                   onclick="switchAuthMode('signin')"
@@ -187,19 +201,44 @@
                     type="password"
                     id="new-password"
                     placeholder="Min. 8 chars (letters + digits)"
-                    onkeydown="if(event.key==='Enter') submitNewPassword()"
+                    autocomplete="new-password"
+                    onkeydown="if(event.key==='Enter') document.getElementById('confirm-new-password')?.focus()"
                     class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant pl-10 pr-12 py-gutter-sm min-h-[44px] font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change"
                   >
                   <button
                     type="button"
                     onclick="togglePwd('new-password', this)"
-                    aria-label="Toggle password visibility"
+                    aria-label="Toggle new password visibility"
                     class="absolute right-1 inline-flex items-center justify-center w-11 h-11 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
                   >
                     <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
                   </button>
                 </div>
               </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="confirm-new-password" class="font-label text-label-md text-light-on-surface">Confirm New Password</label>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">lock</span>
+                  <input
+                    type="password"
+                    id="confirm-new-password"
+                    placeholder="Re-enter new password"
+                    autocomplete="new-password"
+                    onkeydown="if(event.key==='Enter') submitNewPassword()"
+                    class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant pl-10 pr-12 py-gutter-sm min-h-[44px] font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change"
+                  >
+                  <button
+                    type="button"
+                    onclick="togglePwd('confirm-new-password', this)"
+                    aria-label="Toggle confirm password visibility"
+                    class="absolute right-1 inline-flex items-center justify-center w-11 h-11 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
+                  >
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+              </div>
+
               <div class="flex flex-col gap-gutter-sm">
                 <button
                   type="button"
@@ -211,7 +250,7 @@
                 </button>
                 <button
                   type="button"
-                  onclick="switchAuthMode('signin')"
+                  onclick="cancelPasswordRecovery()"
                   class="bg-transparent border-0 text-light-primary font-label text-label-md cursor-pointer mt-gutter-xs hover:underline"
                 >
                   Cancel
@@ -314,21 +353,33 @@
       resetBackWrap.style.display = 'block';
       submitBtn.textContent = 'Send Reset Email';
     } else if (mode === 'otp') {
-      cardTitle.textContent = state.otpType === 'recovery' ? 'Check your email to reset' : 'Verify your email';
+      const isRecovery = state.otpType === 'recovery';
+      cardTitle.textContent = isRecovery ? 'Check your email to reset' : 'Verify your email';
       googleBtn.style.display = 'none';
       orDivider.style.display = 'none';
       tabsWrap.style.display = 'none';
       otpView.style.display = 'flex';
-      document.getElementById('otp-email-display').textContent = state.pendingEmail || 'your email';
-      document.getElementById('otp-code').value = '';
-      document.getElementById('otp-code').focus();
+      const titleEl = document.getElementById('otp-instruction-title');
+      if (titleEl) {
+        titleEl.textContent = isRecovery ? 'Click the Reset Password link' : 'Click the confirmation link';
+      }
+      const emailEl = document.getElementById('otp-email-display');
+      if (emailEl) emailEl.textContent = state.pendingEmail || 'your email';
+      const otpInput = document.getElementById('otp-code');
+      if (otpInput) otpInput.value = '';
+      const fallbackDetails = document.getElementById('otp-manual-fallback');
+      if (fallbackDetails) fallbackDetails.open = false;
     } else if (mode === 'update-password') {
       cardTitle.textContent = 'Set a new password';
       googleBtn.style.display = 'none';
       orDivider.style.display = 'none';
       tabsWrap.style.display = 'none';
       updatePwdView.style.display = 'flex';
-      document.getElementById('new-password').value = '';
+      const newPwdEl = document.getElementById('new-password');
+      const confirmPwdEl = document.getElementById('confirm-new-password');
+      if (newPwdEl) newPwdEl.value = '';
+      if (confirmPwdEl) confirmPwdEl.value = '';
+      if (newPwdEl) newPwdEl.focus();
     }
   }
 
@@ -531,7 +582,7 @@
     try {
       if (!email) {
         btn.disabled = false;
-        btn.textContent = 'Verify Code & Continue';
+        btn.textContent = 'Verify & Continue';
         switchAuthMode('signin');
         toast('Enter your email address first', 'error');
         return;
@@ -541,14 +592,48 @@
         state.isPasswordRecovery = true;
       }
 
-      const { data, error } = await AuthService.verifyOtpPayload({
-        email,
-        token: rawInput,
-        type: verifyType
-      });
+      let data = null;
+      let error = null;
+
+      if (/^https?:\/\//i.test(rawInput)) {
+        try {
+          const parsedUrl = new URL(rawInput);
+          const hashParams = new URLSearchParams(parsedUrl.hash.replace(/^#/, ''));
+          const searchParams = parsedUrl.searchParams;
+          const accessToken = hashParams.get('access_token');
+          const refreshToken = hashParams.get('refresh_token');
+          const tokenHash = searchParams.get('token_hash') || hashParams.get('token_hash');
+          const tokenParam = searchParams.get('token') || hashParams.get('token');
+
+          if (accessToken && refreshToken) {
+            ({ data, error } = await AuthService.setSessionTokens(accessToken, refreshToken));
+          } else if (tokenHash) {
+            ({ data, error } = await AuthService.verifyOtpPayload({
+              token_hash: tokenHash,
+              type: verifyType
+            }));
+          } else if (tokenParam) {
+            ({ data, error } = await AuthService.verifyOtpPayload({
+              email,
+              token: tokenParam,
+              type: verifyType
+            }));
+          } else {
+            error = { message: 'Could not read verification token from that link. Please click the link directly in your email.' };
+          }
+        } catch (_urlErr) {
+          error = { message: 'Invalid link format. Please click the link directly in your email.' };
+        }
+      } else {
+        ({ data, error } = await AuthService.verifyOtpPayload({
+          email,
+          token: rawInput,
+          type: verifyType
+        }));
+      }
 
       btn.disabled = false;
-      btn.textContent = 'Verify Code & Continue';
+      btn.textContent = 'Verify & Continue';
 
       if (error) {
         const friendly = AuthService.formatAuthError(error, verifyType);
@@ -576,7 +661,7 @@
       }
     } catch (err) {
       btn.disabled = false;
-      btn.textContent = 'Verify Code & Continue';
+      btn.textContent = 'Verify & Continue';
       const friendly = AuthService.formatAuthError(err, verifyType);
       showAuthBanner(friendly, 'error');
     }
@@ -632,11 +717,23 @@
     const state = AttendX.State;
 
     if (!Supabase.isConfigured()) return;
-    const newPass = document.getElementById('new-password').value;
+    const newPassEl = document.getElementById('new-password');
+    const confirmPassEl = document.getElementById('confirm-new-password');
+    const newPass = newPassEl ? newPassEl.value : '';
+    const confirmPass = confirmPassEl ? confirmPassEl.value : '';
+
     const pwdErr = AuthService.validatePasswordPolicy(newPass);
     if (pwdErr) {
       showAuthBanner(pwdErr, 'error');
       toast(pwdErr, 'error');
+      if (newPassEl) newPassEl.focus();
+      return;
+    }
+
+    if (newPass !== confirmPass) {
+      showAuthBanner('Passwords do not match. Please re-enter both fields.', 'error');
+      toast('Passwords do not match.', 'error');
+      if (confirmPassEl) confirmPassEl.focus();
       return;
     }
 
@@ -654,13 +751,21 @@
         return;
       }
 
-      state.isPasswordRecovery = false;
+      if (AttendX.App?.clearPasswordRecoveryState) {
+        AttendX.App.clearPasswordRecoveryState();
+      } else {
+        state.isPasswordRecovery = false;
+      }
+
+      if (newPassEl) newPassEl.value = '';
+      if (confirmPassEl) confirmPassEl.value = '';
+
       SecurityConfig.clearSessionRole();
       if (data?.user) {
         state.user = AuthService.extractUserFromSession({ user: data.user });
       }
       switchAuthMode('signin');
-      toast('Password updated & logged in!', 'success');
+      toast('Password updated successfully!', 'success');
       AttendX.App.afterLogin();
     } catch (err) {
       const friendly = AuthService.formatAuthError(err, 'update-password');
@@ -669,6 +774,19 @@
     } finally {
       btn.disabled = false;
       btn.textContent = 'Update Password';
+    }
+  }
+
+  async function cancelPasswordRecovery() {
+    if (AttendX.App?.clearPasswordRecoveryState) {
+      AttendX.App.clearPasswordRecoveryState();
+    } else {
+      AttendX.State.isPasswordRecovery = false;
+    }
+    if (AttendX.App?.logout) {
+      await AttendX.App.logout();
+    } else {
+      switchAuthMode('signin');
     }
   }
 
@@ -689,6 +807,7 @@
   global.verifyEmailOtp = verifyEmailOtp;
   global.resendVerificationEmail = resendVerificationEmail;
   global.submitNewPassword = submitNewPassword;
+  global.cancelPasswordRecovery = cancelPasswordRecovery;
   global.loginGoogle = loginGoogle;
 
   AttendX.Pages.SignIn = {
@@ -699,6 +818,7 @@
     verifyEmailOtp,
     resendVerificationEmail,
     submitNewPassword,
+    cancelPasswordRecovery,
     loginGoogle
   };
 })(window);
