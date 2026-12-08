@@ -83,12 +83,15 @@
 
   function extractUserFromSession(session) {
     if (!session || !session.user) return null;
-    const rawName =
+    const metaName = String(
       session.user.user_metadata?.full_name ||
-      session.user.email?.split('@')[0] ||
-      'Coordinator';
+      session.user.user_metadata?.name ||
+      ''
+    ).trim();
+    const rawName = metaName || session.user.email?.split('@')[0] || 'User';
     return {
       name: String(rawName).trim().slice(0, 60),
+      hasCustomName: Boolean(metaName),
       email: session.user.email || '',
       id: session.user.id
     };
@@ -99,11 +102,18 @@
     return client.auth.signInWithPassword({ email, password });
   }
 
-  async function signUp(email, password) {
+  async function signUp(email, password, fullName = '') {
     const client = AttendX.Backend.Supabase.getClient();
     const redirectUrl = getRedirectUrl();
-    const opts = redirectUrl ? { options: { emailRedirectTo: redirectUrl } } : {};
-    return client.auth.signUp({ email, password, ...opts });
+    const cleanName = String(fullName || '').trim().slice(0, 60);
+    const options = {};
+    if (redirectUrl) options.emailRedirectTo = redirectUrl;
+    if (cleanName) options.data = { full_name: cleanName };
+    return client.auth.signUp({
+      email,
+      password,
+      ...(Object.keys(options).length ? { options } : {})
+    });
   }
 
   async function resetPasswordForEmail(email) {
@@ -140,6 +150,12 @@
     return client.auth.updateUser({ password: newPassword });
   }
 
+  async function updateDisplayName(fullName) {
+    const client = AttendX.Backend.Supabase.getClient();
+    const cleanName = String(fullName || '').trim().slice(0, 60);
+    return client.auth.updateUser({ data: { full_name: cleanName } });
+  }
+
   async function signInWithGoogle() {
     const client = AttendX.Backend.Supabase.getClient();
     const redirectUrl = getRedirectUrl();
@@ -169,6 +185,7 @@
     verifyOtpPayload,
     setSessionTokens,
     updatePassword,
+    updateDisplayName,
     signInWithGoogle,
     signOut
   };

@@ -5,6 +5,7 @@
   let sidebarCollapsedDesktop = false;
   let sidebarOpenMobile = false;
   let profileMenuOpen = false;
+  let helpMenuOpen = false;
   let profileListenersBound = false;
 
   function getUserInitials(name) {
@@ -15,6 +16,193 @@
       return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
     }
     return clean.slice(0, 2).toUpperCase();
+  }
+
+  function getContextualHelpData() {
+    const activeId = document.querySelector('.screen.active')?.id || 'screen-login';
+    const attTab = AttendX.State?.activeAttendanceTab || 'entry';
+    const authMode = AttendX.State?.authMode || 'signin';
+
+    if (activeId === 'screen-login') {
+      if (authMode === 'signup') {
+        return {
+          title: 'Create Account',
+          tips: [
+            'Enter your full name, email, and a password (8+ chars with letters & digits).',
+            'Click the confirmation link sent to your inbox to activate your account.'
+          ]
+        };
+      }
+      if (authMode === 'reset' || authMode === 'otp' || authMode === 'update-password') {
+        return {
+          title: 'Password Reset',
+          tips: [
+            'Enter your registered email to receive a Reset Password link.',
+            'Click the link in your email to set a new password and sign in.'
+          ]
+        };
+      }
+      return {
+        title: 'Sign In',
+        tips: [
+          'Use Continue with Google for instant access, or sign in with email & password.',
+          'New here? Switch to Sign Up or use Forgot password? if you need a reset.'
+        ]
+      };
+    }
+
+    if (activeId === 'screen-role') {
+      return {
+        title: 'Portal Menu',
+        tips: [
+          'Choose Coordinator / Staff to create events, mark attendance, and export ZIPs.',
+          'Choose Student Portal to view active events and verify your attendance.'
+        ]
+      };
+    }
+
+    if (activeId === 'screen-menu') {
+      return {
+        title: 'Coordinator Hub',
+        tips: [
+          'Click + Create Event to start a new session with a join code and password.',
+          'Select any active event below to resume check-ins or export reports.'
+        ]
+      };
+    }
+
+    if (activeId === 'screen-create' || activeId === 'screen-event-created') {
+      return {
+        title: 'Create Event',
+        tips: [
+          'Set your event schedule in IST and choose a coordinator password.',
+          'Share the generated Event ID with students and keep the password for staff.'
+        ]
+      };
+    }
+
+    if (activeId === 'screen-join') {
+      return {
+        title: 'Join Event',
+        tips: [
+          'Pick an active event from the list or enter its Event ID.',
+          'Enter the event password to unlock live attendance marking and exports.'
+        ]
+      };
+    }
+
+    if (activeId === 'screen-student-events') {
+      return {
+        title: 'Student Portal',
+        tips: [
+          'Select any active campus event to check your attendance status.',
+          'Student view is read-only—search your roll number to confirm check-in.'
+        ]
+      };
+    }
+
+    if (activeId === 'screen-closed-events') {
+      return {
+        title: 'Closed Events',
+        tips: [
+          'Events past their end time move here automatically and lock new check-ins.',
+          'Click Export ZIP on any card to download branch-wise Excel sheets, or click a card to view records.'
+        ]
+      };
+    }
+
+    if (activeId === 'screen-about') {
+      return {
+        title: 'Contact & About',
+        tips: [
+          'Review app details and data privacy information for BEC campus events.',
+          'Use Report Issue or Feedback to message the AttendXBEC team directly.'
+        ]
+      };
+    }
+
+    if (activeId === 'screen-attendance') {
+      if (attTab === 'list') {
+        return {
+          title: 'View Attendance List',
+          tips: [
+            'Search by roll number or filter by All, Attended, or Pre-reg.',
+            'Coordinators can select entries to promote or delete records.'
+          ]
+        };
+      }
+      if (attTab === 'export') {
+        return {
+          title: 'Export & Management',
+          tips: [
+            'Download Attendance Folder (.zip) bundles separate Excel files per BEC branch.',
+            'Manage event password or discard the event from the controls below.'
+          ]
+        };
+      }
+      return {
+        title: 'Mark Attendance',
+        tips: [
+          'Pick a year prefix and enter roll numbers—pre-registered students promote automatically.',
+          'Upload a Google Forms .xlsx or .csv file below to bulk-import pre-registrations.'
+        ]
+      };
+    }
+
+    return {
+      title: 'AttendXBEC Help',
+      tips: ['Use the left sidebar to switch portals, manage events, or export reports.']
+    };
+  }
+
+  function closeHelpPopover() {
+    helpMenuOpen = false;
+    ['auth-help-popover', 'workspace-help-popover'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    });
+    ['btn-auth-help', 'btn-workspace-help'].forEach(id => {
+      const btn = document.getElementById(id);
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  function toggleHelpPopover(scope, evt) {
+    if (evt && typeof evt.stopPropagation === 'function') {
+      evt.stopPropagation();
+    }
+    closeProfileMenu();
+
+    const popId = scope === 'auth' ? 'auth-help-popover' : 'workspace-help-popover';
+    const btnId = scope === 'auth' ? 'btn-auth-help' : 'btn-workspace-help';
+    const pop = document.getElementById(popId);
+    const btn = document.getElementById(btnId);
+    if (!pop) return;
+
+    const wasOpen = !pop.classList.contains('hidden');
+    closeHelpPopover();
+    if (wasOpen) return;
+
+    const help = getContextualHelpData();
+    const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    pop.innerHTML = `
+      <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-light-outline-variant">
+        <div class="flex items-center gap-1.5 text-light-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help</span>
+          <span class="font-title text-title-sm text-light-on-surface">${esc(help.title)}</span>
+        </div>
+        <button type="button" onclick="closeHelpPopover()" aria-label="Close help" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:bg-light-surface-container cursor-pointer">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <ul class="flex flex-col gap-1.5 pl-4 list-disc font-body text-body-sm text-light-on-surface-variant leading-snug">
+        ${help.tips.map(t => `<li>${esc(t)}</li>`).join('')}
+      </ul>
+    `;
+
+    pop.classList.remove('hidden');
+    helpMenuOpen = true;
+    if (btn) btn.setAttribute('aria-expanded', 'true');
   }
 
   function closeProfileMenu() {
@@ -29,6 +217,7 @@
     if (evt && typeof evt.stopPropagation === 'function') {
       evt.stopPropagation();
     }
+    closeHelpPopover();
     profileMenuOpen = !profileMenuOpen;
     const menu = document.getElementById('profile-dropdown-menu');
     const trigger = document.getElementById('header-user-pill');
@@ -45,16 +234,27 @@
     profileListenersBound = true;
 
     document.addEventListener('click', e => {
-      if (!profileMenuOpen) return;
-      const wrap = document.getElementById('header-profile-wrap');
-      if (wrap && !wrap.contains(e.target)) {
-        closeProfileMenu();
+      if (profileMenuOpen) {
+        const wrap = document.getElementById('header-profile-wrap');
+        if (wrap && !wrap.contains(e.target)) {
+          closeProfileMenu();
+        }
+      }
+      if (helpMenuOpen) {
+        const authHelpWrap = document.getElementById('auth-help-wrap');
+        const wsHelpWrap = document.getElementById('workspace-help-wrap');
+        const insideAuth = authHelpWrap && authHelpWrap.contains(e.target);
+        const insideWs = wsHelpWrap && wsHelpWrap.contains(e.target);
+        if (!insideAuth && !insideWs) {
+          closeHelpPopover();
+        }
       }
     });
 
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && profileMenuOpen) {
-        closeProfileMenu();
+      if (e.key === 'Escape') {
+        if (profileMenuOpen) closeProfileMenu();
+        if (helpMenuOpen) closeHelpPopover();
       }
     });
   }
@@ -73,14 +273,25 @@
           </div>
           <span class="font-headline text-title-lg text-light-on-surface">AttendX</span>
         </div>
-        <button
-          type="button"
-          onclick="AttendX.Components.Toast.toast('Sign in with Google or your campus email to access AttendX.', 'info')"
-          class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[44px] rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
-        >
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help</span>
-          <span class="font-label text-label-md">Help</span>
-        </button>
+        <div id="auth-help-wrap" class="relative">
+          <button
+            type="button"
+            id="btn-auth-help"
+            onclick="toggleHelpPopover('auth', event)"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[44px] rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
+          >
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help</span>
+            <span class="font-label text-label-md">Help</span>
+          </button>
+          <div
+            id="auth-help-popover"
+            role="dialog"
+            aria-label="Page help"
+            class="hidden absolute right-0 mt-2 w-72 sm:w-80 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-card p-gutter-md z-[320] animate-slide-in"
+          ></div>
+        </div>
       </header>
 
       <!-- Workspace Persistent Top App Bar -->
@@ -124,14 +335,25 @@
             <span class="font-label text-label-md hidden sm:inline">Switch Role</span>
           </button>
 
-          <button
-            type="button"
-            onclick="AttendX.Components.Toast.toast('Use the left menu to switch portals, create events, or track attendance.', 'info')"
-            aria-label="Help"
-            class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
-          >
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
-          </button>
+          <div id="workspace-help-wrap" class="relative">
+            <button
+              type="button"
+              id="btn-workspace-help"
+              onclick="toggleHelpPopover('workspace', event)"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-label="Page help"
+              class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer"
+            >
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+            </button>
+            <div
+              id="workspace-help-popover"
+              role="dialog"
+              aria-label="Page help"
+              class="hidden absolute right-0 mt-2 w-72 sm:w-80 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-card p-gutter-md z-[320] animate-slide-in"
+            ></div>
+          </div>
 
           <!-- Profile Trigger + Dropdown Menu -->
           <div id="header-profile-wrap" class="relative">
@@ -182,6 +404,16 @@
               <button
                 type="button"
                 role="menuitem"
+                onclick="closeProfileMenu(); openDisplayNameModal();"
+                class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded-full text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer"
+              >
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit</span>
+                <span>Edit Name</span>
+              </button>
+
+              <button
+                type="button"
+                role="menuitem"
                 onclick="closeProfileMenu(); logout();"
                 class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded-full text-light-error hover:bg-light-error-container/60 font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer"
               >
@@ -214,7 +446,7 @@
         <aside
           id="app-sidebar"
           aria-label="Primary sidebar"
-          class="w-64 lg:w-60 shrink-0 px-gutter-md py-gutter-lg flex flex-col bg-light-surface-container-low h-[100dvh] lg:h-[calc(100vh-4rem)] overflow-y-auto lg:sticky lg:top-16 border-r border-light-outline-variant lg:border-r-0 transition-transform duration-surface-enter ease-surface-enter"
+          class="w-64 lg:w-60 shrink-0 px-gutter-md py-gutter-lg flex flex-col bg-light-surface-container-low h-[100dvh] lg:h-full overflow-y-auto border-r border-light-outline-variant lg:border-r-0 transition-transform duration-surface-enter ease-surface-enter"
         >
           <div class="flex flex-col gap-gutter-md">
             <div class="flex items-center justify-between px-gutter-sm lg:hidden">
@@ -455,6 +687,7 @@
 
   function updateHeaderRoleBadge(activeScreenId) {
     closeProfileMenu();
+    closeHelpPopover();
 
     const authHeader = document.getElementById('auth-header');
     const workspaceHeader = document.getElementById('workspace-header');
@@ -502,11 +735,26 @@
       }
     }
 
+    const workspaceShell = document.getElementById('app-workspace-shell');
+    if (isWorkspace) {
+      document.body.className =
+        'bg-light-surface-container-low text-light-on-surface font-body antialiased h-[100dvh] overflow-hidden flex flex-col';
+      if (workspaceShell) {
+        workspaceShell.className = 'relative z-[1] flex-1 flex min-h-0 overflow-hidden';
+      }
+    } else {
+      document.body.className =
+        'bg-light-surface-container-low text-light-on-surface font-body antialiased min-h-screen overflow-x-hidden flex flex-col';
+      if (workspaceShell) {
+        workspaceShell.className = 'relative z-[1] flex-1 flex min-h-0';
+      }
+    }
+
     if (appMain && canvasWrap) {
       if (isWorkspace) {
-        appMain.className = 'flex-1 flex flex-col min-w-0 px-gutter-sm pb-gutter-md lg:pl-0 lg:pr-gutter-lg lg:pb-gutter-lg';
+        appMain.className = 'flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden px-gutter-sm pb-gutter-md lg:pl-0 lg:pr-gutter-lg lg:pb-gutter-lg';
         canvasWrap.className =
-          'flex-1 flex flex-col min-h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md sm:p-gutter-lg lg:p-gutter-xl';
+          'flex-1 flex flex-col min-h-0 overflow-y-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md sm:p-gutter-lg lg:p-gutter-xl';
       } else {
         appMain.className = 'flex-1 flex flex-col min-w-0';
         canvasWrap.className = 'flex-1 flex flex-col min-h-full';
@@ -577,6 +825,8 @@
   global.navigateFromSidebar = navigateFromSidebar;
   global.toggleProfileMenu = toggleProfileMenu;
   global.closeProfileMenu = closeProfileMenu;
+  global.toggleHelpPopover = toggleHelpPopover;
+  global.closeHelpPopover = closeHelpPopover;
 
   AttendX.Components.Header = {
     renderHeader,
@@ -584,6 +834,8 @@
     toggleWorkspaceSidebar,
     closeMobileSidebar,
     toggleProfileMenu,
-    closeProfileMenu
+    closeProfileMenu,
+    toggleHelpPopover,
+    closeHelpPopover
   };
 })(window);

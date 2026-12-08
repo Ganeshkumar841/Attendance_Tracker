@@ -67,6 +67,22 @@
             <div id="auth-status-banner" class="hidden py-gutter-sm px-gutter-md rounded-md font-body text-body-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface"></div>
 
             <div id="auth-view-credentials" class="flex flex-col gap-gutter-md">
+              <div id="field-signup-name" class="hidden flex-col gap-gutter-xs w-full">
+                <label for="signup-name" class="font-label text-label-md text-light-on-surface">Full Name</label>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">person</span>
+                  <input
+                    type="text"
+                    id="signup-name"
+                    maxlength="60"
+                    placeholder="e.g., Kumar Basa"
+                    autocomplete="name"
+                    onkeydown="if(event.key==='Enter') document.getElementById('login-email')?.focus()"
+                    class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant pl-10 pr-gutter-md py-gutter-sm min-h-11 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change"
+                  >
+                </div>
+              </div>
+
               <div id="field-login-email" class="flex flex-col gap-gutter-xs w-full">
                 <label for="login-email" class="font-label text-label-md text-light-on-surface">Email Address</label>
                 <div class="relative flex items-center">
@@ -158,29 +174,6 @@
                   Resend Email
                 </button>
 
-                <details id="otp-manual-fallback" class="rounded-md border border-light-outline-variant/80 px-gutter-md py-2 bg-light-surface-container-low/50">
-                  <summary class="font-label text-label-md text-light-on-surface-variant cursor-pointer select-none">
-                    Have a verification code or copied link?
-                  </summary>
-                  <div class="flex flex-col gap-gutter-sm pt-gutter-sm">
-                    <input
-                      type="text"
-                      id="otp-code"
-                      placeholder="Enter 6-digit code or paste email link..."
-                      onkeydown="if(event.key==='Enter') verifyEmailOtp()"
-                      class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm min-h-11 font-mono text-mono-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change"
-                    >
-                    <button
-                      type="button"
-                      id="btn-verify-otp"
-                      onclick="verifyEmailOtp()"
-                      class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary-hover font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer disabled:opacity-60 disabled:pointer-events-none"
-                    >
-                      Verify &amp; Continue
-                    </button>
-                  </div>
-                </details>
-
                 <button
                   type="button"
                   onclick="switchAuthMode('signin')"
@@ -263,6 +256,21 @@
     `;
   }
 
+  function clearAuthFormFields() {
+    ['signup-name', 'login-email', 'login-password', 'new-password', 'confirm-new-password'].forEach(fid => {
+      const el = document.getElementById(fid);
+      if (el) el.value = '';
+    });
+    ['login-password', 'new-password', 'confirm-new-password'].forEach(fid => {
+      const el = document.getElementById(fid);
+      if (el && el.type !== 'password') {
+        el.type = 'password';
+        const btn = el.parentElement?.querySelector('button[aria-label*="password"] .material-symbols-outlined');
+        if (btn) btn.textContent = 'visibility';
+      }
+    });
+  }
+
   function showAuthBanner(msg, type = 'info') {
     const banner = document.getElementById('auth-status-banner');
     if (!banner) return;
@@ -296,6 +304,7 @@
     const credView = document.getElementById('auth-view-credentials');
     const otpView = document.getElementById('auth-view-otp');
     const updatePwdView = document.getElementById('auth-view-update-pwd');
+    const nameField = document.getElementById('field-signup-name');
     const pwdField = document.getElementById('field-login-password');
     const forgotLink = document.getElementById('forgot-pwd-link');
     const submitBtn = document.getElementById('auth-submit-btn');
@@ -325,6 +334,7 @@
       tabSignup.className = inactiveTabClass;
       tabSignup.setAttribute('aria-selected', 'false');
       credView.style.display = 'flex';
+      if (nameField) nameField.style.display = 'none';
       pwdField.style.display = 'flex';
       forgotLink.style.display = 'inline';
       resetBackWrap.style.display = 'none';
@@ -339,6 +349,7 @@
       tabSignup.className = activeTabClass;
       tabSignup.setAttribute('aria-selected', 'true');
       credView.style.display = 'flex';
+      if (nameField) nameField.style.display = 'flex';
       pwdField.style.display = 'flex';
       forgotLink.style.display = 'none';
       resetBackWrap.style.display = 'none';
@@ -349,6 +360,7 @@
       orDivider.style.display = 'none';
       tabsWrap.style.display = 'none';
       credView.style.display = 'flex';
+      if (nameField) nameField.style.display = 'none';
       pwdField.style.display = 'none';
       resetBackWrap.style.display = 'block';
       submitBtn.textContent = 'Send Reset Email';
@@ -365,10 +377,7 @@
       }
       const emailEl = document.getElementById('otp-email-display');
       if (emailEl) emailEl.textContent = state.pendingEmail || 'your email';
-      const otpInput = document.getElementById('otp-code');
-      if (otpInput) otpInput.value = '';
-      const fallbackDetails = document.getElementById('otp-manual-fallback');
-      if (fallbackDetails) fallbackDetails.open = false;
+
     } else if (mode === 'update-password') {
       cardTitle.textContent = 'Set a new password';
       googleBtn.style.display = 'none';
@@ -453,8 +462,18 @@
       submitBtn.textContent = 'Creating Account...';
       showAuthBanner('');
 
+      const signupName = (document.getElementById('signup-name')?.value || '').trim();
+      if (!signupName || signupName.length < 2) {
+        showAuthBanner('Please enter your full name.', 'error');
+        toast('Please enter your full name.', 'error');
+        document.getElementById('signup-name')?.focus();
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Create Account';
+        return;
+      }
+
       try {
-        const { data, error } = await AuthService.signUp(email, pass);
+        const { data, error } = await AuthService.signUp(email, pass, signupName);
 
         if (error) {
           const friendly = AuthService.formatAuthError(error, 'signup');
@@ -558,114 +577,7 @@
     }
   }
 
-  async function verifyEmailOtp() {
-    const { Supabase, AuthService, SecurityConfig } = AttendX.Backend;
-    const { toast } = AttendX.Components.Toast;
-    const state = AttendX.State;
-
-    if (!Supabase.isConfigured()) return;
-    const rawInput = document.getElementById('otp-code').value.trim();
-    const email = state.pendingEmail || document.getElementById('login-email').value.trim();
-
-    if (!rawInput) {
-      toast('Paste the link from your email or enter the verification code', 'error');
-      return;
-    }
-
-    const btn = document.getElementById('btn-verify-otp');
-    btn.disabled = true;
-    btn.textContent = 'Verifying...';
-    showAuthBanner('');
-
-    const verifyType = state.otpType === 'recovery' ? 'recovery' : 'signup';
-
-    try {
-      if (!email) {
-        btn.disabled = false;
-        btn.textContent = 'Verify & Continue';
-        switchAuthMode('signin');
-        toast('Enter your email address first', 'error');
-        return;
-      }
-
-      if (verifyType === 'recovery') {
-        state.isPasswordRecovery = true;
-      }
-
-      let data = null;
-      let error = null;
-
-      if (/^https?:\/\//i.test(rawInput)) {
-        try {
-          const parsedUrl = new URL(rawInput);
-          const hashParams = new URLSearchParams(parsedUrl.hash.replace(/^#/, ''));
-          const searchParams = parsedUrl.searchParams;
-          const accessToken = hashParams.get('access_token');
-          const refreshToken = hashParams.get('refresh_token');
-          const tokenHash = searchParams.get('token_hash') || hashParams.get('token_hash');
-          const tokenParam = searchParams.get('token') || hashParams.get('token');
-
-          if (accessToken && refreshToken) {
-            ({ data, error } = await AuthService.setSessionTokens(accessToken, refreshToken));
-          } else if (tokenHash) {
-            ({ data, error } = await AuthService.verifyOtpPayload({
-              token_hash: tokenHash,
-              type: verifyType
-            }));
-          } else if (tokenParam) {
-            ({ data, error } = await AuthService.verifyOtpPayload({
-              email,
-              token: tokenParam,
-              type: verifyType
-            }));
-          } else {
-            error = { message: 'Could not read verification token from that link. Please click the link directly in your email.' };
-          }
-        } catch (_urlErr) {
-          error = { message: 'Invalid link format. Please click the link directly in your email.' };
-        }
-      } else {
-        ({ data, error } = await AuthService.verifyOtpPayload({
-          email,
-          token: rawInput,
-          type: verifyType
-        }));
-      }
-
-      btn.disabled = false;
-      btn.textContent = 'Verify & Continue';
-
-      if (error) {
-        const friendly = AuthService.formatAuthError(error, verifyType);
-        showAuthBanner(friendly, 'error');
-        toast(friendly, 'error');
-        return;
-      }
-
-      if (verifyType === 'recovery') {
-        switchAuthMode('update-password');
-        showAuthBanner('Verified! Set your new password below.', 'success');
-        toast('Verified! Enter new password.', 'success');
-        return;
-      }
-
-      if (data?.session) {
-        SecurityConfig.clearSessionRole();
-        state.user = AuthService.extractUserFromSession(data.session);
-        toast('Email verified & logged in!', 'success');
-        AttendX.App.afterLogin();
-      } else {
-        switchAuthMode('signin');
-        showAuthBanner('Email verified! You can now sign in with your password.', 'success');
-        toast('Email verified! Please sign in.', 'success');
-      }
-    } catch (err) {
-      btn.disabled = false;
-      btn.textContent = 'Verify & Continue';
-      const friendly = AuthService.formatAuthError(err, verifyType);
-      showAuthBanner(friendly, 'error');
-    }
-  }
+  async function verifyEmailOtp() {}
 
   async function resendVerificationEmail() {
     const { Supabase, AuthService } = AttendX.Backend;
@@ -764,7 +676,11 @@
       if (data?.user) {
         state.user = AuthService.extractUserFromSession({ user: data.user });
       }
+      clearAuthFormFields();
       switchAuthMode('signin');
+      if (AttendX.App?.broadcastPasswordUpdatedSignal) {
+        AttendX.App.broadcastPasswordUpdatedSignal();
+      }
       toast('Password updated successfully!', 'success');
       AttendX.App.afterLogin();
     } catch (err) {
@@ -812,6 +728,7 @@
 
   AttendX.Pages.SignIn = {
     renderSignInPage,
+    clearAuthFormFields,
     showAuthBanner,
     switchAuthMode,
     loginEmail,

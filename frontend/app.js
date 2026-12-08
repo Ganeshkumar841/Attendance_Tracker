@@ -5,6 +5,8 @@
   const ACTIVE_EVENT_KEY = 'attendx_active_event_v2';
   const SIGNOUT_SIGNAL_KEY = 'attendx_signout_signal_v2';
   const PASSWORD_RECOVERY_KEY = 'attendx_pwd_recovery_v1';
+  const PASSWORD_UPDATED_SIGNAL_KEY = 'attendx_pwd_updated_signal_v1';
+  const NAME_PROMPT_DISMISSED_KEY = 'attendx_name_prompt_dismissed_v1';
 
   let signoutChannel = null;
   let isHandlingPopState = false;
@@ -277,6 +279,8 @@
       target.classList.remove('hidden');
       target.classList.add('flex', 'active');
     }
+    const canvasWrapEl = document.getElementById('app-canvas-wrap');
+    if (canvasWrapEl) canvasWrapEl.scrollTop = 0;
 
     if (AttendX.Components?.Header?.updateHeaderRoleBadge) {
       AttendX.Components.Header.updateHeaderRoleBadge(id);
@@ -394,6 +398,10 @@
     if (!state.user) return;
 
     cacheUserSession(state.user);
+    if (AttendX.Pages?.SignIn?.clearAuthFormFields) {
+      AttendX.Pages.SignIn.clearAuthFormFields();
+    }
+    maybePromptDisplayName();
 
     const nameEl = document.getElementById('user-name');
     if (nameEl) {
@@ -472,10 +480,119 @@
     state.pendingBulkDelete = false;
     clearPasswordRecoveryState();
 
+    if (AttendX.Pages?.SignIn?.clearAuthFormFields) {
+      AttendX.Pages.SignIn.clearAuthFormFields();
+    }
     if (AttendX.Pages?.SignIn?.switchAuthMode) {
       AttendX.Pages.SignIn.switchAuthMode('signin');
     }
     showScreen('screen-login');
+  }
+
+  function syncUserDisplayNameUI(newName) {
+    const clean = String(newName || 'User').trim();
+    if (AttendX.State.user) {
+      AttendX.State.user.name = clean;
+      AttendX.State.user.hasCustomName = true;
+      cacheUserSession(AttendX.State.user);
+    }
+    const nameEl = document.getElementById('user-name');
+    if (nameEl) nameEl.textContent = clean;
+    const roleNameEl = document.getElementById('role-user-name');
+    if (roleNameEl) roleNameEl.textContent = clean;
+    if (AttendX.Components?.Header?.updateHeaderRoleBadge) {
+      AttendX.Components.Header.updateHeaderRoleBadge();
+    }
+  }
+
+  function openDisplayNameModal() {
+    const input = document.getElementById('display-name-input');
+    if (input) {
+      input.value = AttendX.State?.user?.hasCustomName ? (AttendX.State.user.name || '') : '';
+    }
+    AttendX.Components.Modals.openModal('modal-display-name');
+  }
+
+  function dismissDisplayNameModal() {
+    try {
+      const uid = AttendX.State?.user?.id;
+      if (uid) sessionStorage.setItem(NAME_PROMPT_DISMISSED_KEY + '_' + uid, '1');
+    } catch (_e) {}
+    AttendX.Components.Modals.closeModal('modal-display-name');
+  }
+
+  function maybePromptDisplayName() {
+    const user = AttendX.State?.user;
+    if (!user || user.hasCustomName || isPasswordRecoveryActive()) return;
+    try {
+      if (sessionStorage.getItem(NAME_PROMPT_DISMISSED_KEY + '_' + user.id) === '1') return;
+    } catch (_e) {}
+    setTimeout(() => {
+      if (AttendX.State?.user && !AttendX.State.user.hasCustomName && !isPasswordRecoveryActive()) {
+        openDisplayNameModal();
+      }
+    }, 350);
+  }
+
+  async function saveDisplayName() {
+    const input = document.getElementById('display-name-input');
+    const btn = document.getElementById('btn-save-display-name');
+    const { toast } = AttendX.Components.Toast;
+    const newName = (input?.value || '').trim();
+
+    if (newName.length < 2) {
+      toast('Please enter at least 2 characters for your name.', 'error');
+      if (input) input.focus();
+      return;
+    }
+
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+    }
+
+    try {
+      const { error } = await AttendX.Backend.AuthService.updateDisplayName(newName);
+      if (error) {
+        toast('Could not update display name right now. Please try again.', 'error');
+        return;
+      }
+      syncUserDisplayNameUI(newName);
+      AttendX.Components.Modals.closeModal('modal-display-name');
+      toast(`Display name updated to ${newName}.`, 'success');
+    } catch (_e) {
+      toast('Network error while saving name. Please try again.', 'error');
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = 'Save Name';
+      }
+    }
+  }
+
+  function broadcastPasswordUpdatedSignal() {
+    try {
+      if (signoutChannel) {
+        signoutChannel.postMessage({ type: 'PASSWORD_UPDATED', ts: Date.now() });
+      }
+    } catch (_e) {}
+    try {
+      localStorage.setItem(PASSWORD_UPDATED_SIGNAL_KEY, String(Date.now()));
+    } catch (_e) {}
+  }
+
+  async function handleCrossTabPasswordUpdated() {
+    clearPasswordRecoveryState();
+    const client = AttendX.Backend.Supabase.getClient();
+    if (!client) return;
+    try {
+      const { data: { session } } = await client.auth.getSession();
+      if (session) {
+        AttendX.State.user = AttendX.Backend.AuthService.extractUserFromSession(session);
+        AttendX.Components.Toast.toast('Password updated — signed in!', 'success');
+        afterLogin(false);
+      }
+    } catch (_e) {}
   }
 
   function broadcastSignOutSignal() {
@@ -508,6 +625,8 @@
         signoutChannel.onmessage = evt => {
           if (evt?.data?.type === 'SIGN_OUT') {
             handleSignedOutCleanup();
+          } else if (evt?.data?.type === 'PASSWORD_UPDATED') {
+            handleCrossTabPasswordUpdated();
           }
         };
       } catch (_e) {}
@@ -517,6 +636,8 @@
       global.addEventListener('storage', e => {
         if (e.key === SIGNOUT_SIGNAL_KEY && e.newValue) {
           handleSignedOutCleanup();
+        } else if (e.key === PASSWORD_UPDATED_SIGNAL_KEY && e.newValue) {
+          handleCrossTabPasswordUpdated();
         }
       });
     }
@@ -740,6 +861,9 @@
   global.showScreen = showScreen;
   global.logout = logout;
   global.confirmLogout = confirmLogout;
+  global.openDisplayNameModal = openDisplayNameModal;
+  global.dismissDisplayNameModal = dismissDisplayNameModal;
+  global.saveDisplayName = saveDisplayName;
 
   AttendX.App = {
     showScreen,
@@ -751,6 +875,9 @@
     persistActiveEventSession,
     clearPersistedActiveEvent,
     clearPasswordRecoveryState,
-    isPasswordRecoveryActive
+    isPasswordRecoveryActive,
+    broadcastPasswordUpdatedSignal,
+    openDisplayNameModal,
+    saveDisplayName
   };
 })(window);

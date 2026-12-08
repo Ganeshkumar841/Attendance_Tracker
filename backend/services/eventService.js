@@ -406,37 +406,45 @@
           timeStyle: 'short'
         });
 
-    const subject = `AttendX Event Created: ${eventData.name} (${eventData.id})`;
+    const scheduleSummary =
+      endDateStr && endDateStr !== eventData.date
+        ? `${eventData.date} (${startTime12}) to ${endDateStr} (${endTime12})`
+        : `${eventData.date} · ${startTime12} – ${endTime12}`;
+    const subject = `AttendXBEC — Event Confirmation: ${eventData.name} [${eventData.id}]`;
     const textBody = [
-      `Event ID: ${eventData.id}`,
+      `AttendXBEC · Bapatla Engineering College`,
+      `Official Event Confirmation`,
+      ``,
       `Event Name: ${eventData.name}`,
+      `Event ID: ${eventData.id}`,
       `Event Password: ${resolvedPlainPassword}`,
-      `Start Date: ${eventData.date}`,
-      `End Date: ${endDateStr}`,
-      `Start Time: ${startTime12}`,
-      `End Time: ${endTime12}`,
+      `Schedule: ${scheduleSummary}`,
       `Venue: ${eventData.venue || 'Not specified'}`,
-      `Organization: ${eventData.organization || 'Not specified'}`,
-      `Created On: ${creationDateStr}`,
-      `Creator Email: ${cleanEmail}`
+      `Organization: ${eventData.organization || 'Bapatla Engineering College'}`,
+      `Created On: ${creationDateStr} IST`,
+      ``,
+      `Keep your Event ID and Event Password safe for coordinator check-ins and branch-wise exports.`,
+      `Portal: https://attendxtracker.vercel.app/`
     ].join('\n');
 
     const htmlBody = `
-      <div style="font-family: sans-serif; color: #0f172a; max-width: 520px; margin: 0 auto; padding: 20px; border: 1px solid #cbd5e1; border-radius: 12px;">
-        <h2 style="margin-top: 0; color: #2563eb;">AttendX Event Created</h2>
-        <table style="width: 100%; border-collapse: collapse; margin: 12px 0 0 0; font-size: 14px;">
-          <tr><td style="padding: 6px 0; color: #64748b;">Event ID</td><td style="padding: 6px 0; font-weight: 600; font-family: monospace;">${escapeHtml(eventData.id)}</td></tr>
-          <tr><td style="padding: 6px 0; color: #64748b;">Event Name</td><td style="padding: 6px 0; font-weight: 600;">${escapeHtml(eventData.name)}</td></tr>
-          <tr><td style="padding: 6px 0; color: #64748b;">Event Password</td><td style="padding: 6px 0; font-weight: 600; font-family: monospace;">${escapeHtml(resolvedPlainPassword)}</td></tr>
-          <tr><td style="padding: 6px 0; color: #64748b;">Start Date</td><td style="padding: 6px 0;">${escapeHtml(eventData.date)}</td></tr>
-          <tr><td style="padding: 6px 0; color: #64748b;">End Date</td><td style="padding: 6px 0;">${escapeHtml(endDateStr)}</td></tr>
-          <tr><td style="padding: 6px 0; color: #64748b;">Start Time</td><td style="padding: 6px 0;">${escapeHtml(startTime12)}</td></tr>
-          <tr><td style="padding: 6px 0; color: #64748b;">End Time</td><td style="padding: 6px 0;">${escapeHtml(endTime12)}</td></tr>
-          <tr><td style="padding: 6px 0; color: #64748b;">Venue</td><td style="padding: 6px 0;">${escapeHtml(eventData.venue || 'Not specified')}</td></tr>
-          <tr><td style="padding: 6px 0; color: #64748b;">Organization</td><td style="padding: 6px 0;">${escapeHtml(eventData.organization || 'Not specified')}</td></tr>
-          <tr><td style="padding: 6px 0; color: #64748b;">Created On</td><td style="padding: 6px 0;">${escapeHtml(creationDateStr)}</td></tr>
-          <tr><td style="padding: 6px 0; color: #64748b;">Creator Email</td><td style="padding: 6px 0;">${escapeHtml(cleanEmail)}</td></tr>
-        </table>
+      <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0F172A; max-width: 560px; margin: 0 auto; border: 1px solid #E2E8F0; border-radius: 12px; overflow: hidden; background: #FFFFFF;">
+        <div style="background: #2563EB; padding: 18px 24px; color: #FFFFFF;">
+          <div style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.9;">AttendXBEC · Bapatla Engineering College</div>
+          <h2 style="margin: 4px 0 0; font-size: 18px; font-weight: 600;">Event Confirmation</h2>
+        </div>
+        <div style="padding: 20px 24px; font-size: 14px; line-height: 1.5;">
+          <p style="margin: 0 0 14px; color: #334155;">Your campus event session is ready on AttendXBEC. Keep the credentials below for coordinator access:</p>
+          <table style="width: 100%; border-collapse: collapse; font-size: 14px; border: 1px solid #E2E8F0; border-radius: 8px;">
+            <tr style="background: #F8FAFC;"><td style="padding: 10px 14px; color: #64748B; border-bottom: 1px solid #E2E8F0; width: 130px;">Event Name</td><td style="padding: 10px 14px; font-weight: 600; border-bottom: 1px solid #E2E8F0;">${escapeHtml(eventData.name)}</td></tr>
+            <tr><td style="padding: 10px 14px; color: #64748B; border-bottom: 1px solid #E2E8F0;">Event ID</td><td style="padding: 10px 14px; font-weight: 700; font-family: monospace; color: #1D4ED8; border-bottom: 1px solid #E2E8F0;">${escapeHtml(eventData.id)}</td></tr>
+            <tr style="background: #F8FAFC;"><td style="padding: 10px 14px; color: #64748B; border-bottom: 1px solid #E2E8F0;">Event Password</td><td style="padding: 10px 14px; font-weight: 700; font-family: monospace; border-bottom: 1px solid #E2E8F0;">${escapeHtml(resolvedPlainPassword)}</td></tr>
+            <tr><td style="padding: 10px 14px; color: #64748B; border-bottom: 1px solid #E2E8F0;">Schedule</td><td style="padding: 10px 14px; border-bottom: 1px solid #E2E8F0;">${escapeHtml(scheduleSummary)}</td></tr>
+            <tr style="background: #F8FAFC;"><td style="padding: 10px 14px; color: #64748B; border-bottom: 1px solid #E2E8F0;">Venue</td><td style="padding: 10px 14px; border-bottom: 1px solid #E2E8F0;">${escapeHtml(eventData.venue || 'Not specified')}</td></tr>
+            <tr><td style="padding: 10px 14px; color: #64748B;">Organization</td><td style="padding: 10px 14px;">${escapeHtml(eventData.organization || 'Bapatla Engineering College')}</td></tr>
+          </table>
+          <p style="margin: 16px 0 0; font-size: 12px; color: #64748B;">Issued ${escapeHtml(creationDateStr)} IST · <a href="https://attendxtracker.vercel.app/" style="color: #2563EB; text-decoration: none;">Open AttendXBEC Portal</a></p>
+        </div>
       </div>
     `;
 
@@ -874,24 +882,38 @@
       }
 
       const storedPassword = String(normalized.password || '');
-      const subject = `AttendX Event Password: ${normalized.name} (${cleanId})`;
+      const issuedAt = new Date().toLocaleString('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        dateStyle: 'medium',
+        timeStyle: 'short'
+      });
+      const subject = `AttendXBEC — Event Access Credentials: ${normalized.name} [${cleanId}]`;
       const textBody = [
-        `Event ID: ${cleanId}`,
-        `Event Name: ${normalized.name}`,
-        `Event Password: ${storedPassword}`,
+        `AttendXBEC · Bapatla Engineering College`,
+        `Event Access Credentials`,
         ``,
-        `To change the password, go to the Export section and use the Change Password option.`
+        `Event Name: ${normalized.name}`,
+        `Event ID: ${cleanId}`,
+        `Event Password: ${storedPassword}`,
+        `Issued: ${issuedAt} IST`,
+        ``,
+        `To update this password, open the event's Export tab and select Change Password.`
       ].join('\n');
 
       const htmlBody = `
-        <div style="font-family: sans-serif; color: #0f172a; max-width: 520px; margin: 0 auto; padding: 20px; border: 1px solid #cbd5e1; border-radius: 12px;">
-          <h2 style="margin-top: 0; color: #2563eb;">AttendX Event Password</h2>
-          <table style="width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px;">
-            <tr><td style="padding: 6px 0; color: #64748b;">Event ID</td><td style="padding: 6px 0; font-weight: 600; font-family: monospace;">${escapeHtml(cleanId)}</td></tr>
-            <tr><td style="padding: 6px 0; color: #64748b;">Event Name</td><td style="padding: 6px 0; font-weight: 600;">${escapeHtml(normalized.name)}</td></tr>
-            <tr><td style="padding: 6px 0; color: #64748b;">Event Password</td><td style="padding: 6px 0; font-weight: 600; font-family: monospace;">${escapeHtml(storedPassword)}</td></tr>
-          </table>
-          <p style="font-size: 13px; color: #64748b; margin-bottom: 0;">To change the password, go to the Export section and use the Change Password option.</p>
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0F172A; max-width: 560px; margin: 0 auto; border: 1px solid #E2E8F0; border-radius: 12px; overflow: hidden; background: #FFFFFF;">
+          <div style="background: #2563EB; padding: 18px 24px; color: #FFFFFF;">
+            <div style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.9;">AttendXBEC · Bapatla Engineering College</div>
+            <h2 style="margin: 4px 0 0; font-size: 18px; font-weight: 600;">Event Access Credentials</h2>
+          </div>
+          <div style="padding: 20px 24px; font-size: 14px; line-height: 1.5;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 14px; border: 1px solid #E2E8F0;">
+              <tr style="background: #F8FAFC;"><td style="padding: 10px 14px; color: #64748B; border-bottom: 1px solid #E2E8F0; width: 130px;">Event Name</td><td style="padding: 10px 14px; font-weight: 600; border-bottom: 1px solid #E2E8F0;">${escapeHtml(normalized.name)}</td></tr>
+              <tr><td style="padding: 10px 14px; color: #64748B; border-bottom: 1px solid #E2E8F0;">Event ID</td><td style="padding: 10px 14px; font-weight: 700; font-family: monospace; color: #1D4ED8; border-bottom: 1px solid #E2E8F0;">${escapeHtml(cleanId)}</td></tr>
+              <tr style="background: #F8FAFC;"><td style="padding: 10px 14px; color: #64748B;">Event Password</td><td style="padding: 10px 14px; font-weight: 700; font-family: monospace;">${escapeHtml(storedPassword)}</td></tr>
+            </table>
+            <p style="margin: 14px 0 0; font-size: 12px; color: #64748B;">To change this password, open the event's Export tab and select Change Password. · Issued ${escapeHtml(issuedAt)} IST</p>
+          </div>
         </div>
       `;
 

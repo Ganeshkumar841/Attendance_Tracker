@@ -637,6 +637,46 @@
     });
   }
 
+  async function exportClosedEventZip(eventId, btnEl, evt) {
+    if (evt && typeof evt.stopPropagation === 'function') {
+      evt.stopPropagation();
+    }
+    const { AttendanceService, EventService } = AttendX.Backend;
+    const { exportBranchWiseExcel } = AttendX.Utils.Exporter;
+    const { toast } = AttendX.Components.Toast;
+
+    const targetEv =
+      (AttendX.State.events || []).find(ev => ev.id === eventId) ||
+      (await EventService.getPublicEventById(eventId)).event;
+
+    if (!targetEv) {
+      toast('Event not found.', 'error');
+      return;
+    }
+
+    const origHtml = btnEl ? btnEl.innerHTML : '';
+    if (btnEl) {
+      btnEl.disabled = true;
+      btnEl.textContent = 'Exporting...';
+    }
+
+    try {
+      const { data, error } = await AttendanceService.fetchByEvent(targetEv.id);
+      if (error) {
+        toast('Could not load attendance records for export.', 'error');
+        return;
+      }
+      await exportBranchWiseExcel(data || [], targetEv, toast);
+    } catch (_e) {
+      toast('Error exporting attendance ZIP.', 'error');
+    } finally {
+      if (btnEl) {
+        btnEl.disabled = false;
+        btnEl.innerHTML = origHtml;
+      }
+    }
+  }
+
   function renderClosedEvents() {
     const container = document.getElementById('closed-events-list');
     const countEl = document.getElementById('closed-events-count');
@@ -665,29 +705,41 @@
         const statusBadge = buildEventStatusBadgeHtml(true);
 
         return `
-          <button
-            type="button"
+          <div
             data-closed-event-id="${safeId}"
+            role="button"
+            tabindex="0"
             class="closed-event-card group w-full text-left bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container-lowest rounded-lg p-gutter-md sm:p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm sm:gap-gutter-md transition-colors duration-state-change ease-state-change cursor-pointer"
           >
-            <div class="flex flex-col gap-1.5 min-w-0">
+            <div class="flex flex-col gap-1.5 min-w-0 flex-1">
               <div class="flex items-center gap-gutter-sm flex-wrap">
                 <h3 class="font-title text-title-md text-light-on-surface break-words">${safeName}</h3>
                 ${statusBadge}
               </div>
               <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums break-words leading-snug">${scheduleStr}${safeVenue}</p>
             </div>
-            <span class="self-start sm:self-center inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary shrink-0">
-              <span class="font-mono text-mono-sm">${safeId}</span>
-            </span>
-          </button>
+            <div class="self-start sm:self-center flex items-center gap-gutter-sm shrink-0">
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary">
+                <span class="font-mono text-mono-sm">${safeId}</span>
+              </span>
+              <button
+                type="button"
+                data-export-closed-id="${safeId}"
+                onclick="exportClosedEventZip('${safeId}', this, event)"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary-hover font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer"
+              >
+                <span class="material-symbols-outlined text-[17px]" aria-hidden="true">download</span>
+                <span>Export ZIP</span>
+              </button>
+            </div>
+          </div>
         `;
       })
       .join('');
 
-    container.querySelectorAll('.closed-event-card').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const evId = btn.getAttribute('data-closed-event-id');
+    container.querySelectorAll('.closed-event-card').forEach(card => {
+      const openCard = () => {
+        const evId = card.getAttribute('data-closed-event-id');
         if (!evId) return;
         const { SecurityConfig } = AttendX.Backend;
         if (SecurityConfig.isCoordinator()) {
@@ -698,6 +750,13 @@
             SecurityConfig.setSessionRole('student', AttendX.State.user.id);
           }
           joinEventAsStudent(evId);
+        }
+      };
+      card.addEventListener('click', openCard);
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openCard();
         }
       });
     });
@@ -1165,6 +1224,7 @@
   global.joinEvent = joinEvent;
   global.joinEventAsStudent = joinEventAsStudent;
   global.quickJoin = quickJoin;
+  global.exportClosedEventZip = exportClosedEventZip;
   global.openForgotEventPasswordModal = openForgotEventPasswordModal;
   global.submitForgotEventPassword = submitForgotEventPassword;
 

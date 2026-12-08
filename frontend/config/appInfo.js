@@ -23,24 +23,27 @@
     // Label shown on the bottom-left sidebar button
     sidebarLabel: 'Contact & About',
 
-    // Small muted line below the sidebar button (leave '' to hide)
-    sidebarFooterText: 'AttendXBEC',
+    // Optional text under the sidebar button (leave '' to keep the sidebar clean)
+    sidebarFooterText: '',
+
+    // Single muted line displayed at the bottom of the Contact & About page (leave '' to hide)
+    pageFooterText: 'AttendXBEC · Bapatla Engineering College',
 
     // Heading shown at the top of the Contact & About page
     pageTitle: 'Contact & About',
 
     // ------------------------------------------------------------------------
-    // ABOUT SUBSECTION
+    // 1. ABOUT SUBSECTION
     // ------------------------------------------------------------------------
     about: {
       title: 'About',
       description:
         'Campus event attendance portal for Bapatla Engineering College (BEC) — built for fast check-ins, pre-registration imports, and branch-wise Excel reporting.',
 
-      // Optional: Fill to display a version badge (e.g., 'v4.0'). Leave '' to hide.
+      // Optional: Fill to display a version badge (e.g., 'v4.2'). Leave '' to hide.
       version: '',
 
-      // Optional: Fill to display a credit line (e.g., 'Built for BEC'). Leave '' to hide.
+      // Optional: Fill to display a credit line. Leave '' to hide.
       builtBy: '',
 
       // Optional: Fill to display feature chips (e.g., ['Live Check-In', 'Excel Export']).
@@ -49,7 +52,15 @@
     },
 
     // ------------------------------------------------------------------------
-    // CONTACT SUBSECTION
+    // 2. DATA & PRIVACY SUBSECTION (leave note as '' to hide)
+    // ------------------------------------------------------------------------
+    privacy: {
+      title: 'Data & Privacy',
+      note: 'Attendance records and pre-registration lists are used solely for Bapatla Engineering College campus event coordination and are exported only by authorized event coordinators.'
+    },
+
+    // ------------------------------------------------------------------------
+    // 3. CONTACT, REPORT & FEEDBACK SUBSECTION
     // ------------------------------------------------------------------------
     contact: {
       title: 'Contact',
@@ -77,14 +88,6 @@
       enableFeedback: true,
       reportIssueLabel: 'Report Issue',
       feedbackLabel: 'Feedback'
-    },
-
-    // ------------------------------------------------------------------------
-    // DATA & PRIVACY NOTE (leave note as '' to hide the entire card)
-    // ------------------------------------------------------------------------
-    privacy: {
-      title: 'Data & Privacy',
-      note: 'Attendance records and pre-registration lists are used solely for Bapatla Engineering College campus event coordination and are exported only by authorized event coordinators.'
     }
   };
 })(window);

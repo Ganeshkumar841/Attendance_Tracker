@@ -274,8 +274,18 @@ Y24AEC424</pre>
           expiredBanner.innerHTML =
             `<strong>Attendance Session Closed (${endDateFormatted} ${endFormatted}):</strong> Taking new attendance is disabled. Only <strong>Delete Participants</strong> and <strong>Export Attendance Data</strong> are available.`;
         } else {
-          expiredBanner.innerHTML =
-            `<strong>Attendance Session Closed (${endDateFormatted} ${endFormatted})</strong>`;
+          expiredBanner.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <span><strong>Attendance Session Closed (${endDateFormatted} ${endFormatted})</strong></span>
+              <button
+                type="button"
+                onclick="exportClosedEventZip('${escapeHtml(ev.id)}', this, event)"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 min-h-[36px] rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary-hover font-label text-label-md transition-colors cursor-pointer"
+              >
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+                <span>Export ZIP</span>
+              </button>
+            </div>`;
         }
       } else {
         expiredBanner.classList.add('hidden');

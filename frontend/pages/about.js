@@ -95,20 +95,21 @@
 
     const builtByHtml = isNonEmpty(about.builtBy)
       ? `
-        <div class="pt-gutter-sm mt-auto border-t border-light-outline-variant/70 font-body text-body-sm text-light-on-surface-variant">
+        <div class="pt-gutter-sm border-t border-light-outline-variant/70 font-body text-body-sm text-light-on-surface-variant">
           ${escapeHtml(about.builtBy.trim())}
         </div>
       `
       : '';
 
+    // 1. About Card
     const aboutCardHtml = hasAboutContent
       ? `
-        <section aria-labelledby="about-card-heading" class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md h-full">
+        <section aria-labelledby="about-card-heading" class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
           <div class="flex items-center gap-gutter-sm">
-            <div class="w-10 h-10 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">info</span>
+            <div class="w-9 h-9 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">info</span>
             </div>
-            <h2 id="about-card-heading" class="font-headline text-title-lg text-light-on-surface">${escapeHtml(about.title || 'About')}</h2>
+            <h2 id="about-card-heading" class="font-headline text-title-md text-light-on-surface">${escapeHtml(about.title || 'About')}</h2>
           </div>
           ${
             isNonEmpty(about.description)
@@ -121,6 +122,22 @@
       `
       : '';
 
+    // 2. Data & Privacy Card
+    const privacyCardHtml = hasPrivacyContent
+      ? `
+        <section aria-labelledby="privacy-card-heading" class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">shield</span>
+            </div>
+            <h2 id="privacy-card-heading" class="font-headline text-title-md text-light-on-surface">${escapeHtml(privacy.title || 'Data & Privacy')}</h2>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant leading-relaxed">${escapeHtml(privacy.note.trim())}</p>
+        </section>
+      `
+      : '';
+
+    // 3. Contact, Report & Feedback Card
     const contactRows = [];
 
     if (isNonEmpty(contact.email)) {
@@ -190,7 +207,7 @@
 
     const supportButtonsHtml = hasSupportButtons
       ? `
-        <div class="flex flex-col sm:flex-row gap-gutter-sm pt-gutter-sm mt-auto border-t border-light-outline-variant/70">
+        <div class="flex flex-col sm:flex-row gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/70">
           ${
             hasReportBtn
               ? `
@@ -225,12 +242,12 @@
 
     const contactCardHtml = hasContactContent
       ? `
-        <section aria-labelledby="contact-card-heading" class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md h-full">
+        <section aria-labelledby="contact-card-heading" class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
           <div class="flex items-center gap-gutter-sm">
-            <div class="w-10 h-10 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">support_agent</span>
+            <div class="w-9 h-9 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">support_agent</span>
             </div>
-            <h2 id="contact-card-heading" class="font-headline text-title-lg text-light-on-surface">${escapeHtml(contact.title || 'Contact')}</h2>
+            <h2 id="contact-card-heading" class="font-headline text-title-md text-light-on-surface">${escapeHtml(contact.title || 'Contact')}</h2>
           </div>
           ${contactRows.length ? `<div class="flex flex-col gap-gutter-sm">${contactRows.join('')}</div>` : ''}
           ${linksHtml}
@@ -239,36 +256,26 @@
       `
       : '';
 
-    const privacyCardHtml = hasPrivacyContent
+    const pageFooterText = (info.pageFooterText || '').trim();
+    const pageFooterHtml = pageFooterText
       ? `
-        <section aria-labelledby="privacy-card-heading" class="bg-light-surface-container-low/70 border border-light-outline-variant rounded-xl p-gutter-lg flex items-start gap-gutter-md">
-          <div class="w-10 h-10 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center shrink-0 mt-0.5">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield</span>
-          </div>
-          <div class="flex flex-col gap-1 min-w-0">
-            <h2 id="privacy-card-heading" class="font-headline text-title-md text-light-on-surface">${escapeHtml(privacy.title || 'Data & Privacy')}</h2>
-            <p class="font-body text-body-md text-light-on-surface-variant leading-relaxed">${escapeHtml(privacy.note.trim())}</p>
-          </div>
-        </section>
+        <div class="pt-gutter-sm text-center font-body text-body-sm text-light-on-surface-variant/80">
+          ${escapeHtml(pageFooterText)}
+        </div>
       `
       : '';
 
-    const gridColsCls = hasAboutContent && hasContactContent ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1';
-
     mount.innerHTML = `
-      <div id="screen-about" class="screen hidden w-full max-w-[960px] mx-auto flex-col gap-gutter-lg">
-        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div id="screen-about" class="screen hidden w-full max-w-[720px] mx-auto flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-1">
           <h1 class="font-headline text-headline-lg sm:text-display-sm text-light-on-surface">${escapeHtml(info.pageTitle || 'Contact & About')}</h1>
           ${versionBadgeHtml}
         </div>
 
-        ${
-          hasAboutContent || hasContactContent
-            ? `<div class="grid ${gridColsCls} gap-gutter-lg items-stretch">${aboutCardHtml}${contactCardHtml}</div>`
-            : ''
-        }
-
+        ${aboutCardHtml}
         ${privacyCardHtml}
+        ${contactCardHtml}
+        ${pageFooterHtml}
       </div>
     `;
   }
@@ -332,15 +339,24 @@
       return;
     }
 
-    const userName = AttendX.State?.user?.name || 'AttendX User';
-    const userRole = AttendX.Backend?.SecurityConfig?.getSessionRole?.() || AttendX.State?.role || 'unspecified';
+    const userName = AttendX.State?.user?.name || 'AttendXBEC User';
+    const userRole = AttendX.Backend?.SecurityConfig?.getSessionRole?.() || AttendX.State?.role || 'Not selected';
     const typeLabel = isFeedback ? 'Feedback' : 'Issue Report';
-    const subject = `[${appName} ${typeLabel}] from ${userName}`;
+    const refId = 'AX-' + Date.now().toString(36).toUpperCase();
+    const sentAt = new Date().toLocaleString('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      dateStyle: 'medium',
+      timeStyle: 'short'
+    });
+    const subject = `[${appName} ${typeLabel}] ${userName} (${refId})`;
 
     const plainBody = [
-      `Type: ${typeLabel}`,
-      `From: ${userName} (${senderEmail})`,
+      `${appName} — Bapatla Engineering College`,
+      `${typeLabel} (${refId})`,
+      '',
+      `Submitted By: ${userName} (${senderEmail})`,
       `Portal Role: ${userRole}`,
+      `Submitted On: ${sentAt} IST`,
       `Page: ${window.location.href}`,
       '',
       'Message:',
@@ -348,12 +364,20 @@
     ].join('\n');
 
     const htmlBody = `
-      <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0F172A; max-width: 560px;">
-        <h2 style="margin: 0 0 12px; color: #1D4ED8;">${escapeHtml(appName)} — ${escapeHtml(typeLabel)}</h2>
-        <p style="margin: 4px 0;"><strong>From:</strong> ${escapeHtml(userName)} (&lt;${escapeHtml(senderEmail)}&gt;)</p>
-        <p style="margin: 4px 0;"><strong>Portal Role:</strong> ${escapeHtml(userRole)}</p>
-        <p style="margin: 4px 0;"><strong>Page:</strong> ${escapeHtml(window.location.href)}</p>
-        <div style="margin-top: 16px; padding: 14px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; white-space: pre-wrap;">${escapeHtml(messageText)}</div>
+      <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0F172A; max-width: 560px; margin: 0 auto; border: 1px solid #E2E8F0; border-radius: 12px; overflow: hidden; background: #FFFFFF;">
+        <div style="background: #2563EB; padding: 18px 24px; color: #FFFFFF;">
+          <div style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.9;">AttendXBEC · Bapatla Engineering College</div>
+          <h2 style="margin: 4px 0 0; font-size: 18px; font-weight: 600;">${escapeHtml(typeLabel)}</h2>
+        </div>
+        <div style="padding: 20px 24px; font-size: 14px; line-height: 1.5;">
+          <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px;">
+            <tr><td style="padding: 4px 0; color: #64748B; width: 110px;">Reference</td><td style="padding: 4px 0; font-family: monospace; font-weight: 600;">${escapeHtml(refId)}</td></tr>
+            <tr><td style="padding: 4px 0; color: #64748B;">From</td><td style="padding: 4px 0;"><strong>${escapeHtml(userName)}</strong> (${escapeHtml(senderEmail)})</td></tr>
+            <tr><td style="padding: 4px 0; color: #64748B;">Portal Role</td><td style="padding: 4px 0;">${escapeHtml(userRole)}</td></tr>
+            <tr><td style="padding: 4px 0; color: #64748B;">Submitted</td><td style="padding: 4px 0;">${escapeHtml(sentAt)} IST</td></tr>
+          </table>
+          <div style="padding: 14px 16px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; white-space: pre-wrap; color: #0F172A;">${escapeHtml(messageText)}</div>
+        </div>
       </div>
     `;
 
@@ -392,7 +416,6 @@
       return;
     }
 
-    // Graceful fallback when /api/send-email provider keys aren't configured or offline
     const mailtoUrl =
       `mailto:${encodeURIComponent(targetEmail)}` +
       `?subject=${encodeURIComponent(subject)}` +

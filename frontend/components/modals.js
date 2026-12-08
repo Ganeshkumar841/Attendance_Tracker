@@ -19,7 +19,8 @@
     'modal-forgot-event-password',
     'modal-confirm-nonstandard-roll',
     'modal-prereg-review',
-    'modal-support-message'
+    'modal-support-message',
+    'modal-display-name'
   ];
 
   function renderModals() {
@@ -371,6 +372,50 @@
           <div class="flex gap-gutter-sm pt-gutter-xs">
             <button type="button" onclick="closeModal('modal-support-message')" class="${secondaryBtnCls}">Cancel</button>
             <button type="button" id="btn-submit-support" onclick="submitSupportMessage()" class="${primaryBtnCls}">Send Report</button>
+          </div>
+        </div>
+      </div>
+
+      <div
+        id="modal-display-name"
+        class="modal-overlay hidden fixed inset-0 bg-light-scrim/40 backdrop-blur-[2px] z-[500] items-center justify-center p-gutter-md"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-display-name-title"
+      >
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl w-full max-w-[420px] max-h-[90dvh] overflow-y-auto shadow-card animate-modal-in flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">badge</span>
+              <h3 id="modal-display-name-title" class="font-headline text-headline-md text-light-on-surface">Set Your Name</h3>
+            </div>
+            <button
+              type="button"
+              onclick="dismissDisplayNameModal()"
+              aria-label="Close dialog"
+              class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors cursor-pointer"
+            >
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant">
+            Choose the name shown in your greeting and profile menu.
+          </p>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="display-name-input" class="font-label text-label-md text-light-on-surface">Full Name</label>
+            <input
+              type="text"
+              id="display-name-input"
+              maxlength="60"
+              placeholder="e.g., Kumar Basa"
+              autocomplete="name"
+              onkeydown="if(event.key==='Enter') saveDisplayName()"
+              class="${inputCls}"
+            >
+          </div>
+          <div class="flex gap-gutter-sm pt-gutter-xs">
+            <button type="button" onclick="dismissDisplayNameModal()" class="${secondaryBtnCls}">Cancel</button>
+            <button type="button" id="btn-save-display-name" onclick="saveDisplayName()" class="${primaryBtnCls}">Save Name</button>
           </div>
         </div>
       </div>

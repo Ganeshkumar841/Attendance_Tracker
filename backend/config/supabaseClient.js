@@ -343,7 +343,7 @@
               id: 'usr_' + cleanEmail.replace(/[^a-z0-9]/g, '_'),
               email: cleanEmail,
               password,
-              user_metadata: { full_name: cleanEmail.split('@')[0] }
+              user_metadata: { full_name: options?.data?.full_name || '' }
             };
             db.users.push(userRecord);
             saveDb(db);
@@ -357,7 +357,7 @@
           notifyAuth('SIGNED_IN', session);
           return { data: { user: userRecord, session }, error: null };
         },
-        async signUp({ email, password }) {
+        async signUp({ email, password, options }) {
           const cleanEmail = String(email || '').trim().toLowerCase();
           const db = loadDb();
           const existing = db.users.find(u => u.email === cleanEmail);
@@ -369,7 +369,7 @@
             email: cleanEmail,
             password,
             identities: [{ id: '1' }],
-            user_metadata: { full_name: cleanEmail.split('@')[0] }
+            user_metadata: { full_name: options?.data?.full_name || '' }
           };
           db.users.push(userRecord);
           saveDb(db);
@@ -401,14 +401,19 @@
           setSessionObj(sess);
           return { data: { session: sess, user: sess.user }, error: null };
         },
-        async updateUser({ password }) {
+        async updateUser({ password, data: metaPatch }) {
           const sess = getSessionObj();
           if (sess?.user) {
             const db = loadDb();
             const u = db.users.find(item => item.email === sess.user.email);
             if (u) {
-              u.password = password;
+              if (password) u.password = password;
+              if (metaPatch && typeof metaPatch === 'object') {
+                u.user_metadata = { ...(u.user_metadata || {}), ...metaPatch };
+              }
               saveDb(db);
+              sess.user = u;
+              setSessionObj(sess);
             }
           }
           return { data: { user: sess?.user || { id: 'usr_recovery', email: 'coordinator@college.edu' } }, error: null };
