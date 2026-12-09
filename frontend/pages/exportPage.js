@@ -24,7 +24,7 @@
           class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary-hover font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer"
         >
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
-          <span>Download Attendance Folder (.zip)</span>
+          <span>Download Attendance Folder</span>
         </button>
       </div>
 
@@ -102,7 +102,7 @@
 
         const attendedPill =
           attendedCount > 0
-            ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">${attendedCount} Attended</span>`
+            ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">${attendedCount} Manual</span>`
             : '';
         const preregPill =
           preregCount > 0

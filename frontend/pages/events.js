@@ -606,16 +606,22 @@
               type="button"
               data-overview-event-id="${safeId}"
               data-overview-mode="${mode}"
-              class="portal-overview-event-card group w-full text-left bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container-lowest rounded-lg p-gutter-md sm:p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm sm:gap-gutter-md transition-colors duration-state-change ease-state-change cursor-pointer"
+              class="portal-overview-event-card group w-full text-left bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container-lowest rounded-xl p-4 sm:p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-gutter-md transition-colors duration-state-change ease-state-change cursor-pointer"
             >
-              <div class="flex flex-col gap-1.5 min-w-0">
-                <div class="flex items-center gap-gutter-sm flex-wrap">
-                  <h3 class="font-title text-title-md text-light-on-surface break-words">${safeName}</h3>
-                  ${statusBadge}
+              <div class="flex flex-col gap-1.5 min-w-0 flex-1">
+                <div class="flex items-start justify-between gap-2 sm:justify-start sm:items-center sm:flex-wrap">
+                  <h3 class="font-title text-title-md text-light-on-surface break-words min-w-0">${safeName}</h3>
+                  <span class="sm:hidden inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary shrink-0">
+                    <span class="font-mono text-mono-sm">${safeId}</span>
+                  </span>
+                  <span class="hidden sm:inline-flex">${statusBadge}</span>
                 </div>
-                <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums break-words leading-snug">${scheduleStr}${safeVenue}</p>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="sm:hidden inline-flex">${statusBadge}</span>
+                  <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums break-words leading-snug">${scheduleStr}${safeVenue}</p>
+                </div>
               </div>
-              <span class="self-start sm:self-center inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary shrink-0">
+              <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary shrink-0">
                 <span class="font-mono text-mono-sm">${safeId}</span>
               </span>
             </button>
@@ -729,7 +735,7 @@
                 class="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary-hover font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer"
               >
                 <span class="material-symbols-outlined text-[17px]" aria-hidden="true">download</span>
-                <span>Export ZIP</span>
+                <span>Export</span>
               </button>
             </div>
           </div>

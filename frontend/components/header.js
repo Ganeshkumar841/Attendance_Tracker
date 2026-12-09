@@ -106,7 +106,7 @@
         title: 'Closed Events',
         tips: [
           'Events past their end time move here automatically and lock new check-ins.',
-          'Click Export ZIP on any card to download branch-wise Excel sheets, or click a card to view records.'
+          'Click Export on any card to download branch-wise Excel sheets, or click a card to view records.'
         ]
       };
     }
@@ -126,7 +126,7 @@
         return {
           title: 'View Attendance List',
           tips: [
-            'Search by roll number or filter by All, Attended, or Pre-reg.',
+            'Search by roll number or filter by All, Manual, or Pre-reg.',
             'Coordinators can select entries to promote or delete records.'
           ]
         };
@@ -135,7 +135,7 @@
         return {
           title: 'Export & Management',
           tips: [
-            'Download Attendance Folder (.zip) bundles separate Excel files per BEC branch.',
+            'Download Attendance Folder bundles separate Excel files per BEC branch.',
             'Manage event password or discard the event from the controls below.'
           ]
         };

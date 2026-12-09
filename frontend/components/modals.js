@@ -407,7 +407,7 @@
               type="text"
               id="display-name-input"
               maxlength="60"
-              placeholder="e.g., Kumar Basa"
+              placeholder="Enter your full name"
               autocomplete="name"
               onkeydown="if(event.key==='Enter') saveDisplayName()"
               class="${inputCls}"

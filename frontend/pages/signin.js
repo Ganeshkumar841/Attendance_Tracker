@@ -75,7 +75,7 @@
                     type="text"
                     id="signup-name"
                     maxlength="60"
-                    placeholder="e.g., Kumar Basa"
+                    placeholder="Enter your full name"
                     autocomplete="name"
                     onkeydown="if(event.key==='Enter') document.getElementById('login-email')?.focus()"
                     class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant pl-10 pr-gutter-md py-gutter-sm min-h-11 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change"

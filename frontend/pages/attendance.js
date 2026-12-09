@@ -44,21 +44,21 @@
             class="hidden py-gutter-sm px-gutter-md rounded-lg border border-warning/30 bg-warning-container text-on-warning-container font-body text-body-md leading-relaxed"
           ></div>
 
-          <!-- 3 Equal-Height Metric Cards -->
+          <!-- 3 Equal-Height Metric Cards (Pre-Reg, Manual, Attended) -->
           <div aria-label="Attendance summary" class="grid grid-cols-3 gap-gutter-sm sm:gap-gutter-md items-stretch">
             <article class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md sm:p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-xs">
-              <p id="stat-total" class="font-headline text-display-md-mobile sm:text-display-md text-light-on-surface tabular-nums">0</p>
-              <p class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Total</p>
+              <p id="stat-prereg" class="font-headline text-display-md-mobile sm:text-display-md text-light-primary tabular-nums">0</p>
+              <p class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Pre-Reg</p>
             </article>
 
             <article class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md sm:p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-xs">
               <p id="stat-attended" class="font-headline text-display-md-mobile sm:text-display-md text-success tabular-nums">0</p>
-              <p class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Attended</p>
+              <p class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Manual</p>
             </article>
 
             <article class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md sm:p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-xs">
-              <p id="stat-prereg" class="font-headline text-display-md-mobile sm:text-display-md text-light-primary tabular-nums">0</p>
-              <p class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Pre-Reg</p>
+              <p id="stat-total" class="font-headline text-display-md-mobile sm:text-display-md text-light-on-surface tabular-nums">0</p>
+              <p class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Attended</p>
             </article>
           </div>
 
@@ -283,7 +283,7 @@ Y24AEC424</pre>
                 class="inline-flex items-center gap-1.5 px-3.5 py-1.5 min-h-[36px] rounded-full bg-light-primary-container text-light-on-primary hover:bg-light-primary-hover font-label text-label-md transition-colors cursor-pointer"
               >
                 <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
-                <span>Export ZIP</span>
+                <span>Export</span>
               </button>
             </div>`;
         }
